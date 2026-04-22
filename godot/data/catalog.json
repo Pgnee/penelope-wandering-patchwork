@@ -1,0 +1,37 @@
+{
+	"outfits": [
+		{"id": "bow_coral", "name": "Coral Bow", "cost": 40, "patch_coin_pct": 5, "mood_pet_pct": 0},
+		{"id": "scarf_lavender", "name": "Lavender Scarf", "cost": 55, "patch_coin_pct": 0, "mood_pet_pct": 5},
+		{"id": "ribbon_sparkle", "name": "Sparkle Ribbon", "cost": 70, "patch_coin_pct": 3, "mood_pet_pct": 3},
+		{"id": "crown_pink", "name": "Strawberry Crown", "cost": 90, "patch_coin_pct": 4, "mood_pet_pct": 4},
+		{"id": "cape_princess", "name": "Princess Cape", "cost": 100, "patch_coin_pct": 5, "mood_pet_pct": 5},
+		{"id": "boots_glitter", "name": "Glitter Boots", "cost": 85, "patch_coin_pct": 6, "mood_pet_pct": 2}
+	],
+	"decor": [
+		{"id": "rug_woven", "name": "Pink Woven Rug", "cost": 28, "comfort_bonus": 3, "layer": "floor"},
+		{"id": "rug_starburst", "name": "Starburst Rug", "cost": 38, "comfort_bonus": 4, "layer": "floor"},
+		{"id": "rug_cloud", "name": "Cloud Fluff Rug", "cost": 45, "comfort_bonus": 5, "layer": "floor"},
+		{"id": "plant_kawaii", "name": "Heart Pot Plant", "cost": 32, "comfort_bonus": 3, "layer": "surface"},
+		{"id": "plant_tulip_jar", "name": "Tulip Mason Jar", "cost": 42, "comfort_bonus": 4, "layer": "surface"},
+		{"id": "plant_succulent_triple", "name": "Triple Succulents", "cost": 48, "comfort_bonus": 5, "layer": "surface"},
+		{"id": "lamp_rose", "name": "Rose Bedside Lamp", "cost": 44, "comfort_bonus": 5, "layer": "surface"},
+		{"id": "lamp_crystal", "name": "Crystal Fairy Lamp", "cost": 58, "comfort_bonus": 6, "layer": "surface"},
+		{"id": "lamp_firefly_jar", "name": "Firefly Jar Light", "cost": 52, "comfort_bonus": 6, "layer": "surface"},
+		{"id": "frame_stars", "name": "Star Picture Frame", "cost": 26, "comfort_bonus": 2, "layer": "wall"},
+		{"id": "frame_hearts", "name": "Heart Collage Frame", "cost": 34, "comfort_bonus": 3, "layer": "wall"},
+		{"id": "frame_rainbow", "name": "Rainbow Mini Frame", "cost": 40, "comfort_bonus": 4, "layer": "wall"},
+		{"id": "cushion_stack", "name": "Plush Cushion Stack", "cost": 50, "comfort_bonus": 6, "layer": "surface"},
+		{"id": "cushion_unicorn", "name": "Unicorn Pillow", "cost": 55, "comfort_bonus": 6, "layer": "surface"},
+		{"id": "cushion_macaron", "name": "Macaron Pillows", "cost": 48, "comfort_bonus": 5, "layer": "surface"},
+		{"id": "clock_wall_sweet", "name": "Sweet Wall Clock", "cost": 36, "comfort_bonus": 3, "layer": "wall"},
+		{"id": "mirror_bow", "name": "Bow Vanity Mirror", "cost": 62, "comfort_bonus": 6, "layer": "wall"},
+		{"id": "yarn_basket", "name": "Cozy Yarn Basket", "cost": 38, "comfort_bonus": 4, "layer": "surface"},
+		{"id": "tea_set_porcelain", "name": "Porcelain Tea Set", "cost": 72, "comfort_bonus": 7, "layer": "surface"},
+		{"id": "cake_platter", "name": "Celebration Cake", "cost": 68, "comfort_bonus": 7, "layer": "surface"},
+		{"id": "music_box_bunny", "name": "Bunny Music Box", "cost": 78, "comfort_bonus": 8, "layer": "surface"},
+		{"id": "toy_train", "name": "Toy Train Circle", "cost": 56, "comfort_bonus": 5, "layer": "surface"},
+		{"id": "dollhouse_mini", "name": "Mini Dollhouse", "cost": 95, "comfort_bonus": 9, "layer": "surface"},
+		{"id": "bunting_shelf", "name": "Party Bunting", "cost": 44, "comfort_bonus": 5, "layer": "wall"},
+		{"id": "sparkle_mobile", "name": "Star Mobile", "cost": 88, "comfort_bonus": 9, "layer": "wall"}
+	]
+}

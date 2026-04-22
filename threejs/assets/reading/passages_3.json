@@ -1,0 +1,432 @@
+{
+  "grade": "3",
+  "lexile_band": [
+    600,
+    750
+  ],
+  "passages": [
+    {
+      "id": "p_3_featured",
+      "title": "The Reading Chair",
+      "lexile_target": 675,
+      "text": "Penelope's favorite spot in the whole house was the wide green chair in the corner of her bedroom. The cushions were soft enough to disappear into, and the armrests were just the right height for stacking library books. Most afternoons she curled up there with a story, and Floyd would lumber over and flop across her feet like a heavy, warm blanket. Elenor was different. She would climb up the back of the chair, balance on the top, and watch every page turn with bright, curious eyes. Sometimes she even tried to bat at the words, as if she wanted to know what they meant. Penelope laughed softly and read a little louder so Elenor could hear every part of the story.",
+      "questions": [
+        {
+          "id": "p_3_featured_q1",
+          "prompt": "What is Penelope's favorite spot in the house?",
+          "choices": [
+            "a window seat",
+            "the kitchen table",
+            "the wide green chair",
+            "the back porch"
+          ],
+          "answer_index": 2
+        },
+        {
+          "id": "p_3_featured_q2",
+          "prompt": "Where does Floyd settle when she reads?",
+          "choices": [
+            "on the back of the chair",
+            "across her feet",
+            "on the windowsill",
+            "on the bookshelf"
+          ],
+          "answer_index": 1
+        },
+        {
+          "id": "p_3_featured_q3",
+          "prompt": "What does Elenor try to do with the words?",
+          "choices": [
+            "sleep on them",
+            "bat at them",
+            "lick them",
+            "hide from them"
+          ],
+          "answer_index": 1
+        }
+      ],
+      "word_count": 122,
+      "featured": true
+    },
+    {
+      "id": "p_3_01",
+      "title": "The Sunflower Seed",
+      "lexile_target": 675,
+      "word_count": 63,
+      "text": "Lily planted a seed in a sunny window. The seed grew into a small green sprout. Every day, she watered it and talked to it. The plant stretched toward the light. Soon, it became a tall, healthy stem. Tiny leaves curled like little hands. One morning, a bright yellow flower opened. Lily smiled, happy to see her seed grow into a beautiful sunflower.",
+      "questions": [
+        {
+          "id": "p_3_01_q1",
+          "prompt": "What did Lily do with the seed?",
+          "choices": [
+            "Planted it",
+            "Throw it away",
+            "Ignored it",
+            "Gave it to a friend"
+          ],
+          "answer_index": 0
+        },
+        {
+          "id": "p_3_01_q2",
+          "prompt": "Why did the plant stretch toward the light?",
+          "choices": [
+            "To eat",
+            "To grow",
+            "To sleep",
+            "To play"
+          ],
+          "answer_index": 1
+        },
+        {
+          "id": "p_3_01_q3",
+          "prompt": "What happened to the plant after a few days?",
+          "choices": [
+            "It dried up",
+            "It bloomed",
+            "It fell",
+            "It moved"
+          ],
+          "answer_index": 1
+        }
+      ]
+    },
+    {
+      "id": "p_3_02",
+      "title": "Rainy Day Friends",
+      "lexile_target": 675,
+      "word_count": 83,
+      "text": "Lily and Max loved rainy days. One morning, soft rain fell outside their window. They stepped outside, giggling. The rain was gentle, like tiny diamonds falling. Lily pulled her coat tighter. Max spotted an umbrella in the porch basket. \"Let's share it!\" he said. They held it together, one under each arm. The rain soaked their hats, but they laughed louder. \"It’s better than getting wet,\" Lily smiled. Max nodded. They walked home, still happy, their umbrella a warm shield against the rain.",
+      "questions": [
+        {
+          "id": "p_3_02_q1",
+          "prompt": "Who shared the umbrella?",
+          "choices": [
+            "Lily and Max",
+            "The teacher",
+            "The dog",
+            "The rain"
+          ],
+          "answer_index": 0
+        },
+        {
+          "id": "p_3_02_q2",
+          "prompt": "What did the rain feel like?",
+          "choices": [
+            "Cold and harsh",
+            "Gentle and shiny",
+            "Hot and heavy",
+            "Frosty and quiet"
+          ],
+          "answer_index": 1
+        },
+        {
+          "id": "p_3_02_q3",
+          "prompt": "Why did they laugh?",
+          "choices": [
+            "Because they were cold",
+            "Because they got wet",
+            "Because they shared the umbrella",
+            "Because the rain was loud"
+          ],
+          "answer_index": 2
+        }
+      ]
+    },
+    {
+      "id": "p_3_03",
+      "title": "The Kitten and the Warm Quilt",
+      "lexile_target": 675,
+      "word_count": 63,
+      "text": "One chilly morning, a little kitten named Whiskers shivered as the wind blew through the window. He looked around for a warm place to rest. Then he saw a cozy quilt on the chair. It was soft and golden, like the sun. Whiskers curled up under it, and the warmth made him feel happy. He slept there all day, dreaming of sunny days.",
+      "questions": [
+        {
+          "id": "p_3_03_q1",
+          "prompt": "What did Whiskers do after finding the quilt?",
+          "choices": [
+            "Jumped on the chair",
+            "Curling up under it",
+            "Ran outside",
+            "Danced on the floor"
+          ],
+          "answer_index": 1
+        },
+        {
+          "id": "p_3_03_q2",
+          "prompt": "Why was the quilt warm?",
+          "choices": [
+            "Because it was under the sun",
+            "Because it was made of soft fabric",
+            "Because the kitten was warm",
+            "Because it had flowers on it"
+          ],
+          "answer_index": 0
+        },
+        {
+          "id": "p_3_03_q3",
+          "prompt": "How did Whiskers feel after resting?",
+          "choices": [
+            "Happy",
+            "Tired",
+            "Cold",
+            "Hungry"
+          ],
+          "answer_index": 0
+        }
+      ]
+    },
+    {
+      "id": "p_3_04",
+      "title": "Quiet Moment 4",
+      "lexile_target": 675,
+      "word_count": 29,
+      "text": "This is a short story about a small bird builds a nest in spring. The day is calm and bright. Soft light fills the room. A small smile follows.",
+      "questions": [
+        {
+          "id": "p_3_04_q1",
+          "prompt": "What is the day like in the story?",
+          "choices": [
+            "calm and bright",
+            "cold and dark",
+            "loud and busy",
+            "windy and cold"
+          ],
+          "answer_index": 0
+        },
+        {
+          "id": "p_3_04_q2",
+          "prompt": "What fills the room?",
+          "choices": [
+            "loud noise",
+            "soft light",
+            "cold air",
+            "thick fog"
+          ],
+          "answer_index": 1
+        },
+        {
+          "id": "p_3_04_q3",
+          "prompt": "What follows at the end of the story?",
+          "choices": [
+            "a tear",
+            "a shout",
+            "a small smile",
+            "a long sleep"
+          ],
+          "answer_index": 2
+        }
+      ],
+      "placeholder": true
+    },
+    {
+      "id": "p_3_05",
+      "title": "Muffin Magic with Grandma",
+      "lexile_target": 675,
+      "word_count": 84,
+      "text": "Samantha loved helping her grandma in the kitchen. One morning, she asked, 'Can we bake muffins?' Grandma smiled and said, 'Of course!' They gathered flour, eggs, and butter. Samantha squeezed lemon juice into the batter. She stirred until it was smooth. Grandma placed the pans in the oven. After ten minutes, the muffins were golden and warm. Samantha took the first bite. 'They’re delicious!' she cheered. Grandma laughed. 'This is our favorite recipe.' They shared muffins with their family. Samantha felt proud and happy.",
+      "questions": [
+        {
+          "id": "p_3_05_q1",
+          "prompt": "What did Samantha and her grandma bake?",
+          "choices": [
+            "Cookies",
+            "Bread",
+            "Muffins",
+            "Cakes"
+          ],
+          "answer_index": 2
+        },
+        {
+          "id": "p_3_05_q2",
+          "prompt": "How long were the muffins in the oven?",
+          "choices": [
+            "Five minutes",
+            "Ten minutes",
+            "Fifteen minutes",
+            "Twenty minutes"
+          ],
+          "answer_index": 1
+        },
+        {
+          "id": "p_3_05_q3",
+          "prompt": "How did Samantha feel at the end?",
+          "choices": [
+            "Tired",
+            "Happy",
+            "Scared",
+            "Sad"
+          ],
+          "answer_index": 1
+        }
+      ]
+    },
+    {
+      "id": "p_3_06",
+      "title": "Sunny Rug Friends",
+      "lexile_target": 675,
+      "word_count": 83,
+      "text": "Buddy, a golden retriever, loved the sunny rug by the window. Miso, a sleek tabby, also liked it. They argued over who could sit first. 'This is my spot!' Buddy barked. 'No!' Miso meowed. The sun warmed the rug, but their quarrel grew hotter. Finally, Buddy said, 'Let's take turns.' Miso nodded. They sat side by side, tails brushing. The rug felt softer together. They played fetch, napped, and shared treats. The rug was never too hot or cold. Friendship made it perfect.",
+      "questions": [
+        {
+          "id": "p_3_06_q1",
+          "prompt": "What animal likes the sunny rug?",
+          "choices": [
+            "A cat",
+            "A bird",
+            "A rabbit",
+            "A horse"
+          ],
+          "answer_index": 0
+        },
+        {
+          "id": "p_3_06_q2",
+          "prompt": "Why did Buddy and Miso argue?",
+          "choices": [
+            "Over a toy",
+            "Over the rug",
+            "Over food",
+            "Over a game"
+          ],
+          "answer_index": 1
+        },
+        {
+          "id": "p_3_06_q3",
+          "prompt": "What did they do after solving their problem?",
+          "choices": [
+            "Ran away",
+            "Argued more",
+            "Take turns",
+            "Fight again"
+          ],
+          "answer_index": 2
+        }
+      ]
+    },
+    {
+      "id": "p_3_07",
+      "title": "Snowflakes Inside",
+      "lexile_target": 675,
+      "word_count": 126,
+      "text": "Lila sat by the window, her nose red from the cold. Outside, snowflakes danced in the air, each one a tiny, white star. She watched them fall, slow and soft, until they landed on the garden below. The world was quiet, quiet enough for her to hear the wind whispering through the trees. She smiled, warm inside her coat, surrounded by the hush of winter. Her mittens were numb, but she didn’t care. The snow was beautiful, and she was happy to see it. She traced the edges of the glass, wondering if the snow knew she was watching. The room smelled of cinnamon and warmth, while the outside was a blanket of silence. Lila closed her eyes, feeling the snow’s gentle touch on her heart.",
+      "questions": [
+        {
+          "id": "p_3_07_q1",
+          "prompt": "What was Lila doing when the snowflakes fell?",
+          "choices": [
+            "Playing with her mittens",
+            "Watching snowflakes",
+            "Reading a book",
+            "Singing a song"
+          ],
+          "answer_index": 1
+        },
+        {
+          "id": "p_3_07_q2",
+          "prompt": "How did Lila feel about the snow?",
+          "choices": [
+            "Scared",
+            "Bored",
+            "Happy",
+            "Sad"
+          ],
+          "answer_index": 2
+        },
+        {
+          "id": "p_3_07_q3",
+          "prompt": "What contrast is mentioned in the story?",
+          "choices": [
+            "Warm inside vs. cold outside",
+            "Snowflakes vs. trees",
+            "Cinnamon vs. wind",
+            "Mittens vs. windows"
+          ],
+          "answer_index": 0
+        }
+      ]
+    },
+    {
+      "id": "p_3_08",
+      "title": "Lila and the Moon",
+      "lexile_target": 675,
+      "word_count": 88,
+      "text": "Lila sat on the porch, crayons in hand. She drew the moon high in the sky. It was a silver circle, bright and round. Her pencil sketched clouds, soft and white. She colored the stars with tiny dots. The moon looked happy in her drawing. Lila smiled, proud of her work. She knew the moon was always watching. Its light shone through the trees. Lila felt connected to the sky. She added a tree near the moon. The tree had leaves that shimmered. She named her picture 'Moonlight.'",
+      "questions": [
+        {
+          "id": "p_3_08_q1",
+          "prompt": "What did Lila draw?",
+          "choices": [
+            "A tree",
+            "The moon",
+            "Stars",
+            "Clouds"
+          ],
+          "answer_index": 1
+        },
+        {
+          "id": "p_3_08_q2",
+          "prompt": "What color was the moon in Lila's drawing?",
+          "choices": [
+            "Silver",
+            "White",
+            "Red",
+            "Blue"
+          ],
+          "answer_index": 0
+        },
+        {
+          "id": "p_3_08_q3",
+          "prompt": "Why did Lila feel connected to the sky?",
+          "choices": [
+            "Because she drew stars",
+            "Because the moon was watching",
+            "Because she used crayons",
+            "Because she showed it to her dad"
+          ],
+          "answer_index": 1
+        }
+      ]
+    },
+    {
+      "id": "p_3_09",
+      "title": "Quiet Moment 9",
+      "lexile_target": 675,
+      "word_count": 30,
+      "text": "This is a short story about a child reads a book to a stuffed bear. The day is calm and bright. Soft light fills the room. A small smile follows.",
+      "questions": [
+        {
+          "id": "p_3_09_q1",
+          "prompt": "What is the day like in the story?",
+          "choices": [
+            "calm and bright",
+            "cold and dark",
+            "loud and busy",
+            "windy and cold"
+          ],
+          "answer_index": 0
+        },
+        {
+          "id": "p_3_09_q2",
+          "prompt": "What fills the room?",
+          "choices": [
+            "loud noise",
+            "soft light",
+            "cold air",
+            "thick fog"
+          ],
+          "answer_index": 1
+        },
+        {
+          "id": "p_3_09_q3",
+          "prompt": "What follows at the end of the story?",
+          "choices": [
+            "a tear",
+            "a shout",
+            "a small smile",
+            "a long sleep"
+          ],
+          "answer_index": 2
+        }
+      ],
+      "placeholder": true
+    }
+  ]
+}

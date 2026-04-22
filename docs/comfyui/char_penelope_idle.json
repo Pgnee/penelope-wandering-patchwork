@@ -1,0 +1,17 @@
+{
+  "_comment": "Placeholder ComfyUI workflow — replace with actual exported graph from ComfyUI",
+  "workflow_name": "char_penelope_idle",
+  "description": "Generate Penelope teddy bear in idle pose, storybook style, white background",
+  "nodes": {
+    "note": "Export the real workflow from ComfyUI via Save (API format) and overwrite this file."
+  },
+  "prompt_positive": "(stuffed teddy bear:1.3), cozy storybook illustration, soft pastel colors, warm lighting, fabric texture, visible stitching, button eyes, standing idle pose, front view, white background",
+  "prompt_negative": "photo, realistic, 3d render, dark, scary, neon, text, watermark, signature",
+  "model": "sdxl_base_1.0 or ponyDiffusionV6",
+  "sampler": "euler_ancestral",
+  "steps": 30,
+  "cfg": 7.0,
+  "seed": 42,
+  "resolution": "1024x1024",
+  "post_processing": ["rembg_background_removal", "realesrgan_4x_upscale", "crop_to_sprite_bounds"]
+}

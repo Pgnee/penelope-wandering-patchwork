@@ -1,0 +1,247 @@
+style_lock:
+  positive_prefix: >
+    masterwork material authoring render, Hozy game style, Spiritfarer warmth,
+    bubblegum warmth palette, tactile material surface, orthographic material swatch,
+    centered evenly lit surface, no room composition, no furniture scene, seamless texture, game-ready surface
+  negative_prefix: >
+    blurry, ugly, distorted UV, flat unlit, dark harsh shadows, cold blue tones,
+    hard 90-degree corners, low-poly blockout, pixelated, seam visible, oversharpened jpeg artifacts,
+    muddy colors, plastic shine, photobash collage, ai watermark, text, signature
+  defaults:
+    sampler: euler_ancestral
+    scheduler: karras
+    cfg: 7.5
+    steps: 32
+    width: 1024
+    height: 1024
+    upscale_model: 4x-UltraSharp.pth
+    upscale_factor: 4
+    target_size: 2048
+
+textures:
+  wood_dark_walnut:
+    output: wood_dark.png
+    role: furniture_wood_base
+    positive: >
+      dark rich walnut wood grain material swatch, warm brown #6A3F29,
+      subtle curved figure, satin varnish, top-down texture sample, no furniture object, seamless tileable
+    cfg: 6.5
+    steps: 24
+    workflow: tile_surface
+    verify:
+      v1_stddev_min: 3
+      v2_contrast_min: 3
+
+  wood_mid_maple:
+    output: wood_mid.png
+    role: mid_tone_wood
+    positive: >
+      warm maple wood grain material swatch, honey tones #A56F4A, soft satin finish,
+      clean plank grain texture sample, no room, no furniture scene, seamless tileable
+    cfg: 6.5
+    steps: 24
+    workflow: tile_surface
+    verify:
+      v1_stddev_min: 3
+      v2_contrast_min: 3
+
+  wood_cream_birch:
+    output: wood_cream.png
+    role: light_wood
+    positive: >
+      pale birch painted wood material swatch, cream warmth #E8D5C4,
+      visible natural grain, elegant furniture finish, flat texture sample, seamless tileable
+    cfg: 6.7
+    steps: 26
+    workflow: tile_surface
+    verify:
+      v1_stddev_min: 3
+      v2_contrast_min: 3
+      warm_min: 0.0
+
+  painted_blush_lacquer:
+    output: painted_blush.png
+    role: dresser_body
+    positive: >
+      lacquered blush pink painted wood material swatch, satin sheen,
+      faint hand-painted brush variation, porcelain-smooth furniture panel, flat texture sample, seamless tileable
+    cfg: 7.0
+    steps: 28
+    workflow: tile_surface
+    verify:
+      v1_stddev_min: 3
+      v2_contrast_min: 3
+      warm_min: 0.0
+
+  painted_cream_lacquer:
+    output: painted_cream.png
+    role: nightstand_desk_body
+    positive: >
+      cream lacquered furniture panel material swatch, soft satin sheen,
+      subtle edge wear, flat painted surface sample, no room, seamless tileable
+    cfg: 7.0
+    steps: 28
+    workflow: tile_surface
+    verify:
+      v1_stddev_min: 3
+      v2_contrast_min: 3
+      warm_min: 0.0
+
+  quilt_soft_pink:
+    output: quilt_soft_pink.png
+    role: bed_quilt_pillows
+    positive: >
+      quilt fabric material swatch, soft diamond quilting, blush pink #F4D3DE,
+      satin thread stitches, plush batting loft, flat textile sample, seamless tileable
+    cfg: 7.5
+    steps: 32
+    workflow: tile_surface
+    verify:
+      warm_min: 0.0
+      v2_contrast_min: 12
+
+  sheer_voile_pink:
+    output: sheer_pink.png
+    role: bed_canopy_sheer
+    positive: >
+      translucent sheer voile fabric material swatch, delicate pink #FFD6EA,
+      subtle woven grid, elegant curtain textile sample, no room scene, seamless tileable
+    cfg: 6.5
+    steps: 24
+    alpha: true
+    workflow: tile_surface
+    verify:
+      warm_min: 0.0
+      white_max: 0.5
+      v2_contrast_min: 4
+
+  bow_floral_fabric:
+    output: bow_print.png
+    role: bed_curtain_outer_valance
+    positive: >
+      romantic bow print curtain fabric swatch, blush pink #F6D7E7, repeating tiny bows and floral dots,
+      matte cotton weave, flat textile sample, seamless tileable
+    cfg: 7.5
+    steps: 30
+    workflow: tile_surface
+    verify:
+      warm_min: 0.0
+
+  rug_medallion:
+    output: rug_medallion.png
+    role: rug_top_surface
+    positive: >
+      top-down rug design swatch, deep rose plum #C46888, cream and gold border,
+      arabesque vine scrollwork, floral center rosette, hand-knotted wool pile, isolated rug pattern, no room scene
+    cfg: 7.5
+    steps: 32
+    workflow: flat_art
+
+  plush_bear:
+    output: plush_bear.png
+    role: stuffie_bear_body
+    positive: >
+      honey-brown teddy plush fabric closeup, #D89A62, short pile fur, soft nap direction,
+      cozy stuffed animal material, seamless tileable
+    cfg: 7.5
+    steps: 32
+    verify:
+      warm_min: 0.0
+      v2_contrast_min: 6
+
+  plush_bunny:
+    output: plush_bunny.png
+    role: stuffie_bunny_body
+    positive: >
+      blush-white bunny plush fabric, #F8DFEE, velvet-soft short pile,
+      gentle specular softness, princess stuffed animal texture, seamless tileable
+    cfg: 7.5
+    steps: 32
+    verify:
+      warm_min: 0.0
+
+  plush_cat:
+    output: plush_cat.png
+    role: stuffie_cat_body
+    positive: >
+      lavender-grey plush cat fabric, #D5C7F0, soft velour pile, warm cozy lighting,
+      stitched toy realism, seamless tileable
+    cfg: 7.5
+    steps: 32
+    verify:
+      warm_min: 0.0
+
+  plush_fox:
+    output: plush_fox.png
+    role: stuffie_fox_body
+    positive: >
+      warm fox-orange plush toy fur, #E9A05E, soft microfiber pile, hand-sewn stuffed animal look,
+      cozy game texture, seamless tileable
+    cfg: 7.5
+    steps: 32
+    verify:
+      warm_min: 0.0
+      v2_contrast_min: 6
+
+  plush_dragon:
+    output: plush_dragon.png
+    role: stuffie_dragon_body
+    positive: >
+      mint-teal plush dragon fabric, #A7DCCB, velvety toy fur, magical cozy creature texture,
+      stuffed animal softness, seamless tileable
+    cfg: 7.5
+    steps: 32
+    verify:
+      warm_min: 0.0
+
+  plush_unicorn:
+    output: plush_unicorn.png
+    role: stuffie_unicorn_body
+    positive: >
+      pale unicorn plush fabric, #FFF2FB, pearly soft short-pile textile, princess stuffed animal body,
+      gentle warm highlights, seamless tileable
+    cfg: 7.5
+    steps: 32
+    verify:
+      warm_min: 0.0
+
+  plush_belly_cream:
+    output: plush_belly_cream.png
+    role: stuffie_belly_patch
+    positive: >
+      cream teddy plush belly fabric, #FFF1E6, soft velour pile, cozy stuffed animal patch texture,
+      seamless tileable
+    cfg: 7.3
+    steps: 30
+    verify:
+      warm_min: 0.0
+
+  wallpaper_floral:
+    output: wallpaper_princess.png
+    role: room_walls
+    positive: >
+      wallpaper material swatch, warm peach ground #FCECD8, coral and blush peonies,
+      gold leaf accents, mint floral details, flat wall covering sample, no room scene, seamless tileable
+    cfg: 8.0
+    steps: 32
+    verify:
+      cool_min: 0.0
+      v1_stddev_min: 5
+      v2_contrast_min: 5
+    workflow: tile_surface
+
+  floor_planks:
+    output: floor_planks.png
+    role: room_floor
+    positive: >
+      hardwood floor material swatch, warm honey maple planks #C8985A, wide plank,
+      subtle knot and grain, satin varnish, top-down floor texture sample, seamless tileable
+    cfg: 6.5
+    steps: 24
+    width: 1024
+    height: 512
+    verify:
+      cool_min: 0.0
+      v1_stddev_min: 5
+      v2_contrast_min: 5
+    workflow: tile_surface

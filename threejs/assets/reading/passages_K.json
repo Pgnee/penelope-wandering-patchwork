@@ -1,0 +1,430 @@
+{
+  "grade": "K",
+  "lexile_band": [
+    200,
+    300
+  ],
+  "passages": [
+    {
+      "id": "p_K_featured",
+      "title": "Elenor and the Sun",
+      "lexile_target": 250,
+      "text": "Elenor is small. Elenor is white. Floyd is big. Floyd is dark. The sun is on the rug. Elenor sits in the sun. Floyd sits next to Elenor. Penelope reads a book. She smiles at the cats. The cats are warm. The cats are calm. The room is quiet.",
+      "questions": [
+        {
+          "id": "p_K_featured_q1",
+          "prompt": "What color is Elenor?",
+          "choices": [
+            "white",
+            "dark",
+            "red",
+            "blue"
+          ],
+          "answer_index": 0
+        },
+        {
+          "id": "p_K_featured_q2",
+          "prompt": "Where do the cats sit?",
+          "choices": [
+            "in a box",
+            "on the rug",
+            "on a chair",
+            "in a bed"
+          ],
+          "answer_index": 1
+        },
+        {
+          "id": "p_K_featured_q3",
+          "prompt": "What does Penelope do?",
+          "choices": [
+            "she runs",
+            "she shouts",
+            "she reads a book",
+            "she sleeps"
+          ],
+          "answer_index": 2
+        }
+      ],
+      "word_count": 49,
+      "featured": true
+    },
+    {
+      "id": "p_K_01",
+      "title": "Sunshine Seed",
+      "lexile_target": 250,
+      "word_count": 40,
+      "text": "Lila found a small seed. She dug a hole in the dirt. She placed the seed inside. She watered it gently. She put the pot by the sunny window. The sun shone bright. The seed grew tall. Lila smiled, happy.",
+      "questions": [
+        {
+          "id": "p_K_01_q1",
+          "prompt": "What did Lila do with the seed?",
+          "choices": [
+            "dig a hole",
+            "plant it",
+            "water it",
+            "put it in the sun"
+          ],
+          "answer_index": 1
+        },
+        {
+          "id": "p_K_01_q2",
+          "prompt": "Where did Lila put the pot?",
+          "choices": [
+            "on the table",
+            "in the garden",
+            "by the window",
+            "under the bed"
+          ],
+          "answer_index": 2
+        },
+        {
+          "id": "p_K_01_q3",
+          "prompt": "What happened to the seed?",
+          "choices": [
+            "it dried up",
+            "it grew tall",
+            "it fell out",
+            "it turned black"
+          ],
+          "answer_index": 1
+        }
+      ]
+    },
+    {
+      "id": "p_K_02",
+      "title": "Rainy Day Friends",
+      "lexile_target": 250,
+      "word_count": 66,
+      "text": "Lily and Max walked through the soft rain. The droplets tickled their cheeks, but they laughed anyway. They shared an umbrella, its pink tip glowing in the gray sky. Raindrops made a gentle rhythm on the canvas. They talked about their favorite stories, their hands warm under the fabric. The rain stopped, leaving the world shiny and new. They smiled, knowing they had shared something special.",
+      "questions": [
+        {
+          "id": "p_K_02_q1",
+          "prompt": "Who are the two friends in the story?",
+          "choices": [
+            "Lily and Sam",
+            "Lily and Max",
+            "Lily and Tom",
+            "Lily and Jane"
+          ],
+          "answer_index": 1
+        },
+        {
+          "id": "p_K_02_q2",
+          "prompt": "What did the friends do when it rained?",
+          "choices": [
+            "Ran home",
+            "Shared an umbrella",
+            "Built a shelter",
+            "Danced in the rain"
+          ],
+          "answer_index": 1
+        },
+        {
+          "id": "p_K_02_q3",
+          "prompt": "How did the world look after the rain stopped?",
+          "choices": [
+            "Cloudy and dark",
+            "Shiny and new",
+            "Wet and cold",
+            "Empty and quiet"
+          ],
+          "answer_index": 1
+        }
+      ]
+    },
+    {
+      "id": "p_K_03",
+      "title": "The Kitten and the Quilt",
+      "lexile_target": 250,
+      "word_count": 34,
+      "text": "Outside was chilly. The kitten looked for warmth. It found a quilt. The quilt was soft and warm. The kitten curled up. It felt cozy. The quilt kept it safe. The kitten was happy.",
+      "questions": [
+        {
+          "id": "p_K_03_q1",
+          "prompt": "What did the kitten find?",
+          "choices": [
+            "a ball",
+            "a toy",
+            "a quilt",
+            "a tree"
+          ],
+          "answer_index": 2
+        },
+        {
+          "id": "p_K_03_q2",
+          "prompt": "Why was the quilt warm?",
+          "choices": [
+            "It was made of blankets",
+            "It was sunny",
+            "It was made of leaves",
+            "It was made of snow"
+          ],
+          "answer_index": 0
+        },
+        {
+          "id": "p_K_03_q3",
+          "prompt": "How did the kitten feel?",
+          "choices": [
+            "Sad",
+            "Happy",
+            "Tired",
+            "Scared"
+          ],
+          "answer_index": 1
+        }
+      ]
+    },
+    {
+      "id": "p_K_04",
+      "title": "Spring Nest",
+      "lexile_target": 250,
+      "word_count": 38,
+      "text": "In spring, a small bird found twigs and grass. It wove them into a nest. The sun warmed the nest. The bird sang songs. Flowers bloomed nearby. The nest was safe and cozy. The bird called it home.",
+      "questions": [
+        {
+          "id": "p_K_04_q1",
+          "prompt": "What was the bird doing with the twigs and grass?",
+          "choices": [
+            "Building a nest",
+            "Eating seeds",
+            "Flying away",
+            "Planting flowers"
+          ],
+          "answer_index": 0
+        },
+        {
+          "id": "p_K_04_q2",
+          "prompt": "What helped the nest stay warm?",
+          "choices": [
+            "The sun",
+            "The wind",
+            "The rain",
+            "The flowers"
+          ],
+          "answer_index": 0
+        },
+        {
+          "id": "p_K_04_q3",
+          "prompt": "What did the bird call the nest?",
+          "choices": [
+            "Home",
+            "Tree",
+            "Flower",
+            "Sky"
+          ],
+          "answer_index": 0
+        }
+      ]
+    },
+    {
+      "id": "p_K_05",
+      "title": "Muffin Magic with Grandma",
+      "lexile_target": 250,
+      "word_count": 34,
+      "text": "Sunny day, Grandma's kitchen. Lily helped bake muffins. She mixed flour, eggs, milk. Warm oven, sweet smell. Muffins baked, golden brown. Grandma smiled. Lily tasted one. It was delicious. Happy day, full of love.",
+      "questions": [
+        {
+          "id": "p_K_05_q1",
+          "prompt": "Who helped bake muffins?",
+          "choices": [
+            "Lily",
+            "Grandma",
+            "Dad",
+            "Uncle"
+          ],
+          "answer_index": 0
+        },
+        {
+          "id": "p_K_05_q2",
+          "prompt": "What did Lily mix with flour?",
+          "choices": [
+            "eggs and sugar",
+            "eggs and milk",
+            "milk and butter",
+            "sugar and butter"
+          ],
+          "answer_index": 1
+        },
+        {
+          "id": "p_K_05_q3",
+          "prompt": "What did Lily do after the muffins were done?",
+          "choices": [
+            "Tasted them",
+            "Cleaned the oven",
+            "Laughed with Grandma",
+            "Left the house"
+          ],
+          "answer_index": 0
+        }
+      ]
+    },
+    {
+      "id": "p_K_06",
+      "title": "Sunny Rug Friends",
+      "lexile_target": 250,
+      "word_count": 51,
+      "text": "Buddy, a golden retriever, loved the sun on the rug. One day, Miso, a sleek cat, came nearby. Buddy said, 'This is my spot!' Miso meowed, 'It's mine too!' They both sat, then realized they could share. Buddy curled on one side, Miso on the other. Together, they enjoyed the warmth.",
+      "questions": [
+        {
+          "id": "p_K_06_q1",
+          "prompt": "What did Buddy and Miso do first?",
+          "choices": [
+            "A) Fight",
+            "B) Share",
+            "C) Argue",
+            "D) Sleep"
+          ],
+          "answer_index": 2
+        },
+        {
+          "id": "p_K_06_q2",
+          "prompt": "How did they solve the problem?",
+          "choices": [
+            "A) They left the rug",
+            "B) They took turns",
+            "C) They fought more",
+            "D) They ignored each other"
+          ],
+          "answer_index": 1
+        },
+        {
+          "id": "p_K_06_q3",
+          "prompt": "What did they enjoy together?",
+          "choices": [
+            "A) Playing",
+            "B) Eating",
+            "C) Running",
+            "D) Sleeping"
+          ],
+          "answer_index": 0
+        }
+      ]
+    },
+    {
+      "id": "p_K_07",
+      "title": "Snowy Window",
+      "lexile_target": 250,
+      "word_count": 32,
+      "text": "Little Mia sat by the window. Snowflakes danced outside, soft and quiet. She watched them fall, one by one, like tiny white stars. The world was still, and she felt happy inside.",
+      "questions": [
+        {
+          "id": "p_K_07_q1",
+          "prompt": "What was Mia doing?",
+          "choices": [
+            "Watching snowflakes",
+            "Playing in the snow",
+            "Reading a book",
+            "Drawing pictures"
+          ],
+          "answer_index": 0
+        },
+        {
+          "id": "p_K_07_q2",
+          "prompt": "What does the author compare snowflakes to?",
+          "choices": [
+            "Stars",
+            "Clouds",
+            "Leaves",
+            "Flowers"
+          ],
+          "answer_index": 0
+        },
+        {
+          "id": "p_K_07_q3",
+          "prompt": "How did Mia feel?",
+          "choices": [
+            "Happy",
+            "Sad",
+            "Tired",
+            "Angry"
+          ],
+          "answer_index": 0
+        }
+      ]
+    },
+    {
+      "id": "p_K_08",
+      "title": "Luna's Draw",
+      "lexile_target": 250,
+      "word_count": 41,
+      "text": "Luna saw the moon high in the sky. She wanted to draw it. Luna got crayons and paper. She drew a circle. The moon had a smile. Luna colored it silver. The moon shone brightly. Luna was proud of her drawing.",
+      "questions": [
+        {
+          "id": "p_K_08_q1",
+          "prompt": "What did Luna draw?",
+          "choices": [
+            "stars",
+            "moon",
+            "tree",
+            "car"
+          ],
+          "answer_index": 1
+        },
+        {
+          "id": "p_K_08_q2",
+          "prompt": "How did Luna color the moon?",
+          "choices": [
+            "red",
+            "silver",
+            "blue",
+            "green"
+          ],
+          "answer_index": 1
+        },
+        {
+          "id": "p_K_08_q3",
+          "prompt": "What emotion did the moon have?",
+          "choices": [
+            "sad",
+            "happy",
+            "angry",
+            "tired"
+          ],
+          "answer_index": 1
+        }
+      ]
+    },
+    {
+      "id": "p_K_09",
+      "title": "Little Lucy and Her Bear",
+      "lexile_target": 250,
+      "word_count": 38,
+      "text": "Little Lucy sat with her bear. She read a story about a flower. The bear listened quietly. Then they shared a cookie. The bear smiled. Lucy felt happy. 'What's next?' the bear asked. Lucy laughed and started again.",
+      "questions": [
+        {
+          "id": "p_K_09_q1",
+          "prompt": "Who reads a story to the bear?",
+          "choices": [
+            "Lucy",
+            "The bear",
+            "The flower",
+            "The cookie"
+          ],
+          "answer_index": 0
+        },
+        {
+          "id": "p_K_09_q2",
+          "prompt": "What did they share after reading?",
+          "choices": [
+            "A flower",
+            "A cookie",
+            "A story",
+            "A toy"
+          ],
+          "answer_index": 1
+        },
+        {
+          "id": "p_K_09_q3",
+          "prompt": "How did the bear feel after listening?",
+          "choices": [
+            "Happy",
+            "Tired",
+            "Scared",
+            "Confused"
+          ],
+          "answer_index": 0
+        }
+      ]
+    }
+  ]
+}

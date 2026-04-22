@@ -1,0 +1,431 @@
+{
+  "grade": "2",
+  "lexile_band": [
+    450,
+    600
+  ],
+  "passages": [
+    {
+      "id": "p_2_featured",
+      "title": "A Quiet Morning",
+      "lexile_target": 525,
+      "text": "On Saturday morning, Penelope woke up before the sun. She tiptoed down the hallway in her wool socks so she would not wake her parents. Elenor padded along beside her, paws no louder than falling leaves. Floyd was already in the kitchen, sitting tall on the cool tile by the window. He liked to watch the sparrows hop on the back fence. Penelope poured a small bowl of milk for the cats and sat on the floor with them. Outside, the sky began to turn from gray to a soft pink. It felt like the day was waiting just for them.",
+      "questions": [
+        {
+          "id": "p_2_featured_q1",
+          "prompt": "Why did Penelope tiptoe?",
+          "choices": [
+            "so she would not slip",
+            "so she would not wake her parents",
+            "so the cats would follow",
+            "so she would stay warm"
+          ],
+          "answer_index": 1
+        },
+        {
+          "id": "p_2_featured_q2",
+          "prompt": "Where was Floyd already sitting?",
+          "choices": [
+            "on the rug",
+            "by the front door",
+            "on the kitchen tile",
+            "on the porch"
+          ],
+          "answer_index": 2
+        },
+        {
+          "id": "p_2_featured_q3",
+          "prompt": "What color did the sky turn outside?",
+          "choices": [
+            "bright red",
+            "soft pink",
+            "deep blue",
+            "pale green"
+          ],
+          "answer_index": 1
+        }
+      ],
+      "word_count": 101,
+      "featured": true
+    },
+    {
+      "id": "p_2_01",
+      "title": "The Sunlit Seed",
+      "lexile_target": 525,
+      "word_count": 74,
+      "text": "Lily opened her window and saw sunlight shining in. She found a small seed in her drawer. She planted it in a pot of soil. Every day, she watered it gently. The seed grew tall and green. Soon, leaves appeared. The plant smiled in the sun. Lily felt happy watching it grow. She named it Sunny. Weeks passed, and the plant became a beautiful bush. Lily knew it would always bloom in the sunlight.",
+      "questions": [
+        {
+          "id": "p_2_01_q1",
+          "prompt": "What did Lily do first?",
+          "choices": [
+            "She named the plant.",
+            "She planted a seed.",
+            "She watered the plant.",
+            "She opened the window."
+          ],
+          "answer_index": 3
+        },
+        {
+          "id": "p_2_01_q2",
+          "prompt": "What happened after Lily watered the seed?",
+          "choices": [
+            "It turned brown.",
+            "It grew taller.",
+            "It fell out of the pot.",
+            "It stayed dry."
+          ],
+          "answer_index": 1
+        },
+        {
+          "id": "p_2_01_q3",
+          "prompt": "Why did Lily name the plant 'Sunny'?",
+          "choices": [
+            "Because it was yellow.",
+            "Because it loved sunlight.",
+            "Because it was tall.",
+            "Because it had leaves."
+          ],
+          "answer_index": 1
+        }
+      ]
+    },
+    {
+      "id": "p_2_02",
+      "title": "Friends in the Rain",
+      "lexile_target": 525,
+      "word_count": 64,
+      "text": "Lily and Max walked in the soft rain. The clouds were fluffy, like cotton candy. They forgot their umbrellas. 'We can share one,' said Lily. Max smiled. They held the umbrella tight. Raindrops tickled their cheeks. They laughed, happy to be together. The rain was a gentle gift, and they didn't mind the wet clothes. They enjoyed the rain, side by side, as friends.",
+      "questions": [
+        {
+          "id": "p_2_02_q1",
+          "prompt": "What did Lily and Max do when they forgot their umbrellas?",
+          "choices": [
+            "A) ran home",
+            "B) shared one",
+            "C) got wet",
+            "D) called a friend"
+          ],
+          "answer_index": 1
+        },
+        {
+          "id": "p_2_02_q2",
+          "prompt": "How was the rain described?",
+          "choices": [
+            "A) loud",
+            "B) soft",
+            "C) cold",
+            "D) hot"
+          ],
+          "answer_index": 1
+        },
+        {
+          "id": "p_2_02_q3",
+          "prompt": "What did they feel during the rain?",
+          "choices": [
+            "A) sad",
+            "B) happy",
+            "C) tired",
+            "D) bored"
+          ],
+          "answer_index": 1
+        }
+      ]
+    },
+    {
+      "id": "p_2_03",
+      "title": "Quiet Moment 3",
+      "lexile_target": 525,
+      "word_count": 30,
+      "text": "This is a short story about a kitten finds a warm spot on a quilt. The day is calm and bright. Soft light fills the room. A small smile follows.",
+      "questions": [
+        {
+          "id": "p_2_03_q1",
+          "prompt": "What is the day like in the story?",
+          "choices": [
+            "calm and bright",
+            "cold and dark",
+            "loud and busy",
+            "windy and cold"
+          ],
+          "answer_index": 0
+        },
+        {
+          "id": "p_2_03_q2",
+          "prompt": "What fills the room?",
+          "choices": [
+            "loud noise",
+            "soft light",
+            "cold air",
+            "thick fog"
+          ],
+          "answer_index": 1
+        },
+        {
+          "id": "p_2_03_q3",
+          "prompt": "What follows at the end of the story?",
+          "choices": [
+            "a tear",
+            "a shout",
+            "a small smile",
+            "a long sleep"
+          ],
+          "answer_index": 2
+        }
+      ],
+      "placeholder": true
+    },
+    {
+      "id": "p_2_04",
+      "title": "Bella's Nest",
+      "lexile_target": 525,
+      "word_count": 60,
+      "text": "In spring, a small bird named Bella found a nice spot in a tree. She gathered twigs, leaves, and soft grass. Bella chirped happily as she worked. A squirrel watched from above, smiling. The nest was cozy and safe. Bella hoped for baby birds soon. The sunny day made her feel joyful. She knew the nest would protect them all.",
+      "questions": [
+        {
+          "id": "p_2_04_q1",
+          "prompt": "What did Bella use to build her nest?",
+          "choices": [
+            "Sticks and stones",
+            "Twigs, leaves, and grass",
+            "Feathers and berries",
+            "Wood and paint"
+          ],
+          "answer_index": 1
+        },
+        {
+          "id": "p_2_04_q2",
+          "prompt": "What did the squirrel do while Bella worked?",
+          "choices": [
+            "Helped build the nest",
+            "Slept under the tree",
+            "Watched from above",
+            "Danced around Bella"
+          ],
+          "answer_index": 2
+        },
+        {
+          "id": "p_2_04_q3",
+          "prompt": "Why was Bella happy when she finished the nest?",
+          "choices": [
+            "Because it rained",
+            "Because she found food",
+            "Because she could lay eggs",
+            "Because it was pretty"
+          ],
+          "answer_index": 2
+        }
+      ]
+    },
+    {
+      "id": "p_2_05",
+      "title": "Muffin Magic with Grandma",
+      "lexile_target": 525,
+      "word_count": 70,
+      "text": "Samantha loved helping her grandma bake. They gathered flour, eggs, and butter. Grandma showed her how to mix the dough. Samantha scooped batter into a tin. The muffins baked in the oven. When they were done, Grandma flipped them. Samantha smiled as they tasted the warm treats. Grandma said, 'This is our special recipe.' Samantha hugged her grandma. They laughed and shared the muffins. The day was full of joy.",
+      "questions": [
+        {
+          "id": "p_2_05_q1",
+          "prompt": "Who helped grandma bake muffins?",
+          "choices": [
+            "Samantha",
+            "Grandma",
+            "A friend",
+            "A dog"
+          ],
+          "answer_index": 0
+        },
+        {
+          "id": "p_2_05_q2",
+          "prompt": "What did they do after mixing the batter?",
+          "choices": [
+            "Put in the oven",
+            "Flip the muffins",
+            "Scoop the flour",
+            "Add sugar"
+          ],
+          "answer_index": 0
+        },
+        {
+          "id": "p_2_05_q3",
+          "prompt": "How did Samantha feel at the end?",
+          "choices": [
+            "Sad",
+            "Tired",
+            "Excited",
+            "Bored"
+          ],
+          "answer_index": 2
+        }
+      ]
+    },
+    {
+      "id": "p_2_06",
+      "title": "Sunny Rug Friends",
+      "lexile_target": 525,
+      "word_count": 64,
+      "text": "Buddy, a golden retriever, loved the sun on the rug. Mitty, a sleek cat, also liked it. They argued over the spot. Buddy said, 'This is my spot!' Mitty replied, 'No, it's mine!' They both sighed and looked sad. Then, they decided to share. Buddy lay on one side, Mitty on the other. They smiled and played together. The rug was warm and happy.",
+      "questions": [
+        {
+          "id": "p_2_06_q1",
+          "prompt": "What did Buddy and Mitty argue about?",
+          "choices": [
+            "The rug",
+            "The sun",
+            "The toys",
+            "The food"
+          ],
+          "answer_index": 0
+        },
+        {
+          "id": "p_2_06_q2",
+          "prompt": "How did they solve their problem?",
+          "choices": [
+            "Fought",
+            "Shared",
+            "Left the rug",
+            "Ignored each other"
+          ],
+          "answer_index": 1
+        },
+        {
+          "id": "p_2_06_q3",
+          "prompt": "What is the main idea?",
+          "choices": [
+            "They played together",
+            "They fought",
+            "They found a solution",
+            "They had a rug"
+          ],
+          "answer_index": 2
+        }
+      ]
+    },
+    {
+      "id": "p_2_07",
+      "title": "Snowy Window",
+      "lexile_target": 525,
+      "word_count": 53,
+      "text": "Lila sat by the window, watching snowflakes fall. Each flake was like a tiny, white star. She smiled, feeling peaceful. The world outside was covered in soft, fluffy blankets. Snow crunched underfoot as children played. She heard their laughter, warm and happy. Lila wrapped her scarf tighter, enjoying the quiet magic of winter.",
+      "questions": [
+        {
+          "id": "p_2_07_q1",
+          "prompt": "What does Lila see outside the window?",
+          "choices": [
+            "snowflakes",
+            "a tree",
+            "children",
+            "a car"
+          ],
+          "answer_index": 0
+        },
+        {
+          "id": "p_2_07_q2",
+          "prompt": "How does Lila feel while watching the snow?",
+          "choices": [
+            "excited",
+            "calm",
+            "tired",
+            "happy"
+          ],
+          "answer_index": 1
+        },
+        {
+          "id": "p_2_07_q3",
+          "prompt": "What happens after the snow stops?",
+          "choices": [
+            "the sun comes out",
+            "the snow starts again",
+            "the tree melts",
+            "the children leave"
+          ],
+          "answer_index": 0
+        }
+      ]
+    },
+    {
+      "id": "p_2_08",
+      "title": "Lila's Moon",
+      "lexile_target": 525,
+      "word_count": 81,
+      "text": "Lila looked up at the bright moon. She wanted to draw it. She got her crayons. She colored the moon pink and white. She drew clouds around it. Her drawing was beautiful. She showed it to her dad. He smiled and said, 'Great job!' Lila felt proud. She loved drawing. The moon was round and shiny. She made it look soft. Her dad said it was like magic. Lila giggled. She drew another moon the next day. It was even better.",
+      "questions": [
+        {
+          "id": "p_2_08_q1",
+          "prompt": "What did Lila draw?",
+          "choices": [
+            "A moon",
+            "A tree",
+            "A star",
+            "A car"
+          ],
+          "answer_index": 0
+        },
+        {
+          "id": "p_2_08_q2",
+          "prompt": "How did Lila color the moon?",
+          "choices": [
+            "Blue and green",
+            "Pink and white",
+            "Red and yellow",
+            "Black and white"
+          ],
+          "answer_index": 1
+        },
+        {
+          "id": "p_2_08_q3",
+          "prompt": "What did her dad say about her drawing?",
+          "choices": [
+            "'You're silly'",
+            "'Great job!'",
+            "'I don't like it'",
+            "'It's ugly'"
+          ],
+          "answer_index": 1
+        }
+      ]
+    },
+    {
+      "id": "p_2_09",
+      "title": "Benny and the Story",
+      "lexile_target": 525,
+      "word_count": 75,
+      "text": "Sunny afternoon in the living room. Lily sat on the rug with her stuffed bear, Benny. She opened a soft blue book. \"Once upon a time,\" she began. \"A little rabbit found a magic feather.\" Benny's ears flapped as he listened. \"The feather led the rabbit to a rainbow garden,\" Lily read. Benny giggled. \"I love stories!\" He hugged her. Afterward, they shared a cookie. Benny's eyes sparkled. \"Thank you for reading to me, Lily.\"",
+      "questions": [
+        {
+          "id": "p_2_09_q1",
+          "prompt": "Who reads a story to Benny?",
+          "choices": [
+            "Lily",
+            "Benny",
+            "The cat",
+            "The dog"
+          ],
+          "answer_index": 0
+        },
+        {
+          "id": "p_2_09_q2",
+          "prompt": "What does the book talk about?",
+          "choices": [
+            "A friendly animal",
+            "A monster",
+            "A car",
+            "A tree"
+          ],
+          "answer_index": 0
+        },
+        {
+          "id": "p_2_09_q3",
+          "prompt": "What do they do after reading?",
+          "choices": [
+            "Play tag",
+            "Read another book",
+            "Share a snack",
+            "Build a fort"
+          ],
+          "answer_index": 2
+        }
+      ]
+    }
+  ]
+}

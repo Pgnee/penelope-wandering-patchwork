@@ -1,0 +1,71 @@
+{
+  "_about": "Featured slice-of-life stories. Penelope is the little girl. Elenor is her small white fluffy Siberian runt cat. Floyd is her older, larger, darker Siberian cat — calm and lazy. Stories are merged into passages_<grade>.json by tools/merge_featured_stories.py with featured:true.",
+  "stories": {
+    "K": {
+      "id": "p_K_featured",
+      "title": "Elenor and the Sun",
+      "lexile_target": 250,
+      "text": "Elenor is small. Elenor is white. Floyd is big. Floyd is dark. The sun is on the rug. Elenor sits in the sun. Floyd sits next to Elenor. Penelope reads a book. She smiles at the cats. The cats are warm. The cats are calm. The room is quiet.",
+      "questions": [
+        {"id": "p_K_featured_q1", "prompt": "What color is Elenor?", "choices": ["white", "dark", "red", "blue"], "answer_index": 0},
+        {"id": "p_K_featured_q2", "prompt": "Where do the cats sit?", "choices": ["in a box", "on the rug", "on a chair", "in a bed"], "answer_index": 1},
+        {"id": "p_K_featured_q3", "prompt": "What does Penelope do?", "choices": ["she runs", "she shouts", "she reads a book", "she sleeps"], "answer_index": 2}
+      ]
+    },
+    "1": {
+      "id": "p_1_featured",
+      "title": "Floyd Finds the Quilt",
+      "lexile_target": 375,
+      "text": "Penelope spread her old quilt on the floor. The quilt had soft squares of blue and yellow. Floyd walked over with slow, heavy steps. He sniffed one corner and laid down. Elenor ran in fast. She bumped Floyd's tail with her tiny nose. Floyd opened one eye and yawned. Then he made room for the little white kitten. They both fell asleep on the quilt while the rain tapped on the window.",
+      "questions": [
+        {"id": "p_1_featured_q1", "prompt": "What did Penelope spread on the floor?", "choices": ["a rug", "a quilt", "a towel", "a sheet"], "answer_index": 1},
+        {"id": "p_1_featured_q2", "prompt": "How did Floyd walk?", "choices": ["fast and light", "loud and proud", "slow and heavy", "soft and shy"], "answer_index": 2},
+        {"id": "p_1_featured_q3", "prompt": "What sound was at the window?", "choices": ["the wind", "a bird", "a knock", "the rain"], "answer_index": 3}
+      ]
+    },
+    "2": {
+      "id": "p_2_featured",
+      "title": "A Quiet Morning",
+      "lexile_target": 525,
+      "text": "On Saturday morning, Penelope woke up before the sun. She tiptoed down the hallway in her wool socks so she would not wake her parents. Elenor padded along beside her, paws no louder than falling leaves. Floyd was already in the kitchen, sitting tall on the cool tile by the window. He liked to watch the sparrows hop on the back fence. Penelope poured a small bowl of milk for the cats and sat on the floor with them. Outside, the sky began to turn from gray to a soft pink. It felt like the day was waiting just for them.",
+      "questions": [
+        {"id": "p_2_featured_q1", "prompt": "Why did Penelope tiptoe?", "choices": ["so she would not slip", "so she would not wake her parents", "so the cats would follow", "so she would stay warm"], "answer_index": 1},
+        {"id": "p_2_featured_q2", "prompt": "Where was Floyd already sitting?", "choices": ["on the rug", "by the front door", "on the kitchen tile", "on the porch"], "answer_index": 2},
+        {"id": "p_2_featured_q3", "prompt": "What color did the sky turn outside?", "choices": ["bright red", "soft pink", "deep blue", "pale green"], "answer_index": 1}
+      ]
+    },
+    "3": {
+      "id": "p_3_featured",
+      "title": "The Reading Chair",
+      "lexile_target": 675,
+      "text": "Penelope's favorite spot in the whole house was the wide green chair in the corner of her bedroom. The cushions were soft enough to disappear into, and the armrests were just the right height for stacking library books. Most afternoons she curled up there with a story, and Floyd would lumber over and flop across her feet like a heavy, warm blanket. Elenor was different. She would climb up the back of the chair, balance on the top, and watch every page turn with bright, curious eyes. Sometimes she even tried to bat at the words, as if she wanted to know what they meant. Penelope laughed softly and read a little louder so Elenor could hear every part of the story.",
+      "questions": [
+        {"id": "p_3_featured_q1", "prompt": "What is Penelope's favorite spot in the house?", "choices": ["a window seat", "the kitchen table", "the wide green chair", "the back porch"], "answer_index": 2},
+        {"id": "p_3_featured_q2", "prompt": "Where does Floyd settle when she reads?", "choices": ["on the back of the chair", "across her feet", "on the windowsill", "on the bookshelf"], "answer_index": 1},
+        {"id": "p_3_featured_q3", "prompt": "What does Elenor try to do with the words?", "choices": ["sleep on them", "bat at them", "lick them", "hide from them"], "answer_index": 1}
+      ]
+    },
+    "4": {
+      "id": "p_4_featured",
+      "title": "Snow Day for Two Cats",
+      "lexile_target": 825,
+      "text": "The first real snow of the winter arrived overnight, and Penelope woke to find the world outside her window painted in clean, fresh white. School was canceled, which meant the whole quiet day belonged to her and her two very different cats. Elenor was beside herself with curiosity. She raced from window to window, tail puffed out like a tiny bottlebrush, watching the slow drift of snowflakes as if she could catch them through the glass. Floyd, who had seen many winters, was not impressed. He took one long look at the storm, gave a great sigh that fluttered his whiskers, and padded back to the warm radiator in the hallway. Penelope spent the morning sketching them both — Elenor's eager little face pressed to the glass, and Floyd's contented bulk curled in a perfect dark ring on the rug. By lunchtime she had filled two whole pages of her notebook, and the snow was still falling.",
+      "questions": [
+        {"id": "p_4_featured_q1", "prompt": "Why did Penelope have the whole day at home?", "choices": ["she was sick", "school was canceled", "it was a holiday", "her parents were away"], "answer_index": 1},
+        {"id": "p_4_featured_q2", "prompt": "How did Elenor react to the snow?", "choices": ["she ignored it", "she hid under the bed", "she raced from window to window", "she went outside"], "answer_index": 2},
+        {"id": "p_4_featured_q3", "prompt": "Where did Floyd choose to settle?", "choices": ["on Penelope's lap", "by the radiator", "on the front porch", "under the kitchen sink"], "answer_index": 1}
+      ]
+    },
+    "5": {
+      "id": "p_5_featured",
+      "title": "The Garden in Late Summer",
+      "lexile_target": 970,
+      "text": "By late August the small garden behind Penelope's house had grown wild and generous, the way she liked it best. Tomato vines spilled over their stakes, marigolds blazed in dusty orange clumps, and a single wandering pumpkin had crept halfway across the path without anyone noticing. Penelope went outside most evenings to water and weed, and she had learned not to expect any real help from her two cats. Elenor came along anyway, of course. She trotted at Penelope's heels with the bright, urgent energy of a kitten convinced the watering can might suddenly do something interesting. Floyd preferred to supervise from the warm flagstones by the back door, settling into a long, dignified loaf and half-closing his pale green eyes whenever a butterfly drifted past. Together they made a strange but contented little crew: a girl with grass on her knees, a tiny white shadow at her ankles, and a dark patient ruler of the porch. When the first stars appeared, Penelope would gather both cats inside and shut the door softly behind them, leaving the garden to do its quiet, growing work in the dark.",
+      "questions": [
+        {"id": "p_5_featured_q1", "prompt": "Which plant had crept across the garden path?", "choices": ["a tomato vine", "a marigold", "a pumpkin", "a strawberry"], "answer_index": 2},
+        {"id": "p_5_featured_q2", "prompt": "How does Elenor follow Penelope around the garden?", "choices": ["with calm patience", "with bright, urgent energy", "from a far distance", "only when it is cool"], "answer_index": 1},
+        {"id": "p_5_featured_q3", "prompt": "Where does Floyd choose to stay?", "choices": ["on the flagstones by the back door", "in the tomato vines", "under the marigolds", "on top of the pumpkin"], "answer_index": 0}
+      ]
+    }
+  }
+}

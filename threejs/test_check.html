@@ -1,0 +1,27 @@
+<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Test</title></head>
+<body>
+<div id="status" style="font-family:monospace;padding:20px;font-size:14px;">Loading...</div>
+<script>
+const errors = [];
+window.onerror = (msg, src, line) => { errors.push(`ERROR: ${msg} at ${line}`); update(); };
+window.onunhandledrejection = e => { errors.push(`REJECTION: ${e.reason}`); update(); };
+
+function update(){
+  const el = document.getElementById('status');
+  el.innerHTML = errors.length 
+    ? '<b style="color:red">ERRORS:</b><br>' + errors.map(e=>`<div>${e}</div>`).join('')
+    : '<b style="color:green">No errors detected so far ('+Date.now()+')</b>';
+}
+
+// Use fetch to load the main game and check it doesn't 404
+fetch('/').then(r => r.text()).then(html => {
+  if (html.includes('buildPlaygroundScene') && html.includes('buildCottageScene') && html.includes('wainscot')) {
+    document.getElementById('status').innerHTML += 
+      '<br>✓ buildPlaygroundScene present<br>✓ buildCottageScene present<br>✓ wainscoting present<br>' +
+      '✓ Script size: ' + html.length + ' chars';
+  }
+}).catch(e => { errors.push('Fetch error: ' + e); update(); });
+
+setInterval(update, 1000);
+</script>
+</body></html>

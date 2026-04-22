@@ -1,0 +1,211 @@
+{
+  "list": "grade3",
+  "grade": "3",
+  "words": [
+    {
+      "id": "d3_001",
+      "word": "about",
+      "frequency": 1
+    },
+    {
+      "id": "d3_002",
+      "word": "better",
+      "frequency": 1
+    },
+    {
+      "id": "d3_003",
+      "word": "bring",
+      "frequency": 1
+    },
+    {
+      "id": "d3_004",
+      "word": "carry",
+      "frequency": 1
+    },
+    {
+      "id": "d3_005",
+      "word": "clean",
+      "frequency": 1
+    },
+    {
+      "id": "d3_006",
+      "word": "cut",
+      "frequency": 1
+    },
+    {
+      "id": "d3_007",
+      "word": "done",
+      "frequency": 1
+    },
+    {
+      "id": "d3_008",
+      "word": "draw",
+      "frequency": 1
+    },
+    {
+      "id": "d3_009",
+      "word": "drink",
+      "frequency": 1
+    },
+    {
+      "id": "d3_010",
+      "word": "eight",
+      "frequency": 1
+    },
+    {
+      "id": "d3_011",
+      "word": "fall",
+      "frequency": 1
+    },
+    {
+      "id": "d3_012",
+      "word": "far",
+      "frequency": 1
+    },
+    {
+      "id": "d3_013",
+      "word": "full",
+      "frequency": 1
+    },
+    {
+      "id": "d3_014",
+      "word": "got",
+      "frequency": 1
+    },
+    {
+      "id": "d3_015",
+      "word": "grow",
+      "frequency": 1
+    },
+    {
+      "id": "d3_016",
+      "word": "hold",
+      "frequency": 1
+    },
+    {
+      "id": "d3_017",
+      "word": "hot",
+      "frequency": 1
+    },
+    {
+      "id": "d3_018",
+      "word": "hurt",
+      "frequency": 1
+    },
+    {
+      "id": "d3_019",
+      "word": "if",
+      "frequency": 1
+    },
+    {
+      "id": "d3_020",
+      "word": "keep",
+      "frequency": 1
+    },
+    {
+      "id": "d3_021",
+      "word": "kind",
+      "frequency": 1
+    },
+    {
+      "id": "d3_022",
+      "word": "laugh",
+      "frequency": 1
+    },
+    {
+      "id": "d3_023",
+      "word": "light",
+      "frequency": 1
+    },
+    {
+      "id": "d3_024",
+      "word": "long",
+      "frequency": 1
+    },
+    {
+      "id": "d3_025",
+      "word": "much",
+      "frequency": 1
+    },
+    {
+      "id": "d3_026",
+      "word": "myself",
+      "frequency": 1
+    },
+    {
+      "id": "d3_027",
+      "word": "never",
+      "frequency": 1
+    },
+    {
+      "id": "d3_028",
+      "word": "only",
+      "frequency": 1
+    },
+    {
+      "id": "d3_029",
+      "word": "own",
+      "frequency": 1
+    },
+    {
+      "id": "d3_030",
+      "word": "pick",
+      "frequency": 1
+    },
+    {
+      "id": "d3_031",
+      "word": "seven",
+      "frequency": 1
+    },
+    {
+      "id": "d3_032",
+      "word": "shall",
+      "frequency": 1
+    },
+    {
+      "id": "d3_033",
+      "word": "show",
+      "frequency": 1
+    },
+    {
+      "id": "d3_034",
+      "word": "six",
+      "frequency": 1
+    },
+    {
+      "id": "d3_035",
+      "word": "small",
+      "frequency": 1
+    },
+    {
+      "id": "d3_036",
+      "word": "start",
+      "frequency": 1
+    },
+    {
+      "id": "d3_037",
+      "word": "ten",
+      "frequency": 1
+    },
+    {
+      "id": "d3_038",
+      "word": "today",
+      "frequency": 1
+    },
+    {
+      "id": "d3_039",
+      "word": "together",
+      "frequency": 1
+    },
+    {
+      "id": "d3_040",
+      "word": "try",
+      "frequency": 1
+    },
+    {
+      "id": "d3_041",
+      "word": "warm",
+      "frequency": 1
+    }
+  ]
+}

@@ -1,0 +1,168 @@
+{
+  "1": {
+    "class_type": "CheckpointLoaderSimple",
+    "inputs": {
+      "ckpt_name": "sd_xl_base_1.0.safetensors"
+    }
+  },
+  "2": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "text": "seamless painted blush wood furniture texture, hand-painted premium cozy game material, visible brush softness, subtle wood grain under paint, tileable, evenly lit material sheet",
+      "clip": [
+        "1",
+        1
+      ]
+    }
+  },
+  "3": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "text": "room scene, perspective, characters, text, watermark, logo, harsh shadows, broken seams, noisy pattern, random objects",
+      "clip": [
+        "1",
+        1
+      ]
+    }
+  },
+  "4": {
+    "class_type": "EmptyLatentImage",
+    "inputs": {
+      "width": 1024,
+      "height": 1024,
+      "batch_size": 1
+    }
+  },
+  "5": {
+    "class_type": "KSampler",
+    "inputs": {
+      "model": [
+        "1",
+        0
+      ],
+      "positive": [
+        "2",
+        0
+      ],
+      "negative": [
+        "3",
+        0
+      ],
+      "latent_image": [
+        "4",
+        0
+      ],
+      "seed": 42424242,
+      "steps": 30,
+      "cfg": 6.0,
+      "sampler_name": "dpmpp_2m",
+      "scheduler": "karras",
+      "denoise": 1.0
+    }
+  },
+  "6": {
+    "class_type": "VAEDecode",
+    "inputs": {
+      "samples": [
+        "5",
+        0
+      ],
+      "vae": [
+        "1",
+        2
+      ]
+    }
+  },
+  "7": {
+    "class_type": "TextureOffset",
+    "inputs": {
+      "image": [
+        "6",
+        0
+      ],
+      "offset_x": 0.5,
+      "offset_y": 0.5,
+      "rotation": 0.0,
+      "wrap_mode": "repeat",
+      "edge_mask_width": 0.15
+    }
+  },
+  "8": {
+    "class_type": "MultiTextureBlender",
+    "inputs": {
+      "base": [
+        "6",
+        0
+      ],
+      "layer1": [
+        "7",
+        0
+      ],
+      "layer1_mode": "soft_light",
+      "layer1_opacity": 0.35,
+      "layer1_mask": [
+        "7",
+        1
+      ]
+    }
+  },
+  "9": {
+    "class_type": "TextureEqualizer",
+    "inputs": {
+      "image": [
+        "8",
+        0
+      ],
+      "radius": 90.0,
+      "strength": 0.7,
+      "preserve_color": true,
+      "method": "soft_light"
+    }
+  },
+  "10": {
+    "class_type": "TextureTiler",
+    "inputs": {
+      "image": [
+        "9",
+        0
+      ],
+      "tile_x": 2,
+      "tile_y": 2,
+      "scale_to_input": true
+    }
+  },
+  "11": {
+    "class_type": "SmartTextureResizer",
+    "inputs": {
+      "image": [
+        "10",
+        0
+      ],
+      "target_megapixels": 4.0,
+      "multiple_of": 32,
+      "resize_mode": "fit_exact",
+      "scaling_method": "lanczos"
+    }
+  },
+  "12": {
+    "class_type": "TextureAnalyzer",
+    "inputs": {
+      "image": [
+        "11",
+        0
+      ],
+      "check_seamless": true,
+      "edge_tolerance": 0.08
+    }
+  },
+  "13": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "images": [
+        "11",
+        0
+      ],
+      "filename_prefix": "penelope_texture_alchemy"
+    }
+  }
+}

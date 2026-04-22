@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[node name="HeartBurst3D" type="GPUParticles3D"]
+emitting = false
+amount = 12
+lifetime = 0.8
+one_shot = true
+explosiveness = 0.9

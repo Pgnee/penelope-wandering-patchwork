@@ -1,0 +1,266 @@
+{
+  "list": "primer",
+  "grade": "K",
+  "words": [
+    {
+      "id": "dpr_001",
+      "word": "all",
+      "frequency": 1
+    },
+    {
+      "id": "dpr_002",
+      "word": "am",
+      "frequency": 1
+    },
+    {
+      "id": "dpr_003",
+      "word": "are",
+      "frequency": 1
+    },
+    {
+      "id": "dpr_004",
+      "word": "at",
+      "frequency": 1
+    },
+    {
+      "id": "dpr_005",
+      "word": "ate",
+      "frequency": 1
+    },
+    {
+      "id": "dpr_006",
+      "word": "be",
+      "frequency": 1
+    },
+    {
+      "id": "dpr_007",
+      "word": "black",
+      "frequency": 1
+    },
+    {
+      "id": "dpr_008",
+      "word": "brown",
+      "frequency": 1
+    },
+    {
+      "id": "dpr_009",
+      "word": "but",
+      "frequency": 1
+    },
+    {
+      "id": "dpr_010",
+      "word": "came",
+      "frequency": 1
+    },
+    {
+      "id": "dpr_011",
+      "word": "did",
+      "frequency": 1
+    },
+    {
+      "id": "dpr_012",
+      "word": "do",
+      "frequency": 1
+    },
+    {
+      "id": "dpr_013",
+      "word": "eat",
+      "frequency": 1
+    },
+    {
+      "id": "dpr_014",
+      "word": "four",
+      "frequency": 1
+    },
+    {
+      "id": "dpr_015",
+      "word": "get",
+      "frequency": 1
+    },
+    {
+      "id": "dpr_016",
+      "word": "good",
+      "frequency": 1
+    },
+    {
+      "id": "dpr_017",
+      "word": "have",
+      "frequency": 1
+    },
+    {
+      "id": "dpr_018",
+      "word": "he",
+      "frequency": 1
+    },
+    {
+      "id": "dpr_019",
+      "word": "into",
+      "frequency": 1
+    },
+    {
+      "id": "dpr_020",
+      "word": "like",
+      "frequency": 1
+    },
+    {
+      "id": "dpr_021",
+      "word": "must",
+      "frequency": 1
+    },
+    {
+      "id": "dpr_022",
+      "word": "new",
+      "frequency": 1
+    },
+    {
+      "id": "dpr_023",
+      "word": "no",
+      "frequency": 1
+    },
+    {
+      "id": "dpr_024",
+      "word": "now",
+      "frequency": 1
+    },
+    {
+      "id": "dpr_025",
+      "word": "on",
+      "frequency": 1
+    },
+    {
+      "id": "dpr_026",
+      "word": "our",
+      "frequency": 1
+    },
+    {
+      "id": "dpr_027",
+      "word": "out",
+      "frequency": 1
+    },
+    {
+      "id": "dpr_028",
+      "word": "please",
+      "frequency": 1
+    },
+    {
+      "id": "dpr_029",
+      "word": "pretty",
+      "frequency": 1
+    },
+    {
+      "id": "dpr_030",
+      "word": "ran",
+      "frequency": 1
+    },
+    {
+      "id": "dpr_031",
+      "word": "ride",
+      "frequency": 1
+    },
+    {
+      "id": "dpr_032",
+      "word": "saw",
+      "frequency": 1
+    },
+    {
+      "id": "dpr_033",
+      "word": "say",
+      "frequency": 1
+    },
+    {
+      "id": "dpr_034",
+      "word": "she",
+      "frequency": 1
+    },
+    {
+      "id": "dpr_035",
+      "word": "so",
+      "frequency": 1
+    },
+    {
+      "id": "dpr_036",
+      "word": "soon",
+      "frequency": 1
+    },
+    {
+      "id": "dpr_037",
+      "word": "that",
+      "frequency": 1
+    },
+    {
+      "id": "dpr_038",
+      "word": "there",
+      "frequency": 1
+    },
+    {
+      "id": "dpr_039",
+      "word": "they",
+      "frequency": 1
+    },
+    {
+      "id": "dpr_040",
+      "word": "this",
+      "frequency": 1
+    },
+    {
+      "id": "dpr_041",
+      "word": "too",
+      "frequency": 1
+    },
+    {
+      "id": "dpr_042",
+      "word": "under",
+      "frequency": 1
+    },
+    {
+      "id": "dpr_043",
+      "word": "want",
+      "frequency": 1
+    },
+    {
+      "id": "dpr_044",
+      "word": "was",
+      "frequency": 1
+    },
+    {
+      "id": "dpr_045",
+      "word": "well",
+      "frequency": 1
+    },
+    {
+      "id": "dpr_046",
+      "word": "went",
+      "frequency": 1
+    },
+    {
+      "id": "dpr_047",
+      "word": "what",
+      "frequency": 1
+    },
+    {
+      "id": "dpr_048",
+      "word": "white",
+      "frequency": 1
+    },
+    {
+      "id": "dpr_049",
+      "word": "who",
+      "frequency": 1
+    },
+    {
+      "id": "dpr_050",
+      "word": "will",
+      "frequency": 1
+    },
+    {
+      "id": "dpr_051",
+      "word": "with",
+      "frequency": 1
+    },
+    {
+      "id": "dpr_052",
+      "word": "yes",
+      "frequency": 1
+    }
+  ]
+}

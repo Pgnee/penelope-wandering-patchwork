@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8">
+<style>body{margin:0;background:#1A0E08;color:white;font-family:monospace}
+canvas{display:block} .info{padding:8px;font-size:12px}</style>
+</head><body>
+<div class="info" id="status">Loading...</div>
+<canvas id="c" width="1280" height="520"></canvas>
+<script type="module">
+import * as THREE from './three.module.js';
+
+const F=(c,r=0.9,m=0)=>new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:m,flatShading:true});
+const S=(c,r=0.8,m=0)=>new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:m,flatShading:false});
+const FS=S;
+
+// ── STUFFIE MODEL (16 types) ──────────────────────────────────────────────────
+function buildStuffieModel(type){
+  const g=new THREE.Group();
+  const M=c=>S(c,0.88);
+  const Mf=c=>new THREE.MeshStandardMaterial({color:c,roughness:0.94,flatShading:false});
+  const Mg=c=>new THREE.MeshStandardMaterial({color:c,roughness:0.18,metalness:0.72}); // metallic
+  const sp=(r,seg=14)=>new THREE.SphereGeometry(r,seg,seg);
+  const cy=(rt,rb,h,seg=12)=>new THREE.CylinderGeometry(rt,rb,h,seg);
+  const co=(r,h,seg=8)=>new THREE.ConeGeometry(r,h,seg);
+  const bx=(w,h,d)=>new THREE.BoxGeometry(w,h,d);
+  const add=(geo,mat,x=0,y=0,z=0,sx=1,sy=1,sz=1,rx=0,ry=0,rz=0)=>{
+    const m=new THREE.Mesh(geo,mat);
+    m.position.set(x,y,z); m.scale.set(sx,sy,sz);
+    m.rotation.set(rx,ry,rz); m.castShadow=true; g.add(m); return m;
+  };
+  // Per-type color palette
+  const palette={
+    bunny:   [0xF5EDD8,0xF8C0C0,0x1A0808,0xD06060,0xD0A0E0],
+    bear:    [0xC89060,0xA87040,0x100808,0xB06040,0xE0C060],
+    cat:     [0xB8B8C0,0xF8B8C0,0x304830,0xC07080,0x80C0E0],
+    frog:    [0x60B040,0x40D060,0x103010,0x50A030,0xF0E040],
+    dragon:  [0x8848C8,0xFF8040,0x200810,0xE84070,0xFFD040],
+    owl:     [0x8898D0,0xF8E0A0,0xF09020,0xF0A020,0xF8F8F8],
+    fox:     [0xE87030,0xF8E0C0,0x2A1808,0x2A0808,0xF8F8F8],
+    elephant:[0xB0A8C0,0xD8C8E0,0x100808,0x9888B0,0xF8D8E8],
+    unicorn: [0xF0D8FF,0xFFD0E8,0x301848,0xE888C0,0xFFB0D8],
+    penguin: [0x2A2A38,0xF8F8F0,0x1A1020,0xE89030,0xE89030],
+    deer:    [0xA87848,0xF8D0C0,0x2A1808,0xB06040,0xF8F8F8],
+    raccoon: [0x888898,0xD0C8C0,0x100808,0x282030,0x3A3848],
+    panda:   [0xE8E8E8,0xE8E8E8,0x100808,0x1A1A1A,0xF8E0E0],
+    narwhal: [0x40A0D0,0xF0F8FF,0x101828,0x2880B0,0xE8F8FF],
+    whale:   [0x5080C0,0xE0EEFF,0x101828,0x3060A0,0xE0EEFF],
+    hedgehog:[0xA08060,0xF8D0C0,0x180808,0xA06040,0xE0C8A0],
+    squirrel:[0xA86830,0xF8D0B0,0x180808,0xA06040,0xD07020],
+  };
+  const [bodyCol,innerCol,eyeCol,noseCol,accCol]=palette[type]||palette.bunny;
+
+  // ── MARINE HELPERS (horizontal body for narwhal/whale) ──
+  const isMarine=type==='narwhal'||type==='whale';
+
+  if(!isMarine){
+    // Upright stuffie base: body + head + limbs
+    // Body
+    const bScale={frog:[1.1,0.82,1.05],elephant:[1.2,1.08,1.0],penguin:[0.90,1.18,0.90]}[type]||[0.92,1.06,0.86];
+    add(sp(0.205,18),M(bodyCol),0,0.21,0,...bScale);
+    // Tummy/belly patch (lighter inner area)
+    const noTummy=['dragon','raccoon'];
+    if(!noTummy.includes(type)){
+      const tCol=type==='penguin'?innerCol:0xF8F0E0;
+      add(sp(0.132,12),Mf(tCol),0,0.22,0.145, 1,0.85,0.48);
+    }
+    // Stubby arms (left + right)
+    const armY=0.30, armZ=0.02;
+    const armGeo=sp(0.062,10);
+    // panda, penguin, elephant have custom limbs — skip shared ones
+    if(!['narwhal','whale','frog','penguin','panda','elephant'].includes(type)){
+      [[-0.20,armY,armZ],[0.20,armY,armZ]].forEach(([ax,ay,az])=>{
+        add(armGeo,M(bodyCol),ax,ay,az,0.72,0.88,0.72);
+      });
+    }
+    // Stubby legs (left + right)
+    if(!['narwhal','whale','frog','penguin','panda','elephant'].includes(type)){
+      [[-0.10,0.04,0.06],[0.10,0.04,0.06]].forEach(([lx,ly,lz])=>{
+        add(cy(0.048,0.052,0.11,8),M(bodyCol),lx,ly,lz);
+      });
+    }
+    // Head
+    const hSize=type==='owl'?0.195:type==='elephant'?0.165:0.178;
+    const hY=type==='elephant'?0.55:type==='owl'?0.56:0.54;
+    add(sp(hSize,18),M(bodyCol),0,hY,0, 1.04,1.0,1.0);
+
+    // ── TYPE-SPECIFIC EARS / TOP FEATURES ──
+    if(type==='bunny'){
+      [[-0.078,0.78,0.01],[0.078,0.78,0.01]].forEach(([ex,ey,ez])=>{
+        add(cy(0.026,0.030,0.24,10),M(bodyCol),ex,ey,ez);
+        add(cy(0.013,0.015,0.22,10),M(innerCol),ex,ey,ez+0.018, 0.78,1,1);
+        add(sp(0.032,8),Mf(0xF8F4F0),ex,0.22,-0.22); // tail (one per ear loop, just add for second)
+      });
+      // Bow
+      const bm=Mf(accCol);
+      [-0.024,0.024].forEach(dx=>add(sp(0.040,8),bm,dx,0.68,0.145, 0.58,0.50,0.68));
+      add(sp(0.016,7),bm, 0,0.68,0.148);
+    } else if(type==='bear'){
+      [[-0.135,0.65,0],[0.135,0.65,0]].forEach(([ex,ey,ez])=>{
+        add(sp(0.082,12),M(bodyCol),ex,ey,ez);
+        add(sp(0.048,10),M(innerCol),ex,ey,ez+0.055);
+      });
+    } else if(type==='cat'){
+      [[-0.11,0.73,0.01],[0.11,0.73,0.01]].forEach(([ex,ey,ez])=>{
+        add(co(0.060,0.14,5),M(bodyCol),ex,ey,ez);
+        add(co(0.034,0.088,5),M(innerCol),ex,ey,ez+0.022, 0.82,0.82,0.82);
+      });
+      // Whiskers (6 thin cylinders)
+      [[-0.13,0.50,0.14],[-0.11,0.49,0.13],[-0.09,0.50,0.15],
+       [0.13,0.50,0.14],[0.11,0.49,0.13],[0.09,0.50,0.15]].forEach(([wx,wy,wz])=>{
+        add(cy(0.003,0.003,0.096,4),Mf(0xD8D0C8),wx,wy,wz, 1,1,1, 0,0, wx>0?-0.25:0.25);
+      });
+    } else if(type==='frog'){
+      // Eye bumps on top of head
+      [[-0.09,0.71],[0.09,0.71]].forEach(([ex,ey])=>{
+        add(sp(0.060,12),M(bodyCol),ex,ey,0.04);
+      });
+      // webbed feet
+      [[-0.12,0.03,0.09],[0.12,0.03,0.09]].forEach(([fx,fy,fz])=>{
+        add(sp(0.065,10),M(bodyCol),fx,fy,fz, 1.4,0.45,1.1);
+      });
+    } else if(type==='dragon'){
+      // Small round horns
+      [[-0.065,0.72,-0.01],[0.065,0.72,-0.01]].forEach(([hx,hy,hz])=>{
+        add(co(0.024,0.090,5),M(accCol),hx,hy,hz);
+      });
+      // Back ridge spines (5 small cones along spine)
+      [0.36,0.28,0.20,0.14,0.08].forEach((ry,i)=>{
+        add(co(0.018,0.065,4),M(accCol),0,ry,-0.175, 1,1,1, 0.35,0,0);
+      });
+      // Wings (flat triangular membranes)
+      [[-1],[1]].forEach(([s])=>{
+        const wm=Mf(0x6030A8);
+        add(co(0.10,0.22,4),Mf(0x6030A8),s*0.22,0.35,-0.06, 0.55,1,0.38, 0,s*0.3, s*1.1);
+      });
+      // Dragon tail (tapered)
+      add(cy(0.042,0.010,0.28,8),M(bodyCol), 0,0.12,-0.24, 1,1,1, 0.35,0,0);
+      add(bx(0.040,0.030,0.036),M(accCol), 0,0.01,-0.36);
+      // Inner mouth color patch
+      add(sp(0.092,10),Mf(innerCol), 0,0.49,0.16, 1.1,0.78,0.52);
+    } else if(type==='owl'){
+      // Feather ear tufts (short cones)
+      [[-0.085,0.73,-0.01],[0.085,0.73,-0.01]].forEach(([ex,ey,ez])=>{
+        add(co(0.034,0.095,5),M(bodyCol),ex,ey,ez);
+        add(co(0.018,0.055,5),M(innerCol),ex,ey,ez+0.005, 0.8,0.8,0.8);
+      });
+      // Large facial disc (lighter face ring)
+      add(sp(0.155,14),Mf(innerCol), 0,0.565,0.065, 1.15,0.85,0.42);
+      // Wing patches on sides of body
+      [[-1],[1]].forEach(([s])=>{
+        add(sp(0.115,12),M(bodyCol),s*0.185,0.22,-0.04, 0.52,0.90,0.70);
+      });
+      // Tiny beak (orange cone)
+      add(co(0.022,0.060,4),Mf(noseCol), 0,0.535,0.186, 1,1,1, -Math.PI/2,0,0);
+      // Talons (tiny feet)
+      [[-0.06,0.02,0.08],[0.06,0.02,0.08]].forEach(([tx,ty,tz])=>{
+        add(cy(0.014,0.010,0.07,5),Mf(noseCol),tx,ty,tz, 1,1,1, 0.3,0,0);
+      });
+    } else if(type==='fox'){
+      // Pointed triangular ears
+      [[-0.11,0.72,-0.01],[0.11,0.72,-0.01]].forEach(([ex,ey,ez])=>{
+        add(co(0.058,0.135,5),M(bodyCol),ex,ey,ez);
+        add(co(0.028,0.075,5),M(innerCol),ex,ey,ez+0.02, 0.7,0.7,0.7);
+      });
+      // Muzzle (elongated snout)
+      add(sp(0.072,12),M(bodyCol), 0,0.50,0.172, 0.80,0.72,1.10);
+      // White face markings
+      add(sp(0.095,12),Mf(innerCol), 0,0.54,0.115, 1.1,0.72,0.42);
+      // Fluffy multi-sphere tail
+      [[0,0.28,-0.22],[0.04,0.30,-0.26],[-0.04,0.26,-0.27],[0.02,0.34,-0.25]].forEach(([tx,ty,tz])=>{
+        add(sp(0.095+Math.random()*0.02,10),Mf(0xF8F8F8),tx,ty,tz);
+      });
+      add(sp(0.082,10),M(bodyCol), 0,0.24,-0.21);
+      add(sp(0.060,10),M(bodyCol), 0.05,0.32,-0.24);
+    } else if(type==='elephant'){
+      // Big floppy ears (large flat spheres)
+      [[-1],[1]].forEach(([s])=>{
+        add(sp(0.155,14),M(bodyCol),s*0.305,0.26,0, 0.38,1.2,0.88);
+        add(sp(0.115,12),Mf(innerCol),s*0.322,0.26,0.02, 0.28,0.95,0.72);
+      });
+      // Trunk (descending chain)
+      add(cy(0.040,0.032,0.14,10),M(bodyCol), 0,0.42,0.18, 1,1,1, 0.25,0,0);
+      add(cy(0.030,0.022,0.12,10),M(bodyCol), 0,0.30,0.24, 1,1,1, 0.45,0,0);
+      add(sp(0.030,10),M(bodyCol), 0,0.21,0.29);
+      // 4 legs (stout)
+      [[-0.10,0.03,0.07],[0.10,0.03,0.07],[-0.10,0.03,-0.07],[0.10,0.03,-0.07]].forEach(([lx,ly,lz])=>{
+        add(cy(0.058,0.062,0.13,8),M(bodyCol),lx,ly,lz);
+      });
+      // Small tail
+      add(cy(0.016,0.008,0.09,6),M(bodyCol), 0,0.22,-0.205, 1,1,1, -0.3,0,0);
+      add(sp(0.022,8),Mf(innerCol), 0,0.16,-0.25);
+    } else if(type==='unicorn'){
+      // Round horse-like ears
+      [[-0.095,0.71,-0.01],[0.095,0.71,-0.01]].forEach(([ex,ey,ez])=>{
+        add(co(0.040,0.10,5),M(bodyCol),ex,ey,ez);
+        add(co(0.020,0.060,5),M(innerCol),ex,ey,ez+0.015, 0.75,0.75,0.75);
+      });
+      // Horn (spiral suggestion — tall thin cone)
+      add(co(0.018,0.22,8),Mg(0xFFD8A0), 0,0.79,0.03);
+      // Flowing mane (cluster of elongated spheres)
+      [[-0.14,0.61,-0.09,0.48],[0,0.64,-0.12,0.56],[-0.09,0.56,-0.14,0.44]].forEach(([mx,my,mz,sc])=>{
+        add(sp(0.055,10),Mf(accCol),mx,my,mz, 0.60,sc,0.60);
+      });
+      add(sp(0.045,10),Mf(0xD0A8FF), -0.17,0.55,-0.07, 0.52,0.68,0.52);
+      // Tail
+      [[0,0.24,-0.22],[0.04,0.30,-0.26],[-0.04,0.20,-0.25]].forEach(([tx,ty,tz])=>{
+        add(sp(0.075,10),Mf(accCol),tx,ty,tz, 0.72,0.88,0.72);
+      });
+    } else if(type==='penguin'){
+      // Small round ears/head bumps (penguins have no ears — small head)
+      // Flipper-style flat arms replace the normal arms
+      [[-0.195,0.28,0.01],[0.195,0.28,0.01]].forEach(([px,py,pz])=>{
+        add(sp(0.072,10),M(bodyCol),px,py,pz, 0.40,1.05,0.62);
+      });
+      // White belly oval (override tummy)
+      add(sp(0.145,14),Mf(innerCol), 0,0.22,0.155, 1.05,0.92,0.45);
+      // Orange feet
+      [[-0.08,0.01,0.10],[0.08,0.01,0.10]].forEach(([fx,fy,fz])=>{
+        add(sp(0.050,10),Mf(accCol),fx,fy,fz, 1.4,0.38,1.0);
+      });
+      // Beak (small orange cone)
+      add(co(0.022,0.055,4),Mf(accCol), 0,0.545,0.183, 1,1,1, -Math.PI/2,0,0);
+    } else if(type==='deer'){
+      // Large oval ears
+      [[-0.155,0.64,0.01],[0.155,0.64,0.01]].forEach(([ex,ey,ez])=>{
+        add(sp(0.082,12),M(bodyCol),ex,ey,ez, 0.70,1.1,0.55);
+        add(sp(0.052,10),Mf(innerCol),ex,ey,ez+0.022, 0.52,0.82,0.38);
+      });
+      // Short antlers (Y-shape: main stem + fork)
+      [[-0.07,0.72,0],[0.07,0.72,0]].forEach(([ax,ay,az])=>{
+        add(cy(0.012,0.014,0.12,6),Mf(0xD4A060),ax,ay,az);
+        add(cy(0.010,0.010,0.08,6),Mf(0xD4A060),ax-0.025*Math.sign(ax),ay+0.085,az, 1,1,1, 0,0, Math.sign(ax)*0.5);
+        add(cy(0.010,0.010,0.07,6),Mf(0xD4A060),ax+0.018*Math.sign(ax),ay+0.08,az, 1,1,1, 0,0, -Math.sign(ax)*0.3);
+      });
+      // Neck (visible)
+      add(cy(0.068,0.075,0.10,10),M(bodyCol), 0,0.47,0.01);
+      // Back spots (light flecks)
+      [[-0.09,0.32,-0.12],[0.07,0.28,-0.14],[0.12,0.20,-0.10]].forEach(([sx,sy,sz])=>{
+        add(sp(0.028,8),Mf(0xF8E8C0),sx,sy,sz);
+      });
+    } else if(type==='raccoon'){
+      // Round ears with dark tips
+      [[-0.13,0.65,0],[0.13,0.65,0]].forEach(([ex,ey,ez])=>{
+        add(sp(0.075,10),M(bodyCol),ex,ey,ez);
+        add(sp(0.040,8),M(accCol),ex,ey+0.025,ez+0.008); // dark tip
+      });
+      // Mask patches (dark ovals over eyes)
+      [[-0.068,0.535,0.165],[0.068,0.535,0.165]].forEach(([mx,my,mz])=>{
+        add(sp(0.050,10),M(accCol),mx,my,mz, 1.0,0.82,0.58);
+      });
+      // Ringed tail (alternating segments)
+      const tSegCols=[0x888898,0x282030,0x888898,0x282030,0x888898];
+      tSegCols.forEach((tc,i)=>{
+        add(cy(0.060-i*0.006,0.055-i*0.006,0.076,10),M(tc), 0,0.25-i*0.035,-0.19-i*0.055, 1,1,1, 0.30,0,0);
+      });
+    } else if(type==='panda'){
+      // Black ears
+      [[-0.13,0.655,0],[0.13,0.655,0]].forEach(([ex,ey,ez])=>{
+        add(sp(0.075,10),M(0x1A1A1A),ex,ey,ez);
+      });
+      // Black eye patches
+      [[-0.068,0.54,0.145],[0.068,0.54,0.145]].forEach(([px,py,pz])=>{
+        add(sp(0.060,10),M(0x1A1A1A),px,py,pz, 1.1,0.95,0.55);
+      });
+      // Black arms
+      [[-0.185,0.275,0.01],[0.185,0.275,0.01]].forEach(([ax,ay,az])=>{
+        add(sp(0.072,10),M(0x1A1A1A),ax,ay,az, 0.72,0.88,0.72);
+      });
+      // Black legs
+      [[-0.09,0.02,0.06],[0.09,0.02,0.06]].forEach(([lx,ly,lz])=>{
+        add(cy(0.050,0.054,0.11,8),M(0x1A1A1A),lx,ly,lz);
+      });
+    } else if(type==='hedgehog'){
+      // Small round ears
+      [[-0.10,0.60,0.02],[0.10,0.60,0.02]].forEach(([ex,ey,ez])=>{
+        add(sp(0.058,10),M(bodyCol),ex,ey,ez);
+      });
+      // Pointed snout
+      add(sp(0.065,12),M(bodyCol), 0,0.51,0.192, 0.75,0.65,1.20);
+      // Back spines (grid of small cones)
+      const spinePositions=[];
+      for(let row=0;row<3;row++){for(let col=-2;col<=2;col++){
+        const sx=col*0.055, sy=0.38-row*0.06, sz=-0.12-row*0.04;
+        spinePositions.push([sx,sy,sz, 0.28-row*0.04]);
+      }}
+      spinePositions.forEach(([sx,sy,sz,ang])=>{
+        add(co(0.012,0.072,4),M(accCol),sx,sy,sz, 1,1,1, -ang*0.8,0,0);
+      });
+      // Additional spine rows
+      for(let col=-1;col<=1;col++){
+        add(co(0.011,0.065,4),M(accCol),col*0.06,0.32,-0.22, 1,1,1, -0.55,0,0);
+      }
+    } else if(type==='squirrel'){
+      // Small round ears
+      [[-0.11,0.66,0],[0.11,0.66,0]].forEach(([ex,ey,ez])=>{
+        add(sp(0.060,10),M(bodyCol),ex,ey,ez);
+        add(sp(0.034,8),Mf(innerCol),ex,ey,ez+0.028);
+      });
+      // Cheek pouches
+      [[-0.11,0.50,0.12],[0.11,0.50,0.12]].forEach(([cx,cy2,cz])=>{
+        add(sp(0.058,10),M(bodyCol),cx,cy2,cz);
+      });
+      // ENORMOUS fluffy tail
+      [[0,0.34,-0.22],[0.05,0.40,-0.25],[-0.04,0.44,-0.22],[0,0.52,-0.18],
+       [0.04,0.46,-0.16],[-0.03,0.38,-0.26]].forEach(([tx,ty,tz])=>{
+        const r=0.090+Math.abs(tx+tz)*0.08;
+        add(sp(r,12),M(bodyCol),tx,ty,tz);
+      });
+      // Tail tip (lighter)
+      add(sp(0.072,10),Mf(0xF8E0C0), 0,0.56,-0.16);
+      // Tiny acorn in hands
+      add(sp(0.032,10),Mf(0xA07030), 0.22,0.285,0.08);
+      add(co(0.030,0.022,6),Mf(0x705020), 0.22,0.306,0.08, 1,1,1, Math.PI,0,0);
+    }
+
+    // ── SHARED EYES (positioned per type) ──
+    const eyeConfig={
+      frog:[0,0.71,0.058,0.028,0.9], owl:[0,0.565,0.170,0.038,1.2],
+    };
+    const [,eyeY=0.535,eyeZ=0.165,eyeR=0.030,eyeSc=1]=eyeConfig[type]||[];
+    const spread=type==='owl'?0.090:0.068;
+    [[-spread,eyeY,eyeZ],[spread,eyeY,eyeZ]].forEach(([ex,ey,ez])=>{
+      add(sp(eyeR,10),new THREE.MeshStandardMaterial({color:0xFFFFFF,roughness:0.3}),ex,ey,ez, 1,1.1*eyeSc,0.72*eyeSc);
+      add(sp(eyeR*0.76,8),new THREE.MeshStandardMaterial({color:eyeCol,roughness:0.2}),ex,ey,ez+eyeR*0.5);
+      add(sp(eyeR*0.27,6),new THREE.MeshStandardMaterial({color:0xFFFFFF,emissive:0xFFFFFF,emissiveIntensity:0.6}),ex+eyeR*0.3,ey+eyeR*0.3,ez+eyeR);
+    });
+    // ── NOSE ──
+    if(!['owl','penguin'].includes(type)){
+      const nY=type==='frog'?0.51:type==='elephant'?0.42:0.497;
+      const nZ=type==='frog'?0.062:0.178;
+      add(sp(0.018,10),new THREE.MeshStandardMaterial({color:noseCol,roughness:0.7}),0,nY,nZ, 1.2,0.88,0.68);
+      // Smile dots
+      [[-0.022,nY-0.006,nZ],[0,nY-0.013,nZ+0.002],[0.022,nY-0.006,nZ]].forEach(([sx,sy,sz])=>{
+        add(sp(0.006,6),new THREE.MeshStandardMaterial({color:noseCol,roughness:0.8}),sx,sy,sz);
+      });
+    }
+
+  } else {
+    // ── MARINE BODY (horizontal torpedo orientation) ──
+    const isNarwhal=type==='narwhal';
+
+    // Main body (horizontal elongated)
+    add(sp(0.22,18),M(bodyCol), 0,0.20,0, isNarwhal?0.78:1.0, 1.0, isNarwhal?2.1:1.8);
+
+    // Belly stripe (lighter underside)
+    add(sp(0.20,16),Mf(innerCol), 0,0.19,0, 0.62,0.62,isNarwhal?1.8:1.55);
+
+    // Eyes (on the sides of the head)
+    [[-0.18,0.22,-0.36],[0.18,0.22,-0.36]].forEach(([ex,ey,ez])=>{
+      add(sp(0.028,10),new THREE.MeshStandardMaterial({color:0xFFFFFF,roughness:0.3}),ex,ey,ez);
+      add(sp(0.020,8),new THREE.MeshStandardMaterial({color:eyeCol,roughness:0.2}),ex,ey,ez-0.015);
+      add(sp(0.008,6),new THREE.MeshStandardMaterial({color:0xFFFFFF,emissive:0xFFFFFF,emissiveIntensity:0.6}),ex+0.008,ey+0.008,ez-0.024);
+    });
+
+    // Side flippers
+    [[-1],[1]].forEach(([s])=>{
+      add(sp(0.092,12),M(bodyCol),s*0.22,0.20,0.06, 0.40,0.55,0.82);
+    });
+
+    // Tail (whale-tail shape: two flat lobes)
+    [[-0.12,0.20,0.40],[0.12,0.20,0.40]].forEach(([tx,ty,tz])=>{
+      add(sp(0.078,10),M(bodyCol),tx,ty,tz, 1.05,0.42,0.90);
+    });
+
+    if(isNarwhal){
+      // Long spiral horn
+      add(co(0.020,0.50,8),Mg(0xF0F8FF), 0,0.25,-0.60, 1,1,1, Math.PI/2*0.08,0,0);
+      // Horn color rings (suggestion of spiral)
+      [0.08,0.18,0.28,0.38].forEach((ht,i)=>{
+        add(new THREE.TorusGeometry(0.018,0.005,5,12),Mf(0xC8E8FF), 0,0.25,-0.39-ht*1.0, 1,1,1, Math.PI/2,0,0);
+      });
+    } else {
+      // Whale spout bump
+      add(cy(0.030,0.020,0.065,8),M(bodyCol), 0,0.425,-0.20);
+      add(sp(0.040,10),M(bodyCol), 0,0.445,-0.20);
+      // Smile line (simple smile suggestion)
+      add(new THREE.TorusGeometry(0.060,0.008,5,10,Math.PI),Mf(noseCol), 0,0.185,-0.38, 1,1,1, 0,Math.PI,0);
+    }
+  }
+
+  g.traverse(m=>{if(m.isMesh)m.castShadow=true;});
+  return g;
+}
+
+
+const types=['bunny','bear','cat','frog','dragon','owl','fox','elephant',
+             'unicorn','penguin','deer','raccoon','panda','narwhal','whale',
+             'hedgehog','squirrel'];
+
+const renderer=new THREE.WebGLRenderer({canvas:document.getElementById('c'),antialias:true});
+renderer.setPixelRatio(1);
+renderer.toneMapping=THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure=1.3;
+renderer.outputColorSpace=THREE.SRGBColorSpace;
+renderer.shadowMap.enabled=true;
+
+const scene=new THREE.Scene();
+scene.background=new THREE.Color(0x1A0E08);
+scene.add(new THREE.HemisphereLight(0xFFD090,0x3A1808,0.7));
+const dl=new THREE.DirectionalLight(0xFFEED0,1.4);
+dl.position.set(5,10,8); dl.castShadow=true; scene.add(dl);
+const pl=new THREE.PointLight(0xFF9030,2.5,60);
+pl.position.set(0,6,6); scene.add(pl);
+
+const camera=new THREE.PerspectiveCamera(58,1280/520,0.1,100);
+camera.position.set(0,0.9,8.2);
+camera.lookAt(0,0.4,0);
+
+const COLS=9, ROWS=2;
+let errors=[];
+types.forEach((t,i)=>{
+  try{
+    const model=buildStuffieModel(t);
+    const col=i%COLS, row=Math.floor(i/COLS);
+    model.position.set(col*1.42-5.7, row*-1.5, 0);
+    model.scale.setScalar(0.88);
+    scene.add(model);
+  }catch(e){
+    errors.push(t+': '+e.message);
+  }
+});
+
+renderer.render(scene, camera);
+
+const status=document.getElementById('status');
+if(errors.length>0){
+  status.textContent='ERRORS: '+errors.join(', ');
+  status.style.color='#FF4040';
+}else{
+  status.textContent='✓ All '+types.length+' stuffie types rendered successfully';
+  status.style.color='#80FF80';
+}
+
+// Gentle rotation animation
+let t=0;
+function animate(){
+  requestAnimationFrame(animate);
+  t+=0.01;
+  scene.traverse(obj=>{
+    if(obj.isGroup&&obj.parent===scene){
+      obj.rotation.y=Math.sin(t*0.5+obj.position.x*0.3)*0.25;
+    }
+  });
+  renderer.render(scene,camera);
+}
+animate();
+</script>
+</body></html>

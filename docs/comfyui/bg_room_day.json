@@ -1,0 +1,17 @@
+{
+  "_comment": "Placeholder ComfyUI workflow — replace with actual exported graph from ComfyUI",
+  "workflow_name": "bg_room_day",
+  "description": "Generate cozy bedroom/den background for the home scene, daytime",
+  "nodes": {
+    "note": "Export the real workflow from ComfyUI via Save (API format) and overwrite this file."
+  },
+  "prompt_positive": "cozy children's bedroom interior, storybook illustration style, warm pastel colors, wooden floor, rug, window with curtains, soft daylight, shelf with toys, no characters, side view",
+  "prompt_negative": "photo, realistic, 3d render, dark, scary, neon, text, watermark, signature, people, animals",
+  "model": "sdxl_base_1.0 or ponyDiffusionV6",
+  "sampler": "euler_ancestral",
+  "steps": 30,
+  "cfg": 7.0,
+  "seed": 123,
+  "resolution": "1920x1080",
+  "post_processing": ["realesrgan_4x_upscale", "crop_to_1280x720"]
+}

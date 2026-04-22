@@ -1,0 +1,975 @@
+{
+  "generated_at": "2026-04-22T06:55:16.357692+00:00",
+  "passages": [
+    {
+      "grade": "K",
+      "id": "p_K_featured",
+      "title": "Elenor and the Sun",
+      "featured": true,
+      "metrics": {
+        "word_count": 49,
+        "flesch_kincaid_grade": -1.23,
+        "flesch_reading_ease": 111.18,
+        "smog_index": 4.78
+      },
+      "issues": [],
+      "regen": false
+    },
+    {
+      "grade": "K",
+      "id": "p_K_01",
+      "title": "Sunshine Seed",
+      "featured": false,
+      "metrics": {
+        "word_count": 40,
+        "flesch_kincaid_grade": 0.52,
+        "flesch_reading_ease": 100.24,
+        "smog_index": 3.13
+      },
+      "issues": [],
+      "regen": false
+    },
+    {
+      "grade": "K",
+      "id": "p_K_02",
+      "title": "Rainy Day Friends",
+      "featured": false,
+      "metrics": {
+        "word_count": 66,
+        "flesch_kincaid_grade": 4.0,
+        "flesch_reading_ease": 83.18,
+        "smog_index": 6.87
+      },
+      "issues": [
+        "fk_grade_high_vs_target"
+      ],
+      "regen": true
+    },
+    {
+      "grade": "K",
+      "id": "p_K_03",
+      "title": "The Kitten and the Quilt",
+      "featured": false,
+      "metrics": {
+        "word_count": 34,
+        "flesch_kincaid_grade": 0.3,
+        "flesch_reading_ease": 100.5,
+        "smog_index": 3.13
+      },
+      "issues": [],
+      "regen": false
+    },
+    {
+      "grade": "K",
+      "id": "p_K_04",
+      "title": "Spring Nest",
+      "featured": false,
+      "metrics": {
+        "word_count": 38,
+        "flesch_kincaid_grade": -0.43,
+        "flesch_reading_ease": 107.82,
+        "smog_index": 3.13
+      },
+      "issues": [],
+      "regen": false
+    },
+    {
+      "grade": "K",
+      "id": "p_K_05",
+      "title": "Muffin Magic with Grandma",
+      "featured": false,
+      "metrics": {
+        "word_count": 34,
+        "flesch_kincaid_grade": 3.07,
+        "flesch_reading_ease": 80.6,
+        "smog_index": 5.15
+      },
+      "issues": [
+        "fk_grade_high_vs_target"
+      ],
+      "regen": true
+    },
+    {
+      "grade": "K",
+      "id": "p_K_06",
+      "title": "Sunny Rug Friends",
+      "featured": false,
+      "metrics": {
+        "word_count": 51,
+        "flesch_kincaid_grade": 2.06,
+        "flesch_reading_ease": 93.28,
+        "smog_index": 6.18
+      },
+      "issues": [],
+      "regen": false
+    },
+    {
+      "grade": "K",
+      "id": "p_K_07",
+      "title": "Snowy Window",
+      "featured": false,
+      "metrics": {
+        "word_count": 32,
+        "flesch_kincaid_grade": 2.65,
+        "flesch_reading_ease": 90.32,
+        "smog_index": 3.13
+      },
+      "issues": [
+        "fk_grade_high_vs_target"
+      ],
+      "regen": true
+    },
+    {
+      "grade": "K",
+      "id": "p_K_08",
+      "title": "Luna's Draw",
+      "featured": false,
+      "metrics": {
+        "word_count": 41,
+        "flesch_kincaid_grade": 1.66,
+        "flesch_reading_ease": 92.27,
+        "smog_index": 3.13
+      },
+      "issues": [],
+      "regen": false
+    },
+    {
+      "grade": "K",
+      "id": "p_K_09",
+      "title": "Little Lucy and Her Bear",
+      "featured": false,
+      "metrics": {
+        "word_count": 38,
+        "flesch_kincaid_grade": 2.41,
+        "flesch_reading_ease": 86.25,
+        "smog_index": 5.15
+      },
+      "issues": [],
+      "regen": false
+    },
+    {
+      "grade": "1",
+      "id": "p_1_featured",
+      "title": "Floyd Finds the Quilt",
+      "featured": true,
+      "metrics": {
+        "word_count": 72,
+        "flesch_kincaid_grade": 1.62,
+        "flesch_reading_ease": 97.67,
+        "smog_index": 5.03
+      },
+      "issues": [],
+      "regen": false
+    },
+    {
+      "grade": "1",
+      "id": "p_1_01",
+      "title": "Sunbeam's Journey",
+      "featured": false,
+      "metrics": {
+        "word_count": 48,
+        "flesch_kincaid_grade": 1.5,
+        "flesch_reading_ease": 95.0,
+        "smog_index": 5.15
+      },
+      "issues": [],
+      "regen": false
+    },
+    {
+      "grade": "1",
+      "id": "p_1_02",
+      "title": "Lily and Max's Rainy Day",
+      "featured": false,
+      "metrics": {
+        "word_count": 48,
+        "flesch_kincaid_grade": 0.05,
+        "flesch_reading_ease": 103.26,
+        "smog_index": 5.68
+      },
+      "issues": [],
+      "regen": false
+    },
+    {
+      "grade": "1",
+      "id": "p_1_03",
+      "title": "Kitty's Warm Spot",
+      "featured": false,
+      "metrics": {
+        "word_count": 52,
+        "flesch_kincaid_grade": 1.83,
+        "flesch_reading_ease": 95.17,
+        "smog_index": 3.13
+      },
+      "issues": [],
+      "regen": false
+    },
+    {
+      "grade": "1",
+      "id": "p_1_04",
+      "title": "Little Bird's Nest",
+      "featured": false,
+      "metrics": {
+        "word_count": 63,
+        "flesch_kincaid_grade": 1.41,
+        "flesch_reading_ease": 101.01,
+        "smog_index": 5.29
+      },
+      "issues": [],
+      "regen": false
+    },
+    {
+      "grade": "1",
+      "id": "p_1_05",
+      "title": "Muffin Magic with Grandma",
+      "featured": false,
+      "metrics": {
+        "word_count": 52,
+        "flesch_kincaid_grade": 3.46,
+        "flesch_reading_ease": 80.58,
+        "smog_index": 5.03
+      },
+      "issues": [],
+      "regen": false
+    },
+    {
+      "grade": "1",
+      "id": "p_1_06",
+      "title": "Sunshine Share",
+      "featured": false,
+      "metrics": {
+        "word_count": 55,
+        "flesch_kincaid_grade": 2.54,
+        "flesch_reading_ease": 89.11,
+        "smog_index": 6.63
+      },
+      "issues": [],
+      "regen": false
+    },
+    {
+      "grade": "1",
+      "id": "p_1_07",
+      "title": "Snowy Window",
+      "featured": false,
+      "metrics": {
+        "word_count": 36,
+        "flesch_kincaid_grade": 3.14,
+        "flesch_reading_ease": 83.25,
+        "smog_index": 5.46
+      },
+      "issues": [],
+      "regen": false
+    },
+    {
+      "grade": "1",
+      "id": "p_1_08",
+      "title": "Luna's Moon Drawing",
+      "featured": false,
+      "metrics": {
+        "word_count": 33,
+        "flesch_kincaid_grade": 0.14,
+        "flesch_reading_ease": 103.83,
+        "smog_index": 3.13
+      },
+      "issues": [],
+      "regen": false
+    },
+    {
+      "grade": "1",
+      "id": "p_1_09",
+      "title": "Reading Time",
+      "featured": false,
+      "metrics": {
+        "word_count": 52,
+        "flesch_kincaid_grade": 0.04,
+        "flesch_reading_ease": 101.91,
+        "smog_index": 5.37
+      },
+      "issues": [],
+      "regen": false
+    },
+    {
+      "grade": "2",
+      "id": "p_2_featured",
+      "title": "A Quiet Morning",
+      "featured": true,
+      "metrics": {
+        "word_count": 101,
+        "flesch_kincaid_grade": 4.29,
+        "flesch_reading_ease": 86.8,
+        "smog_index": 7.17
+      },
+      "issues": [],
+      "regen": false
+    },
+    {
+      "grade": "2",
+      "id": "p_2_01",
+      "title": "The Sunlit Seed",
+      "featured": false,
+      "metrics": {
+        "word_count": 74,
+        "flesch_kincaid_grade": 2.18,
+        "flesch_reading_ease": 91.4,
+        "smog_index": 5.57
+      },
+      "issues": [],
+      "regen": false
+    },
+    {
+      "grade": "2",
+      "id": "p_2_02",
+      "title": "Friends in the Rain",
+      "featured": false,
+      "metrics": {
+        "word_count": 64,
+        "flesch_kincaid_grade": 2.3,
+        "flesch_reading_ease": 91.22,
+        "smog_index": 6.43
+      },
+      "issues": [],
+      "regen": false
+    },
+    {
+      "grade": "2",
+      "id": "p_2_03",
+      "title": "Quiet Moment 3",
+      "featured": false,
+      "metrics": {
+        "word_count": 30,
+        "flesch_kincaid_grade": 0.71,
+        "flesch_reading_ease": 103.34,
+        "smog_index": 3.13
+      },
+      "issues": [],
+      "regen": false
+    },
+    {
+      "grade": "2",
+      "id": "p_2_04",
+      "title": "Bella's Nest",
+      "featured": false,
+      "metrics": {
+        "word_count": 60,
+        "flesch_kincaid_grade": 1.89,
+        "flesch_reading_ease": 94.88,
+        "smog_index": 5.15
+      },
+      "issues": [],
+      "regen": false
+    },
+    {
+      "grade": "2",
+      "id": "p_2_05",
+      "title": "Muffin Magic with Grandma",
+      "featured": false,
+      "metrics": {
+        "word_count": 70,
+        "flesch_kincaid_grade": 3.24,
+        "flesch_reading_ease": 83.14,
+        "smog_index": 6.98
+      },
+      "issues": [],
+      "regen": false
+    },
+    {
+      "grade": "2",
+      "id": "p_2_06",
+      "title": "Sunny Rug Friends",
+      "featured": false,
+      "metrics": {
+        "word_count": 64,
+        "flesch_kincaid_grade": 2.21,
+        "flesch_reading_ease": 90.62,
+        "smog_index": 6.26
+      },
+      "issues": [],
+      "regen": false
+    },
+    {
+      "grade": "2",
+      "id": "p_2_07",
+      "title": "Snowy Window",
+      "featured": false,
+      "metrics": {
+        "word_count": 53,
+        "flesch_kincaid_grade": 4.28,
+        "flesch_reading_ease": 77.84,
+        "smog_index": 6.18
+      },
+      "issues": [],
+      "regen": false
+    },
+    {
+      "grade": "2",
+      "id": "p_2_08",
+      "title": "Lila's Moon",
+      "featured": false,
+      "metrics": {
+        "word_count": 81,
+        "flesch_kincaid_grade": 0.94,
+        "flesch_reading_ease": 97.95,
+        "smog_index": 5.22
+      },
+      "issues": [],
+      "regen": false
+    },
+    {
+      "grade": "2",
+      "id": "p_2_09",
+      "title": "Benny and the Story",
+      "featured": false,
+      "metrics": {
+        "word_count": 75,
+        "flesch_kincaid_grade": 3.37,
+        "flesch_reading_ease": 82.05,
+        "smog_index": 5.46
+      },
+      "issues": [],
+      "regen": false
+    },
+    {
+      "grade": "3",
+      "id": "p_3_featured",
+      "title": "The Reading Chair",
+      "featured": true,
+      "metrics": {
+        "word_count": 122,
+        "flesch_kincaid_grade": 6.88,
+        "flesch_reading_ease": 76.81,
+        "smog_index": 9.61
+      },
+      "issues": [
+        "fk_grade_high_vs_target"
+      ],
+      "regen": false
+    },
+    {
+      "grade": "3",
+      "id": "p_3_01",
+      "title": "The Sunflower Seed",
+      "featured": false,
+      "metrics": {
+        "word_count": 63,
+        "flesch_kincaid_grade": 3.78,
+        "flesch_reading_ease": 82.01,
+        "smog_index": 6.63
+      },
+      "issues": [],
+      "regen": false
+    },
+    {
+      "grade": "3",
+      "id": "p_3_02",
+      "title": "Rainy Day Friends",
+      "featured": false,
+      "metrics": {
+        "word_count": 83,
+        "flesch_kincaid_grade": 3.42,
+        "flesch_reading_ease": 84.0,
+        "smog_index": 6.57
+      },
+      "issues": [],
+      "regen": false
+    },
+    {
+      "grade": "3",
+      "id": "p_3_03",
+      "title": "The Kitten and the Warm Quilt",
+      "featured": false,
+      "metrics": {
+        "word_count": 63,
+        "flesch_kincaid_grade": 3.11,
+        "flesch_reading_ease": 91.43,
+        "smog_index": 3.13
+      },
+      "issues": [],
+      "regen": false
+    },
+    {
+      "grade": "3",
+      "id": "p_3_04",
+      "title": "Quiet Moment 4",
+      "featured": false,
+      "metrics": {
+        "word_count": 29,
+        "flesch_kincaid_grade": 0.26,
+        "flesch_reading_ease": 106.12,
+        "smog_index": 3.13
+      },
+      "issues": [
+        "fk_grade_low_vs_target"
+      ],
+      "regen": true
+    },
+    {
+      "grade": "3",
+      "id": "p_3_05",
+      "title": "Muffin Magic with Grandma",
+      "featured": false,
+      "metrics": {
+        "word_count": 84,
+        "flesch_kincaid_grade": 4.42,
+        "flesch_reading_ease": 75.85,
+        "smog_index": 7.79
+      },
+      "issues": [],
+      "regen": false
+    },
+    {
+      "grade": "3",
+      "id": "p_3_06",
+      "title": "Sunny Rug Friends",
+      "featured": false,
+      "metrics": {
+        "word_count": 83,
+        "flesch_kincaid_grade": 2.71,
+        "flesch_reading_ease": 89.09,
+        "smog_index": 6.11
+      },
+      "issues": [],
+      "regen": false
+    },
+    {
+      "grade": "3",
+      "id": "p_3_07",
+      "title": "Snowflakes Inside",
+      "featured": false,
+      "metrics": {
+        "word_count": 126,
+        "flesch_kincaid_grade": 4.4,
+        "flesch_reading_ease": 85.95,
+        "smog_index": 7.17
+      },
+      "issues": [],
+      "regen": false
+    },
+    {
+      "grade": "3",
+      "id": "p_3_08",
+      "title": "Lila and the Moon",
+      "featured": false,
+      "metrics": {
+        "word_count": 88,
+        "flesch_kincaid_grade": 1.4,
+        "flesch_reading_ease": 97.1,
+        "smog_index": 4.71
+      },
+      "issues": [
+        "fk_grade_low_vs_target"
+      ],
+      "regen": true
+    },
+    {
+      "grade": "3",
+      "id": "p_3_09",
+      "title": "Quiet Moment 9",
+      "featured": false,
+      "metrics": {
+        "word_count": 30,
+        "flesch_kincaid_grade": 0.32,
+        "flesch_reading_ease": 106.16,
+        "smog_index": 3.13
+      },
+      "issues": [
+        "fk_grade_low_vs_target"
+      ],
+      "regen": true
+    },
+    {
+      "grade": "4",
+      "id": "p_4_featured",
+      "title": "Snow Day for Two Cats",
+      "featured": true,
+      "metrics": {
+        "word_count": 157,
+        "flesch_kincaid_grade": 7.9,
+        "flesch_reading_ease": 73.16,
+        "smog_index": 8.84
+      },
+      "issues": [
+        "fk_grade_high_vs_target"
+      ],
+      "regen": false
+    },
+    {
+      "grade": "4",
+      "id": "p_4_01",
+      "title": "The Sunlight Seed",
+      "featured": false,
+      "metrics": {
+        "word_count": 82,
+        "flesch_kincaid_grade": 1.26,
+        "flesch_reading_ease": 97.26,
+        "smog_index": 4.71
+      },
+      "issues": [
+        "fk_grade_low_vs_target"
+      ],
+      "regen": true
+    },
+    {
+      "grade": "4",
+      "id": "p_4_02",
+      "title": "Share the Rain",
+      "featured": false,
+      "metrics": {
+        "word_count": 98,
+        "flesch_kincaid_grade": 1.92,
+        "flesch_reading_ease": 95.82,
+        "smog_index": 6.82
+      },
+      "issues": [
+        "fk_grade_low_vs_target"
+      ],
+      "regen": true
+    },
+    {
+      "grade": "4",
+      "id": "p_4_03",
+      "title": "The Kitten and the Quilt",
+      "featured": false,
+      "metrics": {
+        "word_count": 85,
+        "flesch_kincaid_grade": 3.36,
+        "flesch_reading_ease": 87.77,
+        "smog_index": 6.94
+      },
+      "issues": [],
+      "regen": false
+    },
+    {
+      "grade": "4",
+      "id": "p_4_04",
+      "title": "Spring Nest",
+      "featured": false,
+      "metrics": {
+        "word_count": 81,
+        "flesch_kincaid_grade": 2.28,
+        "flesch_reading_ease": 93.12,
+        "smog_index": 6.74
+      },
+      "issues": [
+        "fk_grade_low_vs_target"
+      ],
+      "regen": true
+    },
+    {
+      "grade": "4",
+      "id": "p_4_05",
+      "title": "Muffin Magic with Grandma",
+      "featured": false,
+      "metrics": {
+        "word_count": 103,
+        "flesch_kincaid_grade": 3.09,
+        "flesch_reading_ease": 86.02,
+        "smog_index": 6.54
+      },
+      "issues": [],
+      "regen": false
+    },
+    {
+      "grade": "4",
+      "id": "p_4_06",
+      "title": "The Rug and the Friends",
+      "featured": false,
+      "metrics": {
+        "word_count": 87,
+        "flesch_kincaid_grade": 2.69,
+        "flesch_reading_ease": 89.9,
+        "smog_index": 6.57
+      },
+      "issues": [],
+      "regen": false
+    },
+    {
+      "grade": "4",
+      "id": "p_4_07",
+      "title": "Snowflakes Inside",
+      "featured": false,
+      "metrics": {
+        "word_count": 106,
+        "flesch_kincaid_grade": 3.64,
+        "flesch_reading_ease": 86.12,
+        "smog_index": 5.57
+      },
+      "issues": [],
+      "regen": false
+    },
+    {
+      "grade": "4",
+      "id": "p_4_08",
+      "title": "Lila's Moon Drawing",
+      "featured": false,
+      "metrics": {
+        "word_count": 85,
+        "flesch_kincaid_grade": 1.89,
+        "flesch_reading_ease": 94.14,
+        "smog_index": 5.46
+      },
+      "issues": [
+        "fk_grade_low_vs_target"
+      ],
+      "regen": true
+    },
+    {
+      "grade": "4",
+      "id": "p_4_09",
+      "title": "Quiet Moment 9",
+      "featured": false,
+      "metrics": {
+        "word_count": 30,
+        "flesch_kincaid_grade": 0.32,
+        "flesch_reading_ease": 106.16,
+        "smog_index": 3.13
+      },
+      "issues": [
+        "fk_grade_low_vs_target"
+      ],
+      "regen": true
+    },
+    {
+      "grade": "5",
+      "id": "p_5_featured",
+      "title": "The Garden in Late Summer",
+      "featured": true,
+      "metrics": {
+        "word_count": 187,
+        "flesch_kincaid_grade": 10.69,
+        "flesch_reading_ease": 60.05,
+        "smog_index": 12.38
+      },
+      "issues": [
+        "fk_grade_high_vs_target"
+      ],
+      "regen": false
+    },
+    {
+      "grade": "5",
+      "id": "p_5_01",
+      "title": "A Seed in the Sun",
+      "featured": false,
+      "metrics": {
+        "word_count": 103,
+        "flesch_kincaid_grade": 1.96,
+        "flesch_reading_ease": 96.27,
+        "smog_index": 4.78
+      },
+      "issues": [
+        "fk_grade_low_vs_target"
+      ],
+      "regen": true
+    },
+    {
+      "grade": "5",
+      "id": "p_5_02",
+      "title": "Rainy Day Friends",
+      "featured": false,
+      "metrics": {
+        "word_count": 104,
+        "flesch_kincaid_grade": 1.83,
+        "flesch_reading_ease": 96.22,
+        "smog_index": 5.87
+      },
+      "issues": [
+        "fk_grade_low_vs_target"
+      ],
+      "regen": true
+    },
+    {
+      "grade": "5",
+      "id": "p_5_03",
+      "title": "The Kitten and the Warm Quilt",
+      "featured": false,
+      "metrics": {
+        "word_count": 137,
+        "flesch_kincaid_grade": 3.5,
+        "flesch_reading_ease": 90.27,
+        "smog_index": 6.43
+      },
+      "issues": [],
+      "regen": false
+    },
+    {
+      "grade": "5",
+      "id": "p_5_04",
+      "title": "Spring Nest",
+      "featured": false,
+      "metrics": {
+        "word_count": 141,
+        "flesch_kincaid_grade": 4.56,
+        "flesch_reading_ease": 83.31,
+        "smog_index": 7.17
+      },
+      "issues": [],
+      "regen": false
+    },
+    {
+      "grade": "5",
+      "id": "p_5_05",
+      "title": "Grandma's Muffin Magic",
+      "featured": false,
+      "metrics": {
+        "word_count": 102,
+        "flesch_kincaid_grade": 3.32,
+        "flesch_reading_ease": 85.24,
+        "smog_index": 5.37
+      },
+      "issues": [
+        "fk_grade_low_vs_target"
+      ],
+      "regen": true
+    },
+    {
+      "grade": "5",
+      "id": "p_5_06",
+      "title": "The Rug and the Sun",
+      "featured": false,
+      "metrics": {
+        "word_count": 114,
+        "flesch_kincaid_grade": 3.36,
+        "flesch_reading_ease": 89.45,
+        "smog_index": 5.57
+      },
+      "issues": [
+        "fk_grade_low_vs_target"
+      ],
+      "regen": true
+    },
+    {
+      "grade": "5",
+      "id": "p_5_07",
+      "title": "Snowflakes Through the Window",
+      "featured": false,
+      "metrics": {
+        "word_count": 135,
+        "flesch_kincaid_grade": 4.19,
+        "flesch_reading_ease": 83.49,
+        "smog_index": 6.67
+      },
+      "issues": [],
+      "regen": false
+    },
+    {
+      "grade": "5",
+      "id": "p_5_08",
+      "title": "The Moon Drawing",
+      "featured": false,
+      "metrics": {
+        "word_count": 122,
+        "flesch_kincaid_grade": 3.15,
+        "flesch_reading_ease": 92.25,
+        "smog_index": 3.13
+      },
+      "issues": [
+        "fk_grade_low_vs_target"
+      ],
+      "regen": true
+    },
+    {
+      "grade": "5",
+      "id": "p_5_09",
+      "title": "Mr. Snuggles and the Storytime",
+      "featured": false,
+      "metrics": {
+        "word_count": 153,
+        "flesch_kincaid_grade": 4.51,
+        "flesch_reading_ease": 80.92,
+        "smog_index": 7.03
+      },
+      "issues": [],
+      "regen": false
+    }
+  ],
+  "featured": [
+    {
+      "grade": "K",
+      "id": "p_K_featured",
+      "title": "Elenor and the Sun",
+      "featured": true,
+      "metrics": {
+        "word_count": 49,
+        "flesch_kincaid_grade": -1.23,
+        "flesch_reading_ease": 111.18,
+        "smog_index": 4.78
+      },
+      "issues": [],
+      "regen": false
+    },
+    {
+      "grade": "1",
+      "id": "p_1_featured",
+      "title": "Floyd Finds the Quilt",
+      "featured": true,
+      "metrics": {
+        "word_count": 72,
+        "flesch_kincaid_grade": 1.62,
+        "flesch_reading_ease": 97.67,
+        "smog_index": 5.03
+      },
+      "issues": [],
+      "regen": false
+    },
+    {
+      "grade": "2",
+      "id": "p_2_featured",
+      "title": "A Quiet Morning",
+      "featured": true,
+      "metrics": {
+        "word_count": 101,
+        "flesch_kincaid_grade": 4.29,
+        "flesch_reading_ease": 86.8,
+        "smog_index": 7.17
+      },
+      "issues": [],
+      "regen": false
+    },
+    {
+      "grade": "3",
+      "id": "p_3_featured",
+      "title": "The Reading Chair",
+      "featured": true,
+      "metrics": {
+        "word_count": 122,
+        "flesch_kincaid_grade": 6.88,
+        "flesch_reading_ease": 76.81,
+        "smog_index": 9.61
+      },
+      "issues": [
+        "fk_grade_high_vs_target"
+      ],
+      "regen": false
+    },
+    {
+      "grade": "4",
+      "id": "p_4_featured",
+      "title": "Snow Day for Two Cats",
+      "featured": true,
+      "metrics": {
+        "word_count": 157,
+        "flesch_kincaid_grade": 7.9,
+        "flesch_reading_ease": 73.16,
+        "smog_index": 8.84
+      },
+      "issues": [
+        "fk_grade_high_vs_target"
+      ],
+      "regen": false
+    },
+    {
+      "grade": "5",
+      "id": "p_5_featured",
+      "title": "The Garden in Late Summer",
+      "featured": true,
+      "metrics": {
+        "word_count": 187,
+        "flesch_kincaid_grade": 10.69,
+        "flesch_reading_ease": 60.05,
+        "smog_index": 12.38
+      },
+      "issues": [
+        "fk_grade_high_vs_target"
+      ],
+      "regen": false
+    }
+  ]
+}

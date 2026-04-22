@@ -1,0 +1,206 @@
+{
+  "list": "pre_primer",
+  "grade": "K",
+  "words": [
+    {
+      "id": "dp_001",
+      "word": "a",
+      "frequency": 1
+    },
+    {
+      "id": "dp_002",
+      "word": "and",
+      "frequency": 1
+    },
+    {
+      "id": "dp_003",
+      "word": "away",
+      "frequency": 1
+    },
+    {
+      "id": "dp_004",
+      "word": "big",
+      "frequency": 1
+    },
+    {
+      "id": "dp_005",
+      "word": "blue",
+      "frequency": 1
+    },
+    {
+      "id": "dp_006",
+      "word": "can",
+      "frequency": 1
+    },
+    {
+      "id": "dp_007",
+      "word": "come",
+      "frequency": 1
+    },
+    {
+      "id": "dp_008",
+      "word": "down",
+      "frequency": 1
+    },
+    {
+      "id": "dp_009",
+      "word": "find",
+      "frequency": 1
+    },
+    {
+      "id": "dp_010",
+      "word": "for",
+      "frequency": 1
+    },
+    {
+      "id": "dp_011",
+      "word": "funny",
+      "frequency": 1
+    },
+    {
+      "id": "dp_012",
+      "word": "go",
+      "frequency": 1
+    },
+    {
+      "id": "dp_013",
+      "word": "help",
+      "frequency": 1
+    },
+    {
+      "id": "dp_014",
+      "word": "here",
+      "frequency": 1
+    },
+    {
+      "id": "dp_015",
+      "word": "I",
+      "frequency": 1
+    },
+    {
+      "id": "dp_016",
+      "word": "in",
+      "frequency": 1
+    },
+    {
+      "id": "dp_017",
+      "word": "is",
+      "frequency": 1
+    },
+    {
+      "id": "dp_018",
+      "word": "it",
+      "frequency": 1
+    },
+    {
+      "id": "dp_019",
+      "word": "jump",
+      "frequency": 1
+    },
+    {
+      "id": "dp_020",
+      "word": "little",
+      "frequency": 1
+    },
+    {
+      "id": "dp_021",
+      "word": "look",
+      "frequency": 1
+    },
+    {
+      "id": "dp_022",
+      "word": "make",
+      "frequency": 1
+    },
+    {
+      "id": "dp_023",
+      "word": "me",
+      "frequency": 1
+    },
+    {
+      "id": "dp_024",
+      "word": "my",
+      "frequency": 1
+    },
+    {
+      "id": "dp_025",
+      "word": "not",
+      "frequency": 1
+    },
+    {
+      "id": "dp_026",
+      "word": "one",
+      "frequency": 1
+    },
+    {
+      "id": "dp_027",
+      "word": "play",
+      "frequency": 1
+    },
+    {
+      "id": "dp_028",
+      "word": "red",
+      "frequency": 1
+    },
+    {
+      "id": "dp_029",
+      "word": "run",
+      "frequency": 1
+    },
+    {
+      "id": "dp_030",
+      "word": "said",
+      "frequency": 1
+    },
+    {
+      "id": "dp_031",
+      "word": "see",
+      "frequency": 1
+    },
+    {
+      "id": "dp_032",
+      "word": "the",
+      "frequency": 1
+    },
+    {
+      "id": "dp_033",
+      "word": "three",
+      "frequency": 1
+    },
+    {
+      "id": "dp_034",
+      "word": "to",
+      "frequency": 1
+    },
+    {
+      "id": "dp_035",
+      "word": "two",
+      "frequency": 1
+    },
+    {
+      "id": "dp_036",
+      "word": "up",
+      "frequency": 1
+    },
+    {
+      "id": "dp_037",
+      "word": "we",
+      "frequency": 1
+    },
+    {
+      "id": "dp_038",
+      "word": "where",
+      "frequency": 1
+    },
+    {
+      "id": "dp_039",
+      "word": "yellow",
+      "frequency": 1
+    },
+    {
+      "id": "dp_040",
+      "word": "you",
+      "frequency": 1
+    }
+  ]
+}

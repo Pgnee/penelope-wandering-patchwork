@@ -1,0 +1,431 @@
+{
+  "grade": "4",
+  "lexile_band": [
+    750,
+    900
+  ],
+  "passages": [
+    {
+      "id": "p_4_featured",
+      "title": "Snow Day for Two Cats",
+      "lexile_target": 825,
+      "text": "The first real snow of the winter arrived overnight, and Penelope woke to find the world outside her window painted in clean, fresh white. School was canceled, which meant the whole quiet day belonged to her and her two very different cats. Elenor was beside herself with curiosity. She raced from window to window, tail puffed out like a tiny bottlebrush, watching the slow drift of snowflakes as if she could catch them through the glass. Floyd, who had seen many winters, was not impressed. He took one long look at the storm, gave a great sigh that fluttered his whiskers, and padded back to the warm radiator in the hallway. Penelope spent the morning sketching them both — Elenor's eager little face pressed to the glass, and Floyd's contented bulk curled in a perfect dark ring on the rug. By lunchtime she had filled two whole pages of her notebook, and the snow was still falling.",
+      "questions": [
+        {
+          "id": "p_4_featured_q1",
+          "prompt": "Why did Penelope have the whole day at home?",
+          "choices": [
+            "she was sick",
+            "school was canceled",
+            "it was a holiday",
+            "her parents were away"
+          ],
+          "answer_index": 1
+        },
+        {
+          "id": "p_4_featured_q2",
+          "prompt": "How did Elenor react to the snow?",
+          "choices": [
+            "she ignored it",
+            "she hid under the bed",
+            "she raced from window to window",
+            "she went outside"
+          ],
+          "answer_index": 2
+        },
+        {
+          "id": "p_4_featured_q3",
+          "prompt": "Where did Floyd choose to settle?",
+          "choices": [
+            "on Penelope's lap",
+            "by the radiator",
+            "on the front porch",
+            "under the kitchen sink"
+          ],
+          "answer_index": 1
+        }
+      ],
+      "word_count": 157,
+      "featured": true
+    },
+    {
+      "id": "p_4_01",
+      "title": "The Sunlight Seed",
+      "lexile_target": 825,
+      "word_count": 82,
+      "text": "Lily found a small seed in the garden. She placed it in a sunny window. The sun warmed the seed. Days passed, and the seed grew. A green sprout pushed through the soil. Lily watered it every morning. The plant reached high. It had soft leaves and bright colors. The sun made the plant happy. Lily smiled, knowing it would grow strong. Weeks later, the plant was tall and healthy. It swayed in the breeze. Lily felt proud of her little garden.",
+      "questions": [
+        {
+          "id": "p_4_01_q1",
+          "prompt": "What did Lily do with the seed?",
+          "choices": [
+            "planted in the garden",
+            "planted in the sun",
+            "planted in a window",
+            "planted in the soil"
+          ],
+          "answer_index": 2
+        },
+        {
+          "id": "p_4_01_q2",
+          "prompt": "How did the plant grow?",
+          "choices": [
+            "with rain",
+            "with sun and water",
+            "with wind",
+            "with soil"
+          ],
+          "answer_index": 1
+        },
+        {
+          "id": "p_4_01_q3",
+          "prompt": "Why was the plant happy?",
+          "choices": [
+            "because it had sun",
+            "because it was tall",
+            "because it had leaves",
+            "because it was in the garden"
+          ],
+          "answer_index": 0
+        }
+      ]
+    },
+    {
+      "id": "p_4_02",
+      "title": "Share the Rain",
+      "lexile_target": 825,
+      "word_count": 98,
+      "text": "Lily and Max played in the park on a sunny day. Suddenly, dark clouds rolled in, and it began to rain. The rain was soft, like a whisper. They ran inside, but the door was locked. \"We need an umbrella!\" said Lily. Max found one on the porch. \"It’s too big for just one person,\" he said. They held the umbrella together. The rain soaked their clothes, but they laughed and smiled. When the rain stopped, the sky turned blue again. Lily and Max walked home, still holding the umbrella. They were happy to have shared the rain.",
+      "questions": [
+        {
+          "id": "p_4_02_q1",
+          "prompt": "What did Lily and Max do when it started raining?",
+          "choices": [
+            "They ran home immediately.",
+            "They found an umbrella together.",
+            "They waited for the rain to stop.",
+            "They built a shelter under a tree."
+          ],
+          "answer_index": 1
+        },
+        {
+          "id": "p_4_02_q2",
+          "prompt": "Why was the umbrella too big for one person?",
+          "choices": [
+            "It was made for a dog.",
+            "It was broken and leaking.",
+            "They needed to share it.",
+            "It was too heavy to carry."
+          ],
+          "answer_index": 2
+        },
+        {
+          "id": "p_4_02_q3",
+          "prompt": "How did Lily and Max feel at the end of the story?",
+          "choices": [
+            "Sad and lonely.",
+            "Happy and warm.",
+            "Scared and upset.",
+            "Angry and frustrated."
+          ],
+          "answer_index": 1
+        }
+      ]
+    },
+    {
+      "id": "p_4_03",
+      "title": "The Kitten and the Quilt",
+      "lexile_target": 825,
+      "word_count": 85,
+      "text": "A little kitten was cold and shivering in the early morning. It looked everywhere for a warm place to sleep. Under the bed, in the closet, and on the windowsill, it checked them all. Finally, it found a soft, cozy quilt on the floor. The kitten sniffed it, then curled up inside. The quilt was warm and smelled like sunshine. The kitten purred and slept peacefully. Momma cat came later and brushed the kitten’s fur. The kitten woke up happy, wrapped in the quilt’s warmth.",
+      "questions": [
+        {
+          "id": "p_4_03_q1",
+          "prompt": "What did the kitten do after finding the quilt?",
+          "choices": [
+            "Played with it",
+            "Sleeped on it",
+            "Chased it",
+            "Eaten it"
+          ],
+          "answer_index": 1
+        },
+        {
+          "id": "p_4_03_q2",
+          "prompt": "Where did the kitten find the warm spot?",
+          "choices": [
+            "Under the bed",
+            "In the closet",
+            "On the quilt",
+            "On the windowsill"
+          ],
+          "answer_index": 2
+        },
+        {
+          "id": "p_4_03_q3",
+          "prompt": "How did the kitten feel after curling up?",
+          "choices": [
+            "Happy",
+            "Tired",
+            "Scared",
+            "Hungry"
+          ],
+          "answer_index": 0
+        }
+      ]
+    },
+    {
+      "id": "p_4_04",
+      "title": "Spring Nest",
+      "lexile_target": 825,
+      "word_count": 81,
+      "text": "A small bird hopped through the flower-filled meadow in spring. The warm weather made her feel cheerful. She found twigs, leaves, and soft grass to build a nest. She wove the twigs together carefully. She tied the leaves around the base. The grass made the nest cozy. One day, it rained. The nest stayed dry because she had added a layer of feathers. The bird sang happily as she finished her work. The nest was ready for eggs and baby birds.",
+      "questions": [
+        {
+          "id": "p_4_04_q1",
+          "prompt": "What did the bird use to build her nest?",
+          "choices": [
+            "Twigs and flowers",
+            "Feathers and stones",
+            "Leaves and grass",
+            "Bark and sticks"
+          ],
+          "answer_index": 2
+        },
+        {
+          "id": "p_4_04_q2",
+          "prompt": "Why did the bird add feathers to the nest?",
+          "choices": [
+            "To make it louder",
+            "To keep it dry",
+            "To attract insects",
+            "To hide from predators"
+          ],
+          "answer_index": 1
+        },
+        {
+          "id": "p_4_04_q3",
+          "prompt": "Where was the nest located?",
+          "choices": [
+            "In a tree",
+            "On the ground",
+            "In a bush",
+            "In a hollow log"
+          ],
+          "answer_index": 1
+        }
+      ]
+    },
+    {
+      "id": "p_4_05",
+      "title": "Muffin Magic with Grandma",
+      "lexile_target": 825,
+      "word_count": 103,
+      "text": "Samantha loved helping her grandma bake. One morning, she woke up early to join her in the kitchen. They measured flour, mixed eggs, and added cinnamon. The dough was soft and warm. Samantha stirred the batter while grandma checked the oven. When the timer beeped, they took the muffins out. The smell of butter and sugar filled the house. Samantha bit into a muffin. It was fluffy and sweet. She smiled at her grandma. \"We can share these with the neighbors,\" she said. Grandma nodded. They placed the muffins on a plate. The sun shone through the windows. Samantha felt happy and proud.",
+      "questions": [
+        {
+          "id": "p_4_05_q1",
+          "prompt": "Who helped bake the muffins?",
+          "choices": [
+            "Samantha",
+            "Grandma",
+            "Both Samantha and Grandma",
+            "The neighbors"
+          ],
+          "answer_index": 2
+        },
+        {
+          "id": "p_4_05_q2",
+          "prompt": "What did Samantha do while grandma checked the oven?",
+          "choices": [
+            "Stirred the batter",
+            "Washed the dishes",
+            "Read a book",
+            "Cleaned the kitchen"
+          ],
+          "answer_index": 0
+        },
+        {
+          "id": "p_4_05_q3",
+          "prompt": "Why did Samantha suggest sharing the muffins?",
+          "choices": [
+            "To win a contest",
+            "To celebrate a birthday",
+            "To share with others",
+            "To make more muffins"
+          ],
+          "answer_index": 2
+        }
+      ]
+    },
+    {
+      "id": "p_4_06",
+      "title": "The Rug and the Friends",
+      "lexile_target": 825,
+      "word_count": 87,
+      "text": "Buddy, a golden retriever, loved the sunny rug by the window. Miso, a sleek tabby, didn’t care for it. One afternoon, Buddy lay down, and Miso meowed, 'Please, Buddy, let me sit!' Buddy wagged his tail. 'I’m tired! This rug is my kingdom!' Miso purred, 'I’ll curl up in the shadows. You can have the rug.' But Buddy blinked. 'What if we share?' Miso smiled. They divided the rug: Buddy on the warm side, Miso on the cool. Together, they napped under the sun, happy and soft.",
+      "questions": [
+        {
+          "id": "p_4_06_q1",
+          "prompt": "What did Buddy and Miso agree to do?",
+          "choices": [
+            "Fight over the rug",
+            "Share the rug",
+            "Hide under the bed",
+            "Leave the rug alone"
+          ],
+          "answer_index": 1
+        },
+        {
+          "id": "p_4_06_q2",
+          "prompt": "Why did Miso not like the rug at first?",
+          "choices": [
+            "It was too cold",
+            "It was too bright",
+            "It was too soft",
+            "It was Buddy’s territory"
+          ],
+          "answer_index": 3
+        },
+        {
+          "id": "p_4_06_q3",
+          "prompt": "How did they solve their problem?",
+          "choices": [
+            "They fought",
+            "They ignored each other",
+            "They divided the rug",
+            "They threw it away"
+          ],
+          "answer_index": 2
+        }
+      ]
+    },
+    {
+      "id": "p_4_07",
+      "title": "Snowflakes Inside",
+      "lexile_target": 825,
+      "word_count": 106,
+      "text": "Lila sat by the window, her breath visible in the cold air. Snowflakes drifted down like tiny diamonds. She watched them vanish into the gray sky. The world outside was silent, covered in white. Lila giggled as a snowflake landed on her nose. She rubbed it away, then smiled at the soft snowfall. Her blanket felt warm against her skin. The snow didn't stop, but it seemed slower now. Lila traced the edges of the glass, wondering if the snow knew she was watching. She curled up in her chair, wrapped in a wool sweater. The snow whispered outside, a quiet song only she could hear.",
+      "questions": [
+        {
+          "id": "p_4_07_q1",
+          "prompt": "What did Lila do while watching the snow?",
+          "choices": [
+            "She played outside.",
+            "She traced the glass.",
+            "She read a book.",
+            "She built a snowman."
+          ],
+          "answer_index": 1
+        },
+        {
+          "id": "p_4_07_q2",
+          "prompt": "How did Lila feel when a snowflake landed on her nose?",
+          "choices": [
+            "Scared.",
+            "Surprised.",
+            "Happy.",
+            "Sad."
+          ],
+          "answer_index": 2
+        },
+        {
+          "id": "p_4_07_q3",
+          "prompt": "What happened to the snowfall at the end of the story?",
+          "choices": [
+            "It stopped completely.",
+            "It became louder.",
+            "It slowed down.",
+            "It turned red."
+          ],
+          "answer_index": 2
+        }
+      ]
+    },
+    {
+      "id": "p_4_08",
+      "title": "Lila's Moon Drawing",
+      "lexile_target": 825,
+      "word_count": 85,
+      "text": "Lila loved drawing things she saw at night. One evening, she watched the moon glow softly above the trees. She grabbed her crayons and paper. \"I'll draw the moon,\" she said. She colored a round shape in blue and white. The moon looked like a smiling face. Lila added stars with tiny dots. Her mother smiled when she saw the picture. \"It's beautiful,\" she said. Lila felt proud. She knew the moon was a special friend in the sky. She would draw it again tomorrow.",
+      "questions": [
+        {
+          "id": "p_4_08_q1",
+          "prompt": "What did Lila draw?",
+          "choices": [
+            "A moon",
+            "B a tree",
+            "C a car",
+            "D a flower"
+          ],
+          "answer_index": 0
+        },
+        {
+          "id": "p_4_08_q2",
+          "prompt": "What colors did Lila use for the moon?",
+          "choices": [
+            "A blue and white",
+            "B red and yellow",
+            "C green and black",
+            "D purple and orange"
+          ],
+          "answer_index": 0
+        },
+        {
+          "id": "p_4_08_q3",
+          "prompt": "How did Lila's mother feel when she saw the drawing?",
+          "choices": [
+            "A proud",
+            "B sad",
+            "C confused",
+            "D angry"
+          ],
+          "answer_index": 0
+        }
+      ]
+    },
+    {
+      "id": "p_4_09",
+      "title": "Quiet Moment 9",
+      "lexile_target": 825,
+      "word_count": 30,
+      "text": "This is a short story about a child reads a book to a stuffed bear. The day is calm and bright. Soft light fills the room. A small smile follows.",
+      "questions": [
+        {
+          "id": "p_4_09_q1",
+          "prompt": "What is the day like in the story?",
+          "choices": [
+            "calm and bright",
+            "cold and dark",
+            "loud and busy",
+            "windy and cold"
+          ],
+          "answer_index": 0
+        },
+        {
+          "id": "p_4_09_q2",
+          "prompt": "What fills the room?",
+          "choices": [
+            "loud noise",
+            "soft light",
+            "cold air",
+            "thick fog"
+          ],
+          "answer_index": 1
+        },
+        {
+          "id": "p_4_09_q3",
+          "prompt": "What follows at the end of the story?",
+          "choices": [
+            "a tear",
+            "a shout",
+            "a small smile",
+            "a long sleep"
+          ],
+          "answer_index": 2
+        }
+      ],
+      "placeholder": true
+    }
+  ]
+}

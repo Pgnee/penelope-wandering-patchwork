@@ -1,0 +1,53 @@
+# Dependencies
+node_modules/
+
+# Local agents / IDE / session tooling (regenerate locally; not canonical source)
+.cursor/
+.claude/
+.clawsor/
+.firecrawl/
+.codex
+
+# Godot editor cache (keep project files; ignore local import cache)
+godot/.godot/
+
+# Large or reproducible exports / scratch
+tmp/
+threejs/meshy_output/
+comfy_output/
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.Python
+.venv/
+venv/
+pip-wheel-metadata/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# OS junk
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Blender autosave backups (keep .blend when intentional)
+*.blend1
+
+# Test / coverage artifacts
+coverage/
+.nyc_output/
+test-results/
+playwright-report/
+
+# Misc logs
+*.log
+npm-debug.log*
+
+# Asset pipeline artefacts
+tmp/asset_refs/
+tools/asset_pipeline.log

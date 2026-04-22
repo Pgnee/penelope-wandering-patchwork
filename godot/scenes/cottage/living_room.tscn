@@ -1,0 +1,521 @@
+[gd_scene load_steps=14 format=3]
+
+[ext_resource type="Script" path="res://scripts/3d/living_room.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/3d/penelope_3d.gd" id="2"]
+[ext_resource type="Script" path="res://scripts/3d/player_controller.gd" id="3"]
+[ext_resource type="Script" path="res://scripts/ui/hud_3d.gd" id="4"]
+[ext_resource type="Script" path="res://scripts/ui/expedition_panel.gd" id="5"]
+[ext_resource type="Script" path="res://scripts/ui/memory_panel.gd" id="6"]
+[ext_resource type="Script" path="res://scripts/3d/interactable.gd" id="7"]
+[ext_resource type="Script" path="res://scripts/ui/stuffie_panel.gd" id="8"]
+[ext_resource type="Script" path="res://scripts/ui/mission_panel.gd" id="9"]
+[ext_resource type="Script" path="res://scripts/3d/coziness_meter_prop.gd" id="10"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_floor"]
+size = Vector3(9.0, 0.2, 9.0)
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_player"]
+radius = 0.30
+height = 1.75
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_interact"]
+radius = 1.2
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_penelope"]
+radius = 0.28
+height = 1.55
+
+[node name="LivingRoom" type="Node3D"]
+script = ExtResource("1")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+
+[node name="Lighting" type="Node3D" parent="."]
+
+[node name="DirectionalLight" type="DirectionalLight3D" parent="Lighting"]
+transform = Transform3D(0.866, -0.354, 0.354, 0, 0.707, 0.707, -0.5, -0.612, 0.612, 2, 4, 2)
+light_energy = 0.45
+light_color = Color(1, 0.96, 0.88, 1)
+shadow_enabled = true
+
+[node name="AmbientFill" type="OmniLight3D" parent="Lighting"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+light_color = Color(1, 0.88, 0.75, 1)
+light_energy = 0.15
+omni_range = 12.0
+
+[node name="Fireplace" type="OmniLight3D" parent="Lighting"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, -3.8)
+light_color = Color(1.0, 0.62, 0.22, 1)
+light_energy = 0.18
+omni_range = 4.0
+
+[node name="Room" type="Node3D" parent="."]
+
+[node name="Floor" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.05, 0)
+
+[node name="FloorCollision" type="StaticBody3D" parent="Room"]
+[node name="FloorShape" type="CollisionShape3D" parent="Room/FloorCollision"]
+shape = SubResource("BoxShape3D_floor")
+
+[node name="BackWall" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, -4)
+
+[node name="LeftWall" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -4, 2, 0)
+
+[node name="RightWall" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 4, 2, 0)
+
+[node name="Ceiling" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.05, 0)
+
+[node name="Penelope" type="CharacterBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0.85, -1.0)
+script = ExtResource("2")
+
+[node name="PenelopeMesh" type="MeshInstance3D" parent="Penelope"]
+[node name="PenelopeCollision" type="CollisionShape3D" parent="Penelope"]
+shape = SubResource("CapsuleShape3D_penelope")
+[node name="InteractionArea" type="Area3D" parent="Penelope"]
+[node name="InteractShape" type="CollisionShape3D" parent="Penelope/InteractionArea"]
+shape = SubResource("SphereShape3D_interact")
+
+[node name="GoldenGlow" type="OmniLight3D" parent="Penelope"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0)
+light_color = Color(1.0, 0.88, 0.25, 1)
+light_energy = 0.08
+omni_range = 1.5
+
+[node name="Sparkles" type="GPUParticles3D" parent="Penelope"]
+emitting = false
+amount = 24
+
+[node name="StuffieSpawn" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="Player" type="CharacterBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.95, -1.5)
+script = ExtResource("3")
+
+[node name="CameraArm" type="SpringArm3D" parent="Player"]
+spring_length = 3.5
+
+[node name="Camera3D" type="Camera3D" parent="Player/CameraArm"]
+transform = Transform3D(1, 0, 0, 0, 0.95, 0.31, 0, -0.31, 0.95, 0, 0, 0)
+
+[node name="InteractRay" type="RayCast3D" parent="Player"]
+target_position = Vector3(0, 0, -5)
+enabled = true
+
+[node name="PlayerCol" type="CollisionShape3D" parent="Player"]
+shape = SubResource("CapsuleShape3D_player")
+
+[node name="Props" type="Node3D" parent="."]
+
+[node name="ExpeditionBoard" type="StaticBody3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 1.5, -3.9)
+script = ExtResource("7")
+interaction_type = "expedition_board"
+interact_label = "View Expeditions"
+
+[node name="BoardMesh" type="MeshInstance3D" parent="Props/ExpeditionBoard"]
+[node name="BoardCollision" type="CollisionShape3D" parent="Props/ExpeditionBoard"]
+
+[node name="CozyMeter" type="Node3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.8, 0.0, -3.5)
+script = ExtResource("10")
+
+[node name="Liquid" type="MeshInstance3D" parent="Props/CozyMeter"]
+transform = Transform3D(0.06, 0, 0, 0, 0.02, 0, 0, 0, 0.06, 0, 0.01, 0)
+
+[node name="Glow" type="OmniLight3D" parent="Props/CozyMeter"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+light_color = Color(0.4, 0.6, 1.0, 1)
+light_energy = 0.2
+omni_range = 1.5
+
+[node name="Label" type="Label3D" parent="Props/CozyMeter"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0, 0.1)
+text = "Cozy\n0%"
+font_size = 24
+billboard = 1
+modulate = Color(1, 0.88, 0.55, 0.85)
+
+[node name="Armchair" type="StaticBody3D" parent="Props"]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -2.2, 0, -1.5)
+[node name="ArmchairMesh" type="MeshInstance3D" parent="Props/Armchair"]
+[node name="ArmchairCollision" type="CollisionShape3D" parent="Props/Armchair"]
+
+[node name="ChoreRug" type="StaticBody3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0.01, -0.5)
+script = ExtResource("7")
+interaction_type = "chore"
+interact_label = "Tidy Rug"
+interaction_data = {"chore_id": "tidy_rug"}
+[node name="ChoreRugMesh" type="MeshInstance3D" parent="Props/ChoreRug"]
+[node name="ChoreRugCol" type="CollisionShape3D" parent="Props/ChoreRug"]
+
+[node name="ChorePlant" type="StaticBody3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.0, 0, -2.0)
+script = ExtResource("7")
+interaction_type = "chore"
+interact_label = "Water Plant"
+interaction_data = {"chore_id": "water_plant"}
+[node name="ChorePlantMesh" type="MeshInstance3D" parent="Props/ChorePlant"]
+[node name="ChorePlantCol" type="CollisionShape3D" parent="Props/ChorePlant"]
+
+[node name="ChoreFireplace" type="StaticBody3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -3.5)
+script = ExtResource("7")
+interaction_type = "chore"
+interact_label = "Tend Fireplace"
+interaction_data = {"chore_id": "bake_treats"}
+[node name="ChoreFireplaceMesh" type="MeshInstance3D" parent="Props/ChoreFireplace"]
+[node name="ChoreFireplaceCol" type="CollisionShape3D" parent="Props/ChoreFireplace"]
+
+[node name="ChoreWindow" type="StaticBody3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 1.8, -3.85)
+script = ExtResource("7")
+interaction_type = "chore"
+interact_label = "Open Curtains"
+interaction_data = {"chore_id": "open_curtains"}
+[node name="ChoreWindowMesh" type="MeshInstance3D" parent="Props/ChoreWindow"]
+[node name="ChoreWindowCol" type="CollisionShape3D" parent="Props/ChoreWindow"]
+
+[node name="CottageUpgradeBoard" type="StaticBody3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.0, 1.5, 3.85)
+script = ExtResource("7")
+interaction_type = "upgrade"
+interact_label = "Upgrade Cottage"
+
+[node name="UpgradeBoardMesh" type="MeshInstance3D" parent="Props/CottageUpgradeBoard"]
+[node name="UpgradeBoardCol" type="CollisionShape3D" parent="Props/CottageUpgradeBoard"]
+
+[node name="UpgradeGlow" type="OmniLight3D" parent="Props/CottageUpgradeBoard"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -0.2)
+light_color = Color(1.0, 0.88, 0.35, 1)
+light_energy = 0.12
+omni_range = 2.0
+
+[node name="Doors" type="Node3D" parent="."]
+
+[node name="DoorKitchen" type="StaticBody3D" parent="Doors"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 3.9, 1.0, 0.0)
+script = ExtResource("7")
+interaction_type = "door"
+interact_label = "Go to Kitchen"
+interaction_data = {"target_room": "kitchen"}
+
+[node name="DoorKitchenMesh" type="MeshInstance3D" parent="Doors/DoorKitchen"]
+[node name="DoorKitchenCollision" type="CollisionShape3D" parent="Doors/DoorKitchen"]
+
+[node name="DoorWorkshop" type="StaticBody3D" parent="Doors"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -3.9, 1.0, 0.0)
+script = ExtResource("7")
+interaction_type = "door"
+interact_label = "Go to Workshop"
+interaction_data = {"target_room": "workshop"}
+
+[node name="DoorWorkshopMesh" type="MeshInstance3D" parent="Doors/DoorWorkshop"]
+[node name="DoorWorkshopCollision" type="CollisionShape3D" parent="Doors/DoorWorkshop"]
+
+[node name="DoorGarden" type="StaticBody3D" parent="Doors"]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0.0, 1.0, -3.9)
+script = ExtResource("7")
+interaction_type = "door"
+interact_label = "Go to Garden"
+interaction_data = {"target_room": "garden"}
+
+[node name="DoorGardenMesh" type="MeshInstance3D" parent="Doors/DoorGarden"]
+[node name="DoorGardenCollision" type="CollisionShape3D" parent="Doors/DoorGarden"]
+
+[node name="HUD" type="CanvasLayer" parent="."]
+script = ExtResource("4")
+
+[node name="TopLeft" type="VBoxContainer" parent="HUD"]
+anchors_preset = 0
+offset_left = 10.0
+offset_top = 10.0
+offset_right = 260.0
+offset_bottom = 130.0
+
+[node name="Coins" type="Label" parent="HUD/TopLeft"]
+text = "💰 100"
+
+[node name="Materials" type="HBoxContainer" parent="HUD/TopLeft"]
+
+[node name="PauseBtn" type="Button" parent="HUD/TopLeft"]
+text = "☰ Missions"
+
+[node name="StuffieBtn" type="Button" parent="HUD/TopLeft"]
+text = "🧸 Stuffies"
+
+[node name="TopRight" type="VBoxContainer" parent="HUD"]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -260.0
+offset_top = 10.0
+offset_right = -10.0
+offset_bottom = 120.0
+
+[node name="MoodHearts" type="HBoxContainer" parent="HUD/TopRight"]
+
+[node name="ComfortBar" type="ProgressBar" parent="HUD/TopRight"]
+max_value = 100
+value = 50
+custom_minimum_size = Vector2(200, 20)
+
+[node name="CozyScore" type="Label" parent="HUD/TopRight"]
+text = "✦ Cozy: 50%"
+
+[node name="BottomCenter" type="CenterContainer" parent="HUD"]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -200.0
+offset_top = -60.0
+offset_right = 200.0
+offset_bottom = -10.0
+
+[node name="InteractPrompt" type="Label" parent="HUD/BottomCenter"]
+text = ""
+horizontal_alignment = 1
+
+[node name="BottomRight" type="HBoxContainer" parent="HUD"]
+anchors_preset = 4
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -280.0
+offset_top = -70.0
+offset_right = -10.0
+offset_bottom = -10.0
+
+[node name="ExpeditionStatus" type="HBoxContainer" parent="HUD/BottomRight"]
+
+[node name="TopCenter" type="HBoxContainer" parent="HUD"]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -100.0
+offset_top = 10.0
+offset_right = 100.0
+offset_bottom = 40.0
+
+[node name="RoomLabel" type="Label" parent="HUD/TopCenter"]
+text = "Home"
+horizontal_alignment = 1
+
+[node name="ExpeditionPanel" type="Control" parent="HUD"]
+script = ExtResource("5")
+anchors_preset = 8
+anchor_left = 0.1
+anchor_top = 0.05
+anchor_right = 0.9
+anchor_bottom = 0.95
+visible = false
+
+[node name="BG" type="PanelContainer" parent="HUD/ExpeditionPanel"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Content" type="VBoxContainer" parent="HUD/ExpeditionPanel/BG"]
+
+[node name="Title" type="Label" parent="HUD/ExpeditionPanel/BG/Content"]
+text = "Expedition Board"
+
+[node name="ZoneList" type="VBoxContainer" parent="HUD/ExpeditionPanel/BG/Content"]
+
+[node name="ZoneDesc" type="Label" parent="HUD/ExpeditionPanel/BG/Content"]
+text = "Select a zone."
+autowrap_mode = 3
+
+[node name="StuffieSelector" type="GridContainer" parent="HUD/ExpeditionPanel/BG/Content"]
+columns = 2
+
+[node name="SuccessEstimate" type="Label" parent="HUD/ExpeditionPanel/BG/Content"]
+text = "Select a zone and stuffies."
+
+[node name="ActiveExpeditions" type="VBoxContainer" parent="HUD/ExpeditionPanel/BG/Content"]
+
+[node name="Footer" type="HBoxContainer" parent="HUD/ExpeditionPanel/BG/Content"]
+
+[node name="SendBtn" type="Button" parent="HUD/ExpeditionPanel/BG/Content/Footer"]
+text = "Send"
+disabled = true
+
+[node name="CloseBtn" type="Button" parent="HUD/ExpeditionPanel/BG/Content/Footer"]
+text = "Close"
+
+[node name="MemoryPanel" type="Control" parent="HUD"]
+script = ExtResource("6")
+anchors_preset = 8
+anchor_left = 0.15
+anchor_top = 0.08
+anchor_right = 0.85
+anchor_bottom = 0.92
+visible = false
+
+[node name="BG" type="PanelContainer" parent="HUD/MemoryPanel"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Content" type="VBoxContainer" parent="HUD/MemoryPanel/BG"]
+
+[node name="Title" type="Label" parent="HUD/MemoryPanel/BG/Content"]
+text = "They Returned"
+
+[node name="Illustration" type="TextureRect" parent="HUD/MemoryPanel/BG/Content"]
+custom_minimum_size = Vector2(0, 160)
+expand_mode = 1
+
+[node name="MemoryText" type="RichTextLabel" parent="HUD/MemoryPanel/BG/Content"]
+bbcode_enabled = true
+custom_minimum_size = Vector2(0, 80)
+
+[node name="Rewards" type="VBoxContainer" parent="HUD/MemoryPanel/BG/Content"]
+
+[node name="NewStuffie" type="HBoxContainer" parent="HUD/MemoryPanel/BG/Content"]
+visible = false
+
+[node name="Name" type="Label" parent="HUD/MemoryPanel/BG/Content/NewStuffie"]
+text = "A new friend joined!"
+
+[node name="LoreBox" type="Control" parent="HUD/MemoryPanel/BG/Content"]
+visible = false
+
+[node name="LoreText" type="RichTextLabel" parent="HUD/MemoryPanel/BG/Content/LoreBox"]
+bbcode_enabled = true
+
+[node name="CloseBtn" type="Button" parent="HUD/MemoryPanel/BG/Content"]
+text = "Close"
+
+[node name="StuffiePanel" type="Control" parent="HUD"]
+script = ExtResource("8")
+anchors_preset = 8
+anchor_left = 0.1
+anchor_top = 0.05
+anchor_right = 0.9
+anchor_bottom = 0.95
+visible = false
+
+[node name="BG" type="PanelContainer" parent="HUD/StuffiePanel"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="CloseBtn" type="Button" parent="HUD/StuffiePanel/BG"]
+anchors_preset = 1
+anchor_right = 0.0
+offset_left = -80.0
+offset_right = -10.0
+offset_top = 10.0
+offset_bottom = 40.0
+text = "✕ Close"
+
+[node name="Content" type="HBoxContainer" parent="HUD/StuffiePanel/BG"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 50.0
+
+[node name="StuffieList" type="VBoxContainer" parent="HUD/StuffiePanel/BG/Content"]
+custom_minimum_size = Vector2(280, 0)
+size_flags_vertical = 3
+
+[node name="DetailBox" type="PanelContainer" parent="HUD/StuffiePanel/BG/Content"]
+size_flags_horizontal = 3
+visible = false
+
+[node name="Name" type="Label" parent="HUD/StuffiePanel/BG/Content/DetailBox"]
+text = "Stuffie Name"
+
+[node name="Stats" type="RichTextLabel" parent="HUD/StuffiePanel/BG/Content/DetailBox"]
+bbcode_enabled = true
+custom_minimum_size = Vector2(0, 120)
+
+[node name="PetBtn" type="Button" parent="HUD/StuffiePanel/BG/Content/DetailBox"]
+text = "Pet ♥"
+
+[node name="FeedBtn" type="Button" parent="HUD/StuffiePanel/BG/Content/DetailBox"]
+text = "Feed (needs 1 cotton)"
+
+[node name="MissionPanel" type="Control" parent="HUD"]
+script = ExtResource("9")
+anchors_preset = 8
+anchor_left = 0.15
+anchor_top = 0.05
+anchor_right = 0.85
+anchor_bottom = 0.95
+visible = false
+
+[node name="BG" type="PanelContainer" parent="HUD/MissionPanel"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="CloseBtn" type="Button" parent="HUD/MissionPanel/BG"]
+anchors_preset = 1
+anchor_right = 0.0
+offset_left = -80.0
+offset_right = -10.0
+offset_top = 10.0
+offset_bottom = 40.0
+text = "✕ Close"
+
+[node name="Tabs" type="HBoxContainer" parent="HUD/MissionPanel/BG"]
+offset_left = 10.0
+offset_top = 50.0
+offset_right = 300.0
+offset_bottom = 80.0
+
+[node name="ActiveTab" type="Button" parent="HUD/MissionPanel/BG/Tabs"]
+text = "Active"
+
+[node name="DoneTab" type="Button" parent="HUD/MissionPanel/BG/Tabs"]
+text = "Completed"
+
+[node name="Content" type="VBoxContainer" parent="HUD/MissionPanel/BG"]
+offset_left = 10.0
+offset_top = 90.0
+offset_right = -10.0
+offset_bottom = -10.0
+size_flags_vertical = 3
+
+[node name="ActiveMissions" type="VBoxContainer" parent="HUD/MissionPanel/BG/Content"]
+size_flags_vertical = 3
+
+[node name="CompletedMissions" type="VBoxContainer" parent="HUD/MissionPanel/BG/Content"]
+visible = false
+size_flags_vertical = 3
+
+[node name="CozyHint" type="Label" parent="HUD/MissionPanel/BG/Content"]
+text = "✦ Coziness: 0 — Expedition bonus: +0%"
+
+[node name="ControlsHint" type="PanelContainer" parent="HUD"]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 10.0
+offset_top = -120.0
+offset_right = 300.0
+offset_bottom = -10.0
+
+[node name="HintText" type="Label" parent="HUD/ControlsHint"]
+text = "WASD — Move\nLeft Click / E — Interact\nESC — Menu"
+
+[node name="DecorPanel" type="Control" parent="HUD"]
+anchors_preset = 8
+anchor_left = 0.1
+anchor_top = 0.1
+anchor_right = 0.9
+anchor_bottom = 0.9
+visible = false

@@ -1,0 +1,430 @@
+{
+  "grade": "5",
+  "lexile_band": [
+    900,
+    1040
+  ],
+  "passages": [
+    {
+      "id": "p_5_featured",
+      "title": "The Garden in Late Summer",
+      "lexile_target": 970,
+      "text": "By late August the small garden behind Penelope's house had grown wild and generous, the way she liked it best. Tomato vines spilled over their stakes, marigolds blazed in dusty orange clumps, and a single wandering pumpkin had crept halfway across the path without anyone noticing. Penelope went outside most evenings to water and weed, and she had learned not to expect any real help from her two cats. Elenor came along anyway, of course. She trotted at Penelope's heels with the bright, urgent energy of a kitten convinced the watering can might suddenly do something interesting. Floyd preferred to supervise from the warm flagstones by the back door, settling into a long, dignified loaf and half-closing his pale green eyes whenever a butterfly drifted past. Together they made a strange but contented little crew: a girl with grass on her knees, a tiny white shadow at her ankles, and a dark patient ruler of the porch. When the first stars appeared, Penelope would gather both cats inside and shut the door softly behind them, leaving the garden to do its quiet, growing work in the dark.",
+      "questions": [
+        {
+          "id": "p_5_featured_q1",
+          "prompt": "Which plant had crept across the garden path?",
+          "choices": [
+            "a tomato vine",
+            "a marigold",
+            "a pumpkin",
+            "a strawberry"
+          ],
+          "answer_index": 2
+        },
+        {
+          "id": "p_5_featured_q2",
+          "prompt": "How does Elenor follow Penelope around the garden?",
+          "choices": [
+            "with calm patience",
+            "with bright, urgent energy",
+            "from a far distance",
+            "only when it is cool"
+          ],
+          "answer_index": 1
+        },
+        {
+          "id": "p_5_featured_q3",
+          "prompt": "Where does Floyd choose to stay?",
+          "choices": [
+            "on the flagstones by the back door",
+            "in the tomato vines",
+            "under the marigolds",
+            "on top of the pumpkin"
+          ],
+          "answer_index": 0
+        }
+      ],
+      "word_count": 187,
+      "featured": true
+    },
+    {
+      "id": "p_5_01",
+      "title": "A Seed in the Sun",
+      "lexile_target": 970,
+      "word_count": 103,
+      "text": "Lila loved plants. She had a small pot and a tiny seed. One morning, she placed it by the window where the sun shone bright. The seed was yellow and round, like a little coin. Lila watered it gently every day. Days passed, and the seed pushed up through the soil. A green sprout appeared, reaching toward the light. Lila smiled, watching it grow taller. Weeks later, the plant had soft leaves and a stem. It swayed in the warm breeze. Lila knew it was happy, just like her. The sun helped it grow strong, and she felt proud of her little friend.",
+      "questions": [
+        {
+          "id": "p_5_01_q1",
+          "prompt": "Why did Lila put the seed by the window?",
+          "choices": [
+            "To keep it cold",
+            "To let it get sunlight",
+            "To hide it from others",
+            "To grow flowers"
+          ],
+          "answer_index": 1
+        },
+        {
+          "id": "p_5_01_q2",
+          "prompt": "What happened after the seed sprouted?",
+          "choices": [
+            "It turned into a tree",
+            "It grew into a plant",
+            "It disappeared",
+            "It froze"
+          ],
+          "answer_index": 1
+        },
+        {
+          "id": "p_5_01_q3",
+          "prompt": "How did the plant feel according to the story?",
+          "choices": [
+            "Sad and weak",
+            "Happy and strong",
+            "Tired and sick",
+            "Angry and growling"
+          ],
+          "answer_index": 1
+        }
+      ]
+    },
+    {
+      "id": "p_5_02",
+      "title": "Rainy Day Friends",
+      "lexile_target": 970,
+      "word_count": 104,
+      "text": "Lily and Max walked through the park on a spring day. Soft rain fell gently on the leaves. Their shoes squished in the puddles. Lily looked up and saw a bright red umbrella. \"Let's share it!\" she said. Max smiled and held the handle. They stepped under the umbrella together. The rain tickled their cheeks, but they laughed. \"It’s better than being soaked,\" Max said. Lily nodded. They walked past the pond, where ducks swam. The rain stopped, and sunlight peeked through the clouds. Lily and Max ran home, their clothes still a little wet. They knew they were lucky to have each other.",
+      "questions": [
+        {
+          "id": "p_5_02_q1",
+          "prompt": "Who shared the umbrella?",
+          "choices": [
+            "Lily and Max",
+            "The ducks",
+            "The trees",
+            "The sun"
+          ],
+          "answer_index": 0
+        },
+        {
+          "id": "p_5_02_q2",
+          "prompt": "What happened when the rain stopped?",
+          "choices": [
+            "They played in the puddles",
+            "They laughed and ran home",
+            "They stayed under the tree",
+            "They called a taxi"
+          ],
+          "answer_index": 1
+        },
+        {
+          "id": "p_5_02_q3",
+          "prompt": "Why did Lily and Max share the umbrella?",
+          "choices": [
+            "Because they were tired",
+            "Because they are friends",
+            "Because it was raining hard",
+            "Because they wanted to play"
+          ],
+          "answer_index": 1
+        }
+      ]
+    },
+    {
+      "id": "p_5_03",
+      "title": "The Kitten and the Warm Quilt",
+      "lexile_target": 970,
+      "word_count": 137,
+      "text": "One cold morning, a small kitten named Miso wandered through the snowy yard. She was shivering, her fur stiff with frost. As she walked, she noticed a patch of soft fabric peeking from under a pile of leaves. Curious, she nudged it with her nose. It was a quilt, tucked beneath the bushes. Miso purred as she touched the warm, cozy fabric. The quilt smelled like lavender and old blankets, and it felt like a hug. She curled up on the quilt, her tiny body wrapped in its gentle layers. The sun peeked through the clouds, and Miso sighed with happiness. She stayed there until the snow melted slightly, her paws tucked under her chin. When her mother called her, Miso jumped up, still wearing the quilt like a blanket. She had found her perfect warm spot.",
+      "questions": [
+        {
+          "id": "p_5_03_q1",
+          "prompt": "Where did Miso find the quilt?",
+          "choices": [
+            "Under a bush",
+            "On the porch",
+            "In the snow",
+            "In the garden"
+          ],
+          "answer_index": 0
+        },
+        {
+          "id": "p_5_03_q2",
+          "prompt": "What made the quilt feel warm?",
+          "choices": [
+            "The sun",
+            "The lavender smell",
+            "The snow",
+            "The cat's fur"
+          ],
+          "answer_index": 0
+        },
+        {
+          "id": "p_5_03_q3",
+          "prompt": "What did Miso do when her mother called her?",
+          "choices": [
+            "She ran away",
+            "She jumped up",
+            "She ate snow",
+            "She hid under the quilt"
+          ],
+          "answer_index": 1
+        }
+      ]
+    },
+    {
+      "id": "p_5_04",
+      "title": "Spring Nest",
+      "lexile_target": 970,
+      "word_count": 141,
+      "text": "One spring morning, a tiny sparrow flitted through the trees. The warm sun warmed its soft feathers, and it began to search for materials. It gathered twigs, leaves, and grass from the ground. The sparrow flew to a low branch and started to weave the items together. It worked carefully, tying the branches with fine strands of grass. As the nest grew, it became a cozy home. The sparrow added more feathers and soft moss to make it comfortable. When it was done, the nest looked like a small cup. The sparrow perched inside, feeling safe and happy. The spring days were full of new life, and the nest was a symbol of hope. Birds everywhere were building homes, and the forest buzzed with activity. The sparrow watched the sunrise each morning, knowing its nest would protect it through the season.",
+      "questions": [
+        {
+          "id": "p_5_04_q1",
+          "prompt": "What did the sparrow gather to build its nest?",
+          "choices": [
+            "Twigs, leaves, and grass",
+            "Sticks, stones, and feathers",
+            "Bubbles, flowers, and seeds",
+            "Clouds, wind, and rain"
+          ],
+          "answer_index": 0
+        },
+        {
+          "id": "p_5_04_q2",
+          "prompt": "How did the sparrow make the nest cozy?",
+          "choices": [
+            "By adding feathers and moss",
+            "By painting it with colors",
+            "By singing songs inside it",
+            "By dropping leaves on top"
+          ],
+          "answer_index": 0
+        },
+        {
+          "id": "p_5_04_q3",
+          "prompt": "Why was the nest important for the sparrow?",
+          "choices": [
+            "It helped it find food",
+            "It provided a safe place to sleep",
+            "It allowed it to fly higher",
+            "It made it look fancy"
+          ],
+          "answer_index": 1
+        }
+      ]
+    },
+    {
+      "id": "p_5_05",
+      "title": "Grandma's Muffin Magic",
+      "lexile_target": 970,
+      "word_count": 102,
+      "text": "Lila loved helping her grandma in the kitchen. One morning, Grandma asked her to mix flour and sugar. Lila poured the ingredients into a bowl. She added eggs and butter, then stirred gently. Grandma showed her how to fold the dough. \"This is like a cloud,\" said Grandma. Lila smiled as she shaped the dough into circles. They placed the muffins on a baking sheet. When the oven beeped, Grandma pulled out warm muffins. Lila took a bite. \"They’re delicious!\" she said. Grandma laughed. \"Baking takes patience, but it’s worth it.\" Lila hugged her grandma. They planned to bake again next week.",
+      "questions": [
+        {
+          "id": "p_5_05_q1",
+          "prompt": "What did Lila and her grandma bake?",
+          "choices": [
+            "Cookies",
+            "Cakes",
+            "Muffins",
+            "Brownies"
+          ],
+          "answer_index": 2
+        },
+        {
+          "id": "p_5_05_q2",
+          "prompt": "Why did Grandma say baking takes patience?",
+          "choices": [
+            "Because it’s hard work",
+            "Because it requires time",
+            "Because it’s fun",
+            "Because it’s easy"
+          ],
+          "answer_index": 1
+        },
+        {
+          "id": "p_5_05_q3",
+          "prompt": "How did Lila feel when she tasted the muffins?",
+          "choices": [
+            "Sad",
+            "Tired",
+            "Delighted",
+            "Scared"
+          ],
+          "answer_index": 2
+        }
+      ]
+    },
+    {
+      "id": "p_5_06",
+      "title": "The Rug and the Sun",
+      "lexile_target": 970,
+      "word_count": 114,
+      "text": "One sunny afternoon, Buddy the dog and Mittens the cat lived in a cozy house. Buddy loved the warm rug by the window, where he could sunbathe. Mittens, though, preferred the soft pillow on the couch. One day, Buddy curled up on the rug, and Mittens meowed, 'Please, Buddy, let me sit!' Buddy wagged his tail but didn’t move. 'This is my spot!' he barked. Mittens purred, 'I’ll share if you let me stay nearby.' Buddy blinked, then nodded. They took turns lying on the rug, with Mittens curling up near Buddy’s head. The sun warmed them both, and they giggled together. From then on, the rug was their special place, shared with love.",
+      "questions": [
+        {
+          "id": "p_5_06_q1",
+          "prompt": "What was the problem between Buddy and Mittens?",
+          "choices": [
+            "They argued over a toy.",
+            "They argued over a rug.",
+            "They argued over a book.",
+            "They argued over a game."
+          ],
+          "answer_index": 1
+        },
+        {
+          "id": "p_5_06_q2",
+          "prompt": "How did they solve their disagreement?",
+          "choices": [
+            "They fought over the rug.",
+            "They took turns using it.",
+            "They ignored each other.",
+            "They built a new rug."
+          ],
+          "answer_index": 1
+        },
+        {
+          "id": "p_5_06_q3",
+          "prompt": "What happened after they shared the rug?",
+          "choices": [
+            "They became enemies.",
+            "They still argued often.",
+            "They laughed and played together.",
+            "They moved to different rooms."
+          ],
+          "answer_index": 2
+        }
+      ]
+    },
+    {
+      "id": "p_5_07",
+      "title": "Snowflakes Through the Window",
+      "lexile_target": 970,
+      "word_count": 135,
+      "text": "Lila sat by the window, her nose red from the cold. Outside, snowflakes drifted gently, like tiny white feathers. She tilted her head, watching them twirl before landing on the grass. The wind whispered through the trees, carrying the scent of pine. \"It’s so quiet,\" she whispered. Her fingers traced the glass, wondering how the snow stayed so still. A flake landed on her palm, melting into a small puddle. She laughed, the sound soft as snow. The room was warm, with a crackling fire and the smell of cinnamon. She breathed in deeply, enjoying the crisp air. Snowflakes continued to fall, each one unique, like a secret from the sky. Lila smiled, feeling calm and happy. The world outside was a blanket of white, and she was safe inside, watching the magic of winter.",
+      "questions": [
+        {
+          "id": "p_5_07_q1",
+          "prompt": "What did Lila do when she saw snowflakes?",
+          "choices": [
+            "She jumped up.",
+            "She tilted her head.",
+            "She ran outside.",
+            "She closed the window."
+          ],
+          "answer_index": 1
+        },
+        {
+          "id": "p_5_07_q2",
+          "prompt": "How did Lila feel during the scene?",
+          "choices": [
+            "Scared.",
+            "Happy.",
+            "Angry.",
+            "Confused."
+          ],
+          "answer_index": 1
+        },
+        {
+          "id": "p_5_07_q3",
+          "prompt": "Where was Lila when the snow fell?",
+          "choices": [
+            "On a mountain.",
+            "In a warm room.",
+            "At the beach.",
+            "In a forest."
+          ],
+          "answer_index": 1
+        }
+      ]
+    },
+    {
+      "id": "p_5_08",
+      "title": "The Moon Drawing",
+      "lexile_target": 970,
+      "word_count": 122,
+      "text": "Lila sat by the window, watching the moon shine silver in the night sky. She wished she could paint it, so she grabbed her crayons and paper. With careful strokes, she drew a round moon filled with stars. Her fingers trembled a little, but she kept going. She colored the moon pale blue, like the sky at dusk. Below it, she drew a tree with soft leaves, and a small house with a red roof. Lila smiled as she finished. The moon looked so real on the paper. She felt proud of her artwork. Later, her mother read the drawing aloud, saying, \"This is how the moon looks from your window.\" Lila giggled. She had made a picture that felt like magic.",
+      "questions": [
+        {
+          "id": "p_5_08_q1",
+          "prompt": "What did Lila draw on her paper?",
+          "choices": [
+            "A cat and a tree",
+            "A moon and a house",
+            "A sun and clouds",
+            "A bird and a river"
+          ],
+          "answer_index": 1
+        },
+        {
+          "id": "p_5_08_q2",
+          "prompt": "How did Lila feel when she finished her drawing?",
+          "choices": [
+            "Scared and tired",
+            "Proud and happy",
+            "Sad and lonely",
+            "Angry and frustrated"
+          ],
+          "answer_index": 1
+        },
+        {
+          "id": "p_5_08_q3",
+          "prompt": "What color did Lila use for the moon in her drawing?",
+          "choices": [
+            "Red",
+            "Blue",
+            "Green",
+            "Yellow"
+          ],
+          "answer_index": 1
+        }
+      ]
+    },
+    {
+      "id": "p_5_09",
+      "title": "Mr. Snuggles and the Storytime",
+      "lexile_target": 970,
+      "word_count": 153,
+      "text": "Lila sat on her bedroom floor with her favorite stuffed bear, Mr. Snuggles. The soft glow of a lamp illuminated their faces as she opened her book. \"Once upon a time,\" she began, \"there was a curious cat...\" Mr. Snuggles purred gently, his brown eyes watching her intently. Lila's fingers traced the pages, her voice steady and kind. The story took her on a journey through sunny meadows and starry nights. Mr. Snuggles tilted his head as she read about a brave rabbit who found a magical hat. \"That sounds fun,\" he said, his squeaky voice echoing. Lila laughed, \"It is! Let me tell you more.\" She continued reading until her cheeks were rosy and her eyes were wide with wonder. When she finished, Mr. Snuggles hugged her tightly. \"Thank you,\" he said, \"for making me feel like a real friend.\" Lila smiled, knowing she had shared a special moment with her bear.",
+      "questions": [
+        {
+          "id": "p_5_09_q1",
+          "prompt": "Who is Mr. Snuggles?",
+          "choices": [
+            "A stuffed elephant",
+            "A stuffed cat",
+            "A stuffed bear",
+            "A stuffed dog"
+          ],
+          "answer_index": 2
+        },
+        {
+          "id": "p_5_09_q2",
+          "prompt": "What did Lila read about?",
+          "choices": [
+            "A sleepy fox",
+            "A brave rabbit",
+            "A silly squirrel",
+            "A shy turtle"
+          ],
+          "answer_index": 1
+        },
+        {
+          "id": "p_5_09_q3",
+          "prompt": "How did Mr. Snuggles show he enjoyed the story?",
+          "choices": [
+            "He jumped up and down",
+            "He tilted his head",
+            "He chased the rabbit",
+            "He fell asleep"
+          ],
+          "answer_index": 1
+        }
+      ]
+    }
+  ]
+}

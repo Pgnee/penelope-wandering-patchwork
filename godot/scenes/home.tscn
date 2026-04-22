@@ -1,0 +1,441 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/home.gd" id="1"]
+[ext_resource type="Texture2D" path="res://textures/bg_cottage_lvl01_day.png" id="2"]
+[ext_resource type="Script" path="res://scripts/pet_penelope.gd" id="3"]
+[ext_resource type="SpriteFrames" path="res://resources/penelope_sprite_frames.tres" id="4"]
+
+[sub_resource type="StyleBoxFlat" id="PetFrameStyle"]
+bg_color = Color(1, 1, 1, 0)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.88, 0.48, 0.62, 0.45)
+corner_radius_top_left = 22
+corner_radius_top_right = 22
+corner_radius_bottom_right = 22
+corner_radius_bottom_left = 22
+content_margin_left = 10
+content_margin_top = 10
+content_margin_right = 10
+content_margin_bottom = 10
+shadow_color = Color(0.45, 0.12, 0.25, 0.12)
+shadow_size = 6
+shadow_offset = Vector2(0, 3)
+
+[node name="Home" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1")
+
+[node name="FxLayer" type="CanvasLayer" parent="."]
+layer = 10
+
+[node name="ParticlesHost" type="Node2D" parent="FxLayer"]
+
+[node name="BgFar" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="UiWarmth" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 0.94, 0.97, 0.06)
+
+[node name="TopBar" type="HBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 48.0
+grow_horizontal = 2
+theme_override_constants/separation = 12
+
+[node name="CurrencyLabel" type="Label" parent="TopBar"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0.25, 0.15, 0.1, 1)
+text = "Coins: 100"
+
+[node name="ComfortLabel" type="Label" parent="TopBar"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.35, 0.2, 0.28, 1)
+text = "Comfort:"
+
+[node name="ComfortBar" type="ProgressBar" parent="TopBar"]
+layout_mode = 2
+custom_minimum_size = Vector2(100, 0)
+max_value = 100.0
+value = 50.0
+show_percentage = false
+
+[node name="MoodLabel" type="Label" parent="TopBar"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.25, 0.15, 0.1, 1)
+text = "Mood:"
+
+[node name="MoodBar" type="ProgressBar" parent="TopBar"]
+layout_mode = 2
+custom_minimum_size = Vector2(100, 0)
+max_value = 100.0
+value = 75.0
+show_percentage = false
+
+[node name="TopSpacer" type="Control" parent="TopBar"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="MenuButton" type="Button" parent="TopBar"]
+layout_mode = 2
+text = "Menu"
+
+[node name="GameArea" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 52.0
+offset_bottom = -78.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="MainHBox" type="HBoxContainer" parent="GameArea"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="ChoresCard" type="PanelContainer" parent="GameArea/MainHBox"]
+layout_mode = 2
+custom_minimum_size = Vector2(168, 0)
+
+[node name="ChoresPanel" type="VBoxContainer" parent="GameArea/MainHBox/ChoresCard"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="ChoresTitle" type="Label" parent="GameArea/MainHBox/ChoresCard/ChoresPanel"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(0.4, 0.22, 0.32, 1)
+text = "Today's chores"
+
+[node name="ChoresList" type="VBoxContainer" parent="GameArea/MainHBox/ChoresCard/ChoresPanel"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 4
+
+[node name="CenterColumn" type="VBoxContainer" parent="GameArea/MainHBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="MoodOnPetRow" type="HBoxContainer" parent="GameArea/MainHBox/CenterColumn"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 10
+
+[node name="HeartsLabel" type="Label" parent="GameArea/MainHBox/CenterColumn/MoodOnPetRow"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(0.9, 0.45, 0.55, 1)
+text = "<3 <3 <3"
+horizontal_alignment = 1
+
+[node name="MoodTagLabel" type="Label" parent="GameArea/MainHBox/CenterColumn/MoodOnPetRow"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(0.45, 0.25, 0.35, 1)
+text = "Happy"
+
+[node name="PetStageCard" type="PanelContainer" parent="GameArea/MainHBox/CenterColumn"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("PetFrameStyle")
+
+[node name="PetStageInner" type="MarginContainer" parent="GameArea/MainHBox/CenterColumn/PetStageCard"]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="PetStageStack" type="Control" parent="GameArea/MainHBox/CenterColumn/PetStageCard/PetStageInner"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+custom_minimum_size = Vector2(720, 440)
+
+[node name="FloorDecorLayer" type="Control" parent="GameArea/MainHBox/CenterColumn/PetStageCard/PetStageInner/PetStageStack"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+clip_contents = true
+mouse_filter = 2
+
+[node name="PetViewportContainer" type="SubViewportContainer" parent="GameArea/MainHBox/CenterColumn/PetStageCard/PetStageInner/PetStageStack"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_vertical = 3
+custom_minimum_size = Vector2(720, 440)
+stretch = true
+
+[node name="SubViewport" type="SubViewport" parent="GameArea/MainHBox/CenterColumn/PetStageCard/PetStageInner/PetStageStack/PetViewportContainer"]
+handle_input_locally = false
+physics_object_picking = true
+size = Vector2i(720, 440)
+render_target_update_mode = 4
+transparent_bg = true
+
+[node name="PetPenelope" type="Node2D" parent="GameArea/MainHBox/CenterColumn/PetStageCard/PetStageInner/PetStageStack/PetViewportContainer/SubViewport"]
+position = Vector2(360, 260)
+script = ExtResource("3")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="GameArea/MainHBox/CenterColumn/PetStageCard/PetStageInner/PetStageStack/PetViewportContainer/SubViewport/PetPenelope"]
+scale = Vector2(0.32, 0.32)
+sprite_frames = ExtResource("4")
+animation = &"idle_neutral"
+autoplay = "idle_neutral"
+
+[node name="AnimalName" type="Label" parent="GameArea/MainHBox/CenterColumn"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(0.25, 0.15, 0.1, 1)
+text = "Penelope"
+horizontal_alignment = 1
+
+[node name="BuildingLabel" type="Label" parent="GameArea/MainHBox/CenterColumn"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(0.4, 0.3, 0.2, 1)
+text = "Cottage  Lvl 1"
+horizontal_alignment = 1
+
+[node name="OutfitLabel" type="Label" parent="GameArea/MainHBox/CenterColumn"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.5, 0.3, 0.4, 1)
+text = "Outfit: none"
+horizontal_alignment = 1
+
+[node name="BottomDock" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -64.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 10
+
+[node name="BottomCard" type="PanelContainer" parent="BottomDock"]
+layout_mode = 2
+
+[node name="ActionBar" type="HBoxContainer" parent="BottomDock/BottomCard"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 10
+
+[node name="InteractButton" type="Button" parent="BottomDock/BottomCard/ActionBar"]
+layout_mode = 2
+custom_minimum_size = Vector2(88, 40)
+text = "Love"
+
+[node name="BuildButton" type="Button" parent="BottomDock/BottomCard/ActionBar"]
+layout_mode = 2
+custom_minimum_size = Vector2(100, 40)
+text = "Upgrade"
+
+[node name="MissionsButton" type="Button" parent="BottomDock/BottomCard/ActionBar"]
+layout_mode = 2
+custom_minimum_size = Vector2(88, 40)
+text = "Missions"
+
+[node name="DecorButton" type="Button" parent="BottomDock/BottomCard/ActionBar"]
+layout_mode = 2
+custom_minimum_size = Vector2(80, 40)
+text = "Decor"
+
+[node name="OutfitsButton" type="Button" parent="BottomDock/BottomCard/ActionBar"]
+layout_mode = 2
+custom_minimum_size = Vector2(88, 40)
+text = "Outfits"
+
+[node name="Minigame1Button" type="Button" parent="BottomDock/BottomCard/ActionBar"]
+layout_mode = 2
+custom_minimum_size = Vector2(92, 40)
+text = "Patch"
+
+[node name="Minigame2Button" type="Button" parent="BottomDock/BottomCard/ActionBar"]
+layout_mode = 2
+custom_minimum_size = Vector2(92, 40)
+text = "Match"
+
+[node name="MissionsPanel" type="PanelContainer" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -260.0
+offset_top = -200.0
+offset_right = 260.0
+offset_bottom = 200.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="MissionsPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 12
+
+[node name="MissionsVBox" type="VBoxContainer" parent="MissionsPanel/MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="MissionsTitle" type="Label" parent="MissionsPanel/MarginContainer/MissionsVBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Active Missions"
+horizontal_alignment = 1
+
+[node name="MissionsList" type="VBoxContainer" parent="MissionsPanel/MarginContainer/MissionsVBox"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="CloseMissionsBtn" type="Button" parent="MissionsPanel/MarginContainer/MissionsVBox"]
+layout_mode = 2
+text = "Close"
+
+[node name="DecorPanel" type="PanelContainer" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -280.0
+offset_top = -210.0
+offset_right = 280.0
+offset_bottom = 210.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="DecorMargin" type="MarginContainer" parent="DecorPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 12
+
+[node name="DecorVBox" type="VBoxContainer" parent="DecorPanel/DecorMargin"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="DecorTitle" type="Label" parent="DecorPanel/DecorMargin/DecorVBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "Decor shop"
+horizontal_alignment = 1
+
+[node name="DecorScroll" type="ScrollContainer" parent="DecorPanel/DecorMargin/DecorVBox"]
+layout_mode = 2
+size_flags_vertical = 3
+custom_minimum_size = Vector2(0, 260)
+
+[node name="DecorList" type="VBoxContainer" parent="DecorPanel/DecorMargin/DecorVBox/DecorScroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="CloseDecorBtn" type="Button" parent="DecorPanel/DecorMargin/DecorVBox"]
+layout_mode = 2
+text = "Close"
+
+[node name="OutfitsPanel" type="PanelContainer" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -280.0
+offset_top = -220.0
+offset_right = 280.0
+offset_bottom = 220.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="OutfitsMargin" type="MarginContainer" parent="OutfitsPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 12
+
+[node name="OutfitsVBox" type="VBoxContainer" parent="OutfitsPanel/OutfitsMargin"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="OutfitsTitle" type="Label" parent="OutfitsPanel/OutfitsMargin/OutfitsVBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "Outfits"
+horizontal_alignment = 1
+
+[node name="OutfitsScroll" type="ScrollContainer" parent="OutfitsPanel/OutfitsMargin/OutfitsVBox"]
+layout_mode = 2
+size_flags_vertical = 3
+custom_minimum_size = Vector2(0, 280)
+
+[node name="OutfitsList" type="VBoxContainer" parent="OutfitsPanel/OutfitsMargin/OutfitsVBox/OutfitsScroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="CloseOutfitsBtn" type="Button" parent="OutfitsPanel/OutfitsMargin/OutfitsVBox"]
+layout_mode = 2
+text = "Close"
+
+[connection signal="pressed" from="TopBar/MenuButton" to="." method="_on_menu_pressed"]
+[connection signal="pressed" from="BottomDock/BottomCard/ActionBar/InteractButton" to="." method="_on_interact_pressed"]
+[connection signal="pressed" from="BottomDock/BottomCard/ActionBar/BuildButton" to="." method="_on_build_pressed"]
+[connection signal="pressed" from="BottomDock/BottomCard/ActionBar/MissionsButton" to="." method="_on_missions_pressed"]
+[connection signal="pressed" from="BottomDock/BottomCard/ActionBar/DecorButton" to="." method="_on_decor_pressed"]
+[connection signal="pressed" from="BottomDock/BottomCard/ActionBar/OutfitsButton" to="." method="_on_outfits_pressed"]
+[connection signal="pressed" from="BottomDock/BottomCard/ActionBar/Minigame1Button" to="." method="_on_minigame1_pressed"]
+[connection signal="pressed" from="BottomDock/BottomCard/ActionBar/Minigame2Button" to="." method="_on_minigame2_pressed"]
+[connection signal="pressed" from="MissionsPanel/MarginContainer/MissionsVBox/CloseMissionsBtn" to="." method="_on_missions_pressed"]
+[connection signal="pressed" from="DecorPanel/DecorMargin/DecorVBox/CloseDecorBtn" to="." method="_on_decor_pressed"]
+[connection signal="pressed" from="OutfitsPanel/OutfitsMargin/OutfitsVBox/CloseOutfitsBtn" to="." method="_on_outfits_pressed"]

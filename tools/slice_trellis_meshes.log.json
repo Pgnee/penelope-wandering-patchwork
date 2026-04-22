@@ -1,0 +1,152 @@
+[
+  {
+    "path": "threejs/models/bear.glb",
+    "verts_in": 101477,
+    "upright_axis": "y",
+    "upright_sign": 1,
+    "face_counts": {
+      "head": 51728,
+      "body": 55858,
+      "lArm": 50627,
+      "rArm": 41787
+    },
+    "bytes_after": 4026872,
+    "sliced": true,
+    "name": "bear"
+  },
+  {
+    "path": "threejs/models/bunny.glb",
+    "verts_in": 100004,
+    "upright_axis": "z",
+    "upright_sign": 1,
+    "face_counts": {
+      "head": 36689,
+      "body": 63393,
+      "lArm": 42495,
+      "rArm": 57423
+    },
+    "bytes_after": 4034816,
+    "sliced": true,
+    "name": "bunny"
+  },
+  {
+    "path": "threejs/models/cat.glb",
+    "verts_in": 100012,
+    "upright_axis": "z",
+    "upright_sign": 1,
+    "face_counts": {
+      "head": 31931,
+      "body": 52344,
+      "lArm": 45203,
+      "rArm": 70522
+    },
+    "bytes_after": 4043640,
+    "sliced": true,
+    "name": "cat"
+  },
+  {
+    "path": "threejs/models/fox.glb",
+    "verts_in": 100056,
+    "upright_axis": "x",
+    "upright_sign": -1,
+    "face_counts": {
+      "head": 8792,
+      "body": 98286,
+      "lArm": 42590,
+      "rArm": 50331
+    },
+    "bytes_after": 4026200,
+    "sliced": true,
+    "name": "fox"
+  },
+  {
+    "path": "threejs/models/dragon.glb",
+    "verts_in": 100010,
+    "upright_axis": "y",
+    "upright_sign": -1,
+    "face_counts": {
+      "head": 109567,
+      "body": 74538,
+      "lArm": 15895,
+      "rArm": 0
+    },
+    "skipped": true,
+    "reason": "empty_zones:['rArm']",
+    "name": "dragon"
+  },
+  {
+    "path": "threejs/models/unicorn.glb",
+    "verts_in": 100007,
+    "upright_axis": "x",
+    "upright_sign": 1,
+    "face_counts": {
+      "head": 87041,
+      "body": 81062,
+      "lArm": 11914,
+      "rArm": 19983
+    },
+    "bytes_after": 4026780,
+    "sliced": true,
+    "name": "unicorn"
+  },
+  {
+    "path": "threejs/models/owl.glb",
+    "verts_in": 100006,
+    "upright_axis": "z",
+    "upright_sign": -1,
+    "face_counts": {
+      "head": 84065,
+      "body": 67927,
+      "lArm": 22476,
+      "rArm": 25532
+    },
+    "bytes_after": 4036952,
+    "sliced": true,
+    "name": "owl"
+  },
+  {
+    "path": "threejs/models/rabbit.glb",
+    "verts_in": 100018,
+    "upright_axis": "z",
+    "upright_sign": -1,
+    "face_counts": {
+      "head": 111011,
+      "body": 61219,
+      "lArm": 18293,
+      "rArm": 9477
+    },
+    "bytes_after": 4029220,
+    "sliced": true,
+    "name": "rabbit"
+  },
+  {
+    "path": "threejs/models/deer.glb",
+    "verts_in": 99974,
+    "upright_axis": "y",
+    "upright_sign": 1,
+    "face_counts": {
+      "head": 42413,
+      "body": 77943,
+      "lArm": 36777,
+      "rArm": 42867
+    },
+    "bytes_after": 4049492,
+    "sliced": true,
+    "name": "deer"
+  },
+  {
+    "path": "threejs/models/fennec.glb",
+    "verts_in": 100006,
+    "upright_axis": "x",
+    "upright_sign": -1,
+    "face_counts": {
+      "head": 57784,
+      "body": 103869,
+      "lArm": 33188,
+      "rArm": 5159
+    },
+    "bytes_after": 4032892,
+    "sliced": true,
+    "name": "fennec"
+  }
+]

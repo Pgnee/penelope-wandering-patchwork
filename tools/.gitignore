@@ -1,0 +1,3 @@
+# Large local binaries (re-download from GitHub or use winget)
+godot-4.2.2/*.exe
+godot-4.2.2/*.zip

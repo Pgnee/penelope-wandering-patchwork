@@ -1,0 +1,301 @@
+# Penelope Game — full asset manifest for TRELLIS-based regeneration
+# Each entry produces:
+#   1. A 1024x1024 reference image (via FLUX.1-schnell or hand-supplied)
+#   2. A GLB 3D mesh (via TRELLIS image-large)
+#   3. Optional Blender post-processing (anchors, scale, baked maps)
+
+style_lock:
+  # Prepended to every image generation prompt to enforce consistent art direction
+  positive_prefix: >
+    cute kawaii plush toy, soft fabric texture, hand-stitched details,
+    studio product photography, clean white background, soft warm lighting from front,
+    centered composition, full body view, three-quarter angle, charming children's book illustration style,
+    high quality, detailed
+  negative_prefix: >
+    blurry, ugly, distorted, scary, photo-realistic human, dark, harsh shadows,
+    multiple objects, cluttered background, text, watermark, signature, low quality
+
+  defaults:
+    width: 1024
+    height: 1024
+    image_steps: 4         # FLUX.1-schnell is distilled to 4 steps
+    image_guidance: 0.0    # schnell uses no CFG
+    trellis_ss_steps: 12
+    trellis_ss_cfg: 7.5
+    trellis_slat_steps: 12
+    trellis_slat_cfg: 3.0
+    trellis_seed: 42
+    glb_simplify: 0.0      # 0 = no simplification (keep all faces)
+
+# ─────────────────────────────────────────────────────────────────────────────
+# HERO STUFFIES (existing — being upgraded with TRELLIS quality)
+# ─────────────────────────────────────────────────────────────────────────────
+stuffies_hero:
+  bear:
+    output: bear.glb
+    target_dir: threejs/models
+    prompt: >
+      adorable plush teddy bear with warm caramel honey-brown fur, big soft round head,
+      black bead eyes with white highlights, small dark nose, cream belly patch,
+      stitched smile, sitting upright with stubby arms, soft and huggable
+  bunny:
+    output: bunny.glb
+    target_dir: threejs/models
+    prompt: >
+      sweet plush bunny rabbit with soft cream-pink fur, long upright ears with pink inner pads,
+      tiny pink nose, big black eyes, fluffy white belly, sitting pose, gentle and cute
+  cat:
+    output: cat.glb
+    target_dir: threejs/models
+    prompt: >
+      plush kitten in lavender purple fur with white belly patch and paws, small triangular ears,
+      curled long tail, tiny pink nose, big sparkling eyes, sitting upright, sweet expression
+  fox:
+    output: fox.glb
+    target_dir: threejs/models
+    prompt: >
+      plush fox toy with bright orange-amber fur, white belly chest and tail tip,
+      pointed ears, fluffy tail curled around feet, cute black eyes,
+      tiny black nose, sitting pose, charming and friendly
+  dragon:
+    output: dragon.glb
+    target_dir: threejs/models
+    prompt: >
+      plush baby dragon with soft mint green scales, tiny golden horns, small folded wings,
+      pale belly, friendly round face, sparkly black eyes, gentle smile,
+      sitting upright with curled tail, harmless and adorable
+  unicorn:
+    output: unicorn.glb
+    target_dir: threejs/models
+    prompt: >
+      plush unicorn with pearl white fur, rainbow pastel mane and tail (pink purple blue),
+      golden spiral horn, gentle violet eyes, tiny pink nose, magical sparkle,
+      sitting pose, dreamy and beautiful
+
+# ─────────────────────────────────────────────────────────────────────────────
+# READING STUFFIES — earned via reading progression (one per grade K-5)
+# ─────────────────────────────────────────────────────────────────────────────
+stuffies_reading:
+  owl:
+    output: owl.glb
+    target_dir: threejs/models
+    prompt: >
+      plush wise owl with soft cream and brown feathers, large round amber eyes with
+      white highlights, tiny orange beak, small triangular ear tufts, mottled feather pattern
+      on chest and wings, perched stance, scholarly and wise expression
+    grade_unlock: K
+  caterpillar:
+    output: caterpillar.glb
+    target_dir: threejs/models
+    prompt: >
+      plush colorful caterpillar with rainbow segments (red orange yellow green blue purple),
+      cute round face on first segment, big black eyes with sparkles, tiny smile,
+      small antennae, soft round segments, friendly forward-facing pose
+    grade_unlock: 1
+  frog:
+    output: frog.glb
+    target_dir: threejs/models
+    prompt: >
+      plush green tree frog with shiny lime-green skin, pale yellow belly, large round
+      golden eyes with vertical pupils, small webbed feet, sitting on hind legs,
+      cute friendly smile, slightly damp shimmer on skin
+    grade_unlock: 2
+  rabbit:
+    output: rabbit.glb
+    target_dir: threejs/models
+    prompt: >
+      plush garden rabbit different from a bunny, brown and white fur with a small dark
+      saddle pattern, small upright ears, pink nose, twitching whiskers, alert pose with
+      ears up, scholarly mature look, wears tiny round glasses
+    grade_unlock: 3
+  deer:
+    output: deer.glb
+    target_dir: threejs/models
+    prompt: >
+      plush young deer fawn with tan and white fur, white spots on back, large dark
+      eyes with long lashes, tiny pink nose, small antler buds, slender legs, gentle
+      attentive pose, soft and graceful
+    grade_unlock: 4
+  fennec:
+    output: fennec.glb
+    target_dir: threejs/models
+    prompt: >
+      plush fennec fox with sandy cream fur, ENORMOUS triangular ears (signature feature),
+      small pointed snout, big shiny black eyes, white belly and inner ears,
+      thick fluffy tail with dark tip, alert intelligent pose, desert prince energy
+    grade_unlock: 5
+
+# ─────────────────────────────────────────────────────────────────────────────
+# FURNITURE — bedroom shell objects
+# ─────────────────────────────────────────────────────────────────────────────
+furniture:
+  bed:
+    output: furniture_bed.glb
+    target_dir: threejs/models/hozy
+    prompt: >
+      cute child's princess bed with carved wooden frame in cream-painted wood,
+      pink quilted bedding with floral pattern, two soft pillows,
+      tall canopy posts with golden finials, sheer pink curtains tied back with bows,
+      decorative valance, side view, charming and ornate
+  dresser:
+    output: furniture_dresser.glb
+    target_dir: threejs/models/hozy
+    prompt: >
+      cute pastel painted wooden dresser, three drawers with golden round knobs,
+      tapered legs, ivory cream finish with subtle brushed wood grain,
+      small attached vanity mirror on top with rounded frame, child's bedroom furniture
+  desk:
+    output: furniture_desk.glb
+    target_dir: threejs/models/hozy
+    prompt: >
+      cute children's writing desk in cream painted wood, single drawer with brass knob,
+      slender turned legs, small bookshelf hutch on top, charming proportions,
+      open desktop ready for activities, side view three-quarter angle
+  desk_chair:
+    output: furniture_desk_chair.glb
+    target_dir: threejs/models/hozy
+    prompt: >
+      cute child's wooden chair with curved spindle back, pink cushioned seat with
+      ribbon trim, slim legs with cross stretchers, painted cream wood,
+      delicate princess style, single chair view
+  nightstand:
+    output: furniture_nightstand.glb
+    target_dir: threejs/models/hozy
+    prompt: >
+      small cute children's nightstand in cream painted wood, single drawer with golden
+      knob, top surface ready for lamp, four short tapered legs, simple and elegant
+  bookshelf:
+    output: furniture_bookshelf.glb
+    target_dir: threejs/models/hozy
+    prompt: >
+      cute tall child's bookshelf in cream painted wood, three shelves with rainbow
+      colored books, decorative scalloped trim along top, small enough for bedroom,
+      charming and tidy
+  plant:
+    output: furniture_plant.glb
+    target_dir: threejs/models/hozy
+    prompt: >
+      cute potted houseplant in terracotta pot, lush dense green leaves with rounded
+      shapes, a few small pink flower buds, healthy and vibrant, simple ceramic pot,
+      bedroom decoration size
+  rug:
+    output: furniture_rug.glb
+    target_dir: threejs/models/hozy
+    prompt: >
+      large soft children's bedroom rug with pink and cream woven pattern, decorative
+      cream border with tiny tassels along edges, gentle medallion design in center,
+      rectangular shape, top-down view
+
+# ─────────────────────────────────────────────────────────────────────────────
+# DECOR — equipable bedroom decorations
+# ─────────────────────────────────────────────────────────────────────────────
+decor:
+  fairy_upgrade:
+    output: decor_fairy_upgrade.glb
+    target_dir: threejs/models/hozy
+    prompt: >
+      cute string of warm white fairy lights on twisted wire, small bulbs glowing
+      golden, draped natural shape, isolated against white background,
+      magical and cozy, suitable for hanging
+  star_mobile:
+    output: decor_star_mobile.glb
+    target_dir: threejs/models/hozy
+    prompt: >
+      cute hanging star mobile for child's bedroom, six glowing pastel star shapes
+      (yellow pink purple blue green orange), suspended from cream wooden frame
+      with silk threads, charming and dreamy
+  moon_cactus:
+    output: decor_moon_cactus.glb
+    target_dir: threejs/models/hozy
+    prompt: >
+      cute small moon cactus in terracotta pot, bright pink round top with small spines,
+      green segmented base, glowing softly, cute and quirky bedroom decoration
+  crystal_globe:
+    output: decor_crystal_globe.glb
+    target_dir: threejs/models/hozy
+    prompt: >
+      cute small crystal sphere on golden ornate base, refractive glass orb with
+      inner sparkle, magical scrying ball aesthetic, decorative bedroom piece
+  constellation_tap:
+    output: decor_constellation_tap.glb
+    target_dir: threejs/models/hozy
+    prompt: >
+      cute framed constellation tapestry, dark navy background with golden star
+      patterns connected by lines, simple wooden frame in cream paint,
+      hanging wall decoration
+
+# ─────────────────────────────────────────────────────────────────────────────
+# COSMETICS (TIER 1) — purchasable in shop
+# ─────────────────────────────────────────────────────────────────────────────
+cosmetics_shop:
+  bow_sparkle:
+    output: cosmetic_bow.glb
+    target_dir: threejs/models/cosmetics
+    prompt: >
+      tiny pink iridescent ribbon bow with sparkles, cute hair accessory size,
+      isolated on white, top-down view
+  party_hat:
+    output: cosmetic_hat.glb
+    target_dir: threejs/models/cosmetics
+    prompt: >
+      cute mini party cone hat with rainbow stripes and pompom on top,
+      paper texture, festive birthday hat for plush toy
+  scarf_knit:
+    output: cosmetic_scarf.glb
+    target_dir: threejs/models/cosmetics
+    prompt: >
+      cozy knitted scarf in warm rainbow stripes, ribbed knit texture, small size
+      for plush stuffed animal, charming hand-knitted look
+  cape_star:
+    output: cosmetic_cape.glb
+    target_dir: threejs/models/cosmetics
+    prompt: >
+      mini magical cape in deep navy with embroidered golden stars, small size for
+      plush toy, golden clasp at neck
+
+# ─────────────────────────────────────────────────────────────────────────────
+# COSMETICS (TIER 2) — earned through reading activities
+# ─────────────────────────────────────────────────────────────────────────────
+cosmetics_reading:
+  tiny_crown:
+    output: cosmetic_crown.glb
+    target_dir: threejs/models/cosmetics
+    grade_unlock: K
+    prompt: >
+      tiny ornate gold crown with three points, small colored gems (red blue purple),
+      cute princess crown size for plush toy
+  glasses_round:
+    output: cosmetic_glasses.glb
+    target_dir: threejs/models/cosmetics
+    grade_unlock: 1
+    prompt: >
+      cute round wire-frame scholar glasses in dark gold, mini size for plush toy,
+      circular lenses, classic intellectual style
+  flower_crown:
+    output: cosmetic_flower_crown.glb
+    target_dir: threejs/models/cosmetics
+    grade_unlock: 2
+    prompt: >
+      delicate flower crown wreath with mixed pastel blooms (pink yellow blue),
+      small leaves, mini size for plush toy head, fairy princess style
+  backpack_exp:
+    output: cosmetic_backpack.glb
+    target_dir: threejs/models/cosmetics
+    grade_unlock: 3
+    prompt: >
+      cute mini explorer backpack in tan canvas with brown leather straps,
+      golden adventure badge on front, small bedroll on top
+  rainbow_ribbon:
+    output: cosmetic_ribbon.glb
+    target_dir: threejs/models/cosmetics
+    grade_unlock: 4
+    prompt: >
+      iridescent rainbow ribbon sash with shimmering colors flowing diagonal,
+      satin texture, small size for plush toy
+  glow_trail:
+    output: cosmetic_trail.glb
+    target_dir: threejs/models/cosmetics
+    grade_unlock: 5
+    prompt: >
+      glowing magical halo aura ring with iridescent shimmer particles, no solid object,
+      ethereal effect representation as crystal halo

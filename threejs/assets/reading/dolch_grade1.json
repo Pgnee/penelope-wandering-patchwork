@@ -1,0 +1,211 @@
+{
+  "list": "grade1",
+  "grade": "1",
+  "words": [
+    {
+      "id": "d1_001",
+      "word": "after",
+      "frequency": 1
+    },
+    {
+      "id": "d1_002",
+      "word": "again",
+      "frequency": 1
+    },
+    {
+      "id": "d1_003",
+      "word": "an",
+      "frequency": 1
+    },
+    {
+      "id": "d1_004",
+      "word": "any",
+      "frequency": 1
+    },
+    {
+      "id": "d1_005",
+      "word": "as",
+      "frequency": 1
+    },
+    {
+      "id": "d1_006",
+      "word": "ask",
+      "frequency": 1
+    },
+    {
+      "id": "d1_007",
+      "word": "by",
+      "frequency": 1
+    },
+    {
+      "id": "d1_008",
+      "word": "could",
+      "frequency": 1
+    },
+    {
+      "id": "d1_009",
+      "word": "every",
+      "frequency": 1
+    },
+    {
+      "id": "d1_010",
+      "word": "fly",
+      "frequency": 1
+    },
+    {
+      "id": "d1_011",
+      "word": "from",
+      "frequency": 1
+    },
+    {
+      "id": "d1_012",
+      "word": "give",
+      "frequency": 1
+    },
+    {
+      "id": "d1_013",
+      "word": "going",
+      "frequency": 1
+    },
+    {
+      "id": "d1_014",
+      "word": "had",
+      "frequency": 1
+    },
+    {
+      "id": "d1_015",
+      "word": "has",
+      "frequency": 1
+    },
+    {
+      "id": "d1_016",
+      "word": "her",
+      "frequency": 1
+    },
+    {
+      "id": "d1_017",
+      "word": "him",
+      "frequency": 1
+    },
+    {
+      "id": "d1_018",
+      "word": "his",
+      "frequency": 1
+    },
+    {
+      "id": "d1_019",
+      "word": "how",
+      "frequency": 1
+    },
+    {
+      "id": "d1_020",
+      "word": "just",
+      "frequency": 1
+    },
+    {
+      "id": "d1_021",
+      "word": "know",
+      "frequency": 1
+    },
+    {
+      "id": "d1_022",
+      "word": "let",
+      "frequency": 1
+    },
+    {
+      "id": "d1_023",
+      "word": "live",
+      "frequency": 1
+    },
+    {
+      "id": "d1_024",
+      "word": "may",
+      "frequency": 1
+    },
+    {
+      "id": "d1_025",
+      "word": "of",
+      "frequency": 1
+    },
+    {
+      "id": "d1_026",
+      "word": "old",
+      "frequency": 1
+    },
+    {
+      "id": "d1_027",
+      "word": "once",
+      "frequency": 1
+    },
+    {
+      "id": "d1_028",
+      "word": "open",
+      "frequency": 1
+    },
+    {
+      "id": "d1_029",
+      "word": "over",
+      "frequency": 1
+    },
+    {
+      "id": "d1_030",
+      "word": "put",
+      "frequency": 1
+    },
+    {
+      "id": "d1_031",
+      "word": "round",
+      "frequency": 1
+    },
+    {
+      "id": "d1_032",
+      "word": "some",
+      "frequency": 1
+    },
+    {
+      "id": "d1_033",
+      "word": "stop",
+      "frequency": 1
+    },
+    {
+      "id": "d1_034",
+      "word": "take",
+      "frequency": 1
+    },
+    {
+      "id": "d1_035",
+      "word": "thank",
+      "frequency": 1
+    },
+    {
+      "id": "d1_036",
+      "word": "them",
+      "frequency": 1
+    },
+    {
+      "id": "d1_037",
+      "word": "then",
+      "frequency": 1
+    },
+    {
+      "id": "d1_038",
+      "word": "think",
+      "frequency": 1
+    },
+    {
+      "id": "d1_039",
+      "word": "walk",
+      "frequency": 1
+    },
+    {
+      "id": "d1_040",
+      "word": "were",
+      "frequency": 1
+    },
+    {
+      "id": "d1_041",
+      "word": "when",
+      "frequency": 1
+    }
+  ]
+}

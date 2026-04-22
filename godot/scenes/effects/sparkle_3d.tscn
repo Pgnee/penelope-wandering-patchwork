@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[node name="Sparkle3D" type="GPUParticles3D"]
+emitting = true
+amount = 20
+lifetime = 1.0
+one_shot = true
+explosiveness = 0.7

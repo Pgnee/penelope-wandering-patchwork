@@ -1,0 +1,1875 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Moonlit Study — Penelope & the Wandering Patchwork</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#FFF0E8;--blush:#F4A0C0;--blush-dk:#C07090;--blush-pale:#FCE8F2;
+  --mint:#A8D8C0;--mint-dk:#6AAA8C;--gold:#F0C060;--gold-dk:#C09030;
+  --plum:#4A1A3A;--text:#5A2A3A;--text-lt:#8A5A6A;--text-xs:#B08090;
+  --ps:#FFF4EE;--bd:rgba(240,160,192,.45);--bdf:rgba(240,160,192,.85);
+  --sh:0 4px 18px rgba(90,42,58,.14);--shl:0 8px 36px rgba(90,42,58,.22);
+  --r:12px;--rs:8px;--rl:18px;--rp:100px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:100%;height:100%;overflow:hidden}
+body{background:#080A12;font-family:'Nunito',system-ui,sans-serif;color:var(--cream);font-size:13px}
+canvas{display:block;position:fixed;inset:0;z-index:0}
+button{font-family:inherit;cursor:pointer;border:none;outline:none}
+/* HUD */
+#hud{position:fixed;inset:0;z-index:10;pointer-events:none}
+#top{position:fixed;top:0;left:0;right:0;height:50px;z-index:10;
+  background:rgba(8,10,18,.88);border-bottom:1px solid rgba(112,128,200,.3);backdrop-filter:blur(10px);
+  display:flex;align-items:center;padding:0 16px;gap:12px;pointer-events:auto}
+#ttl{font-size:13px;font-weight:900;color:#C0CCFF;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cur{display:flex;align-items:center;gap:5px;background:rgba(255,244,238,.10);border:1px solid rgba(112,128,200,.4);
+  border-radius:100px;padding:5px 11px;font-size:12px;font-weight:800;color:#E0E8FF;white-space:nowrap}
+.btb{background:rgba(255,244,238,.10);border:1px solid rgba(112,128,200,.35);border-radius:8px;
+  padding:5px 10px;font-size:12px;font-weight:800;color:#C0CCFF;transition:background .13s}
+.btb:hover{background:rgba(112,128,200,.2)}
+/* INFO PANEL */
+#info{position:fixed;left:0;top:50px;bottom:0;width:170px;z-index:10;
+  background:rgba(8,10,18,.88);border-right:1px solid rgba(112,128,200,.3);backdrop-filter:blur(8px);
+  display:flex;flex-direction:column;overflow:hidden;padding:12px 10px;gap:10px;pointer-events:auto}
+.ph{font-size:10px;font-weight:900;color:#7080CC;text-transform:uppercase;letter-spacing:1px}
+.studyDesc{font-size:11px;color:#8090B8;line-height:1.6}
+#studyLoop{margin-top:8px;padding:10px;border:1px solid rgba(112,128,200,.28);border-radius:10px;
+  background:rgba(255,255,255,.04);display:flex;flex-direction:column;gap:7px}
+.slRow{display:flex;justify-content:space-between;gap:8px;font-size:11px;font-weight:800;color:#D7DEFF}
+.slHint{font-size:10px;line-height:1.5;color:#92A2D8}
+.slBtn{background:linear-gradient(135deg,#5060A8,#394884);border:1px solid rgba(140,160,255,.45);
+  color:#EEF2FF;border-radius:9px;padding:7px 9px;font-size:11px;font-weight:900;pointer-events:auto}
+.slBtn:disabled{opacity:.45;cursor:default}
+#backBtn{width:100%;background:linear-gradient(135deg,#3A4880,#2A3460);
+  border:1px solid rgba(112,128,200,.5);border-radius:10px;padding:10px;
+  font-size:12px;font-weight:900;color:#C0CCFF;margin-top:auto;transition:transform .12s,box-shadow .12s}
+#backBtn:hover{transform:translateY(-2px);box-shadow:0 4px 16px rgba(112,128,200,.3)}
+/* STUFFIE PANEL right */
+#stuffPanel{position:fixed;right:0;top:50px;bottom:0;width:160px;z-index:10;
+  background:rgba(8,10,18,.88);border-left:1px solid rgba(112,128,200,.3);backdrop-filter:blur(8px);
+  display:flex;flex-direction:column;overflow-y:auto;padding:8px;gap:5px;pointer-events:auto}
+.scard{background:rgba(255,255,255,.06);border:1px solid rgba(112,128,200,.25);border-radius:10px;
+  padding:8px;font-size:11px;color:#C0CCFF;font-weight:700}
+.scard .sem{font-size:18px;display:block;text-align:center;margin-bottom:4px}
+/* TOAST */
+#toasts{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:40;
+  display:flex;flex-direction:column;gap:5px;align-items:center;pointer-events:none}
+.toast{background:rgba(20,24,50,.92);color:#C0CCFF;border:1px solid rgba(112,128,200,.4);
+  border-radius:10px;padding:8px 18px;font-size:12px;font-weight:700;
+  animation:toastIn .25s ease-out,toastOut .25s ease-in 2.45s forwards}
+@keyframes toastIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes toastOut{from{opacity:1}to{opacity:0}}
+#fadeOv{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;z-index:9999;transition:opacity .7s}
+/* Label overlay */
+#moonLabel{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%) translateY(-120px);
+  color:rgba(160,180,255,.6);font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;
+  pointer-events:none;z-index:5;text-shadow:0 0 20px rgba(112,128,200,.8);opacity:0;transition:opacity .5s}
+/* ── READING OVERLAY ─────────────────────────────────────────────────────── */
+.ov{position:fixed;inset:0;background:rgba(8,10,18,.86);backdrop-filter:blur(8px);
+  display:none;align-items:center;justify-content:center;z-index:200;padding:18px}
+.ov.show{display:flex}
+.ovBox{background:linear-gradient(180deg,#141A2E,#0E1424);border:1px solid rgba(112,128,200,.45);
+  border-radius:18px;box-shadow:0 14px 50px rgba(0,0,0,.55);
+  width:min(720px,96vw);max-height:92vh;overflow-y:auto;color:#D7DEFF;padding:18px 20px}
+.ovHead{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.ovTitle{font-size:15px;font-weight:900;color:#E0E8FF;flex:1}
+.ovClose{background:rgba(255,255,255,.08);border:1px solid rgba(112,128,200,.4);color:#C0CCFF;
+  border-radius:8px;padding:6px 12px;font-size:12px;font-weight:800;cursor:pointer}
+.ovClose:hover{background:rgba(112,128,200,.25)}
+.gradeBadge{background:linear-gradient(135deg,#5060A8,#394884);border:1px solid rgba(140,160,255,.45);
+  color:#EEF2FF;border-radius:100px;padding:4px 12px;font-size:11px;font-weight:900;letter-spacing:.5px}
+.xpBar{flex:1.2;background:rgba(255,255,255,.07);border:1px solid rgba(112,128,200,.3);
+  border-radius:100px;height:14px;overflow:hidden;position:relative}
+.xpBarFill{height:100%;background:linear-gradient(90deg,#7CA4FF,#B080FF);
+  border-radius:100px;transition:width .4s ease}
+.xpBarLabel{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  font-size:10px;font-weight:900;color:#EEF2FF;text-shadow:0 1px 2px rgba(0,0,0,.4)}
+.actGrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:14px}
+.actCard{background:rgba(255,255,255,.05);border:1.5px solid rgba(112,128,200,.32);border-radius:12px;
+  padding:14px;cursor:pointer;transition:transform .15s,background .15s,border-color .15s;
+  display:flex;flex-direction:column;gap:6px}
+.actCard:hover{background:rgba(112,128,200,.16);border-color:rgba(140,160,255,.7);transform:translateY(-2px)}
+.actCard.done{border-color:rgba(120,220,170,.55);background:rgba(80,180,140,.10)}
+.actEm{font-size:24px}
+.actName{font-size:13px;font-weight:900;color:#E0E8FF}
+.actDesc{font-size:10px;color:#92A2D8;line-height:1.4}
+.actCount{font-size:10px;font-weight:800;color:#7CA4FF;letter-spacing:.4px}
+.progRow{display:flex;align-items:center;gap:10px;margin-top:6px}
+.progMeter{flex:1;background:rgba(255,255,255,.06);border:1px solid rgba(112,128,200,.3);
+  border-radius:100px;height:18px;overflow:hidden;position:relative}
+.progMeterFill{height:100%;background:linear-gradient(90deg,#80E0B0,#5AB890);transition:width .4s ease}
+.progMeterTicks{position:absolute;inset:0;display:flex;pointer-events:none}
+.progMeterTicks span{flex:1;border-right:1px dashed rgba(255,255,255,.18)}
+.progMeterTicks span:last-child{border-right:none}
+.progMeterLabel{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  font-size:10px;font-weight:900;color:#EEF2FF;text-shadow:0 1px 2px rgba(0,0,0,.4)}
+.rewardSlot{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:18px;
+  width:42px;text-align:center}
+.rewardSlot.locked{opacity:.45;filter:grayscale(.7)}
+.rewardSlot small{font-size:8px;font-weight:800;color:#92A2D8;letter-spacing:.5px;text-transform:uppercase}
+/* Activity inner views */
+.actView{display:none}
+.actView.show{display:block}
+.actBack{background:rgba(255,255,255,.08);border:1px solid rgba(112,128,200,.4);color:#C0CCFF;
+  border-radius:8px;padding:5px 11px;font-size:11px;font-weight:800;cursor:pointer;margin-bottom:12px}
+.actBack:hover{background:rgba(112,128,200,.22)}
+.flashWord{font-size:54px;font-weight:900;color:#FFF;text-align:center;padding:26px 12px;
+  background:rgba(255,255,255,.05);border:1.5px solid rgba(140,160,255,.4);border-radius:16px;
+  margin:10px 0;letter-spacing:1px}
+.flashHint{font-size:11px;color:#92A2D8;text-align:center;margin-bottom:10px}
+.actBtnRow{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:8px 0}
+.actBtn{background:linear-gradient(135deg,#5060A8,#394884);border:1px solid rgba(140,160,255,.45);
+  color:#EEF2FF;border-radius:9px;padding:8px 16px;font-size:12px;font-weight:900;cursor:pointer}
+.actBtn:hover{filter:brightness(1.15)}
+.actBtn.danger{background:linear-gradient(135deg,#A84050,#803048);border-color:rgba(255,140,160,.45)}
+.actBtn.green{background:linear-gradient(135deg,#50A880,#388860);border-color:rgba(140,255,180,.45)}
+.actBtn:disabled{opacity:.45;cursor:default}
+.passageBox{background:rgba(255,255,255,.04);border:1px solid rgba(112,128,200,.28);border-radius:12px;
+  padding:14px 16px;line-height:1.6;font-size:14px;color:#D7DEFF;margin:8px 0}
+.passageTitle{font-size:13px;font-weight:900;color:#E0E8FF;margin-bottom:6px;letter-spacing:.4px}
+.featuredBadge{display:inline-block;background:linear-gradient(135deg,#F0C060,#C09030);color:#2A1A0A;
+  border-radius:100px;padding:1px 8px;font-size:9px;font-weight:900;margin-left:6px;letter-spacing:.5px}
+.compQ{margin-top:10px}
+.compPrompt{font-size:13px;font-weight:800;color:#E0E8FF;margin-bottom:6px}
+.compChoices{display:flex;flex-direction:column;gap:5px}
+.compChoice{background:rgba(255,255,255,.05);border:1.5px solid rgba(112,128,200,.32);border-radius:9px;
+  padding:8px 12px;font-size:12px;color:#D7DEFF;cursor:pointer;text-align:left;transition:all .14s}
+.compChoice:hover{background:rgba(112,128,200,.16);border-color:rgba(140,160,255,.6)}
+.compChoice.right{background:rgba(80,180,140,.22);border-color:rgba(120,220,170,.7);color:#E0FFE8}
+.compChoice.wrong{background:rgba(180,80,100,.22);border-color:rgba(220,120,140,.7);color:#FFE0E8}
+.spellInput{width:100%;background:rgba(255,255,255,.06);border:1.5px solid rgba(112,128,200,.4);
+  border-radius:9px;padding:9px 12px;font-size:14px;font-weight:700;color:#FFF;outline:none;
+  font-family:inherit;text-align:center;letter-spacing:2px;text-transform:lowercase}
+.spellInput:focus{border-color:rgba(140,160,255,.8)}
+.actStatus{font-size:11px;color:#92A2D8;text-align:center;margin:6px 0;min-height:14px}
+.actStatus.good{color:#80E0B0}
+.actStatus.bad{color:#E08090}
+.micPulse{display:inline-block;width:10px;height:10px;border-radius:50%;background:#E08080;
+  margin-right:5px;vertical-align:middle;animation:micPulseAnim 1s infinite ease-in-out}
+@keyframes micPulseAnim{0%,100%{opacity:.3}50%{opacity:1}}
+</style>
+</head>
+<body>
+<div id="hud">
+  <div id="top">
+    <div id="ttl">✦ Moonlit Study</div>
+    <div class="cur">💛 <span id="cpv">0</span>&thinsp;CP</div>
+    <div class="cur">🌟 <span id="ftv">0</span>&thinsp;FT</div>
+    <button class="btb" id="studyLightBtn" onclick="toggleStudyLight()" title="Turn the skylight off — leave only fireplace, lamps, and sconces">🕯</button>
+    <button class="btb" onclick="returnToBedroom()">🛏 Bedroom</button>
+  </div>
+  <div id="info">
+    <div class="ph">The Moonlit Study</div>
+    <div class="studyDesc">A place of ancient knowledge and alchemical wonder.<br><br>
+      Moonbeams filter through the skylight, illuminating the grimoires and potions.<br><br>
+      Your stuffies rest here between great expeditions.</div>
+    <div id="studyLoop">
+      <div class="ph" style="color:#9FB0F0">Study Loop</div>
+      <div class="slRow"><span>Moondew</span><span id="moondewV">0 / 3</span></div>
+      <div class="slRow"><span>Distillations</span><span id="distillV">0</span></div>
+      <div class="slRow"><span>Archive Notes</span><span id="notesV">0</span></div>
+      <div class="slRow"><span>Study Gate</span><span id="studyGateV">Locked</span></div>
+      <div class="slRow"><span>Next Reward</span><span id="nextRewardV">3 Distills</span></div>
+      <div class="slHint">Click the moonbeam to gather Moondew. Distill it at the workbench for FT and CP. Inspect the globe and fountain for side rewards.</div>
+      <button class="slBtn" id="distillBtn" onclick="studyDistill()">Distill Moondew</button>
+    </div>
+    <button id="backBtn" onclick="returnToBedroom()">← Return to Bedroom</button>
+  </div>
+  <div id="stuffPanel">
+    <div class="ph" style="padding:4px 2px">Study Residents</div>
+    <div id="stuffList"></div>
+  </div>
+</div>
+<div id="moonLabel">MOONLIT STUDY</div>
+<div id="toasts"></div>
+<div id="fadeOv"></div>
+<!-- ── READING OVERLAY ── -->
+<div class="ov" id="readingOverlay">
+  <div class="ovBox">
+    <!-- HUB VIEW: 4 activity cards + reward meter -->
+    <div class="actView show" id="readingHub">
+      <div class="ovHead">
+        <div class="ovTitle">📖 Reading Desk</div>
+        <div class="gradeBadge" id="rdGradeBadge">Grade K</div>
+        <div class="xpBar" title="Reading XP earned"><div class="xpBarFill" id="rdXpFill"></div><div class="xpBarLabel" id="rdXpLabel">0 XP</div></div>
+        <button class="ovClose" onclick="closeReadingOverlay()">Close</button>
+      </div>
+      <div class="actGrid" id="rdActGrid">
+        <!-- populated by buildReadingHub() -->
+      </div>
+      <div class="progRow">
+        <div class="progMeter">
+          <div class="progMeterFill" id="rdProgFill"></div>
+          <div class="progMeterTicks"><span></span><span></span><span></span><span></span></div>
+          <div class="progMeterLabel" id="rdProgLabel">0%</div>
+        </div>
+        <div class="rewardSlot" id="rdRewardCosmetic" title="Cosmetic — unlocks at first activity"><div id="rdRewardCosmeticEm">🎀</div><small id="rdRewardCosmeticName">cosmetic</small></div>
+        <div class="rewardSlot" id="rdRewardStuffie" title="Stuffie — unlocks at 100%"><div id="rdRewardStuffieEm">🧸</div><small id="rdRewardStuffieName">stuffie</small></div>
+      </div>
+    </div>
+    <!-- FLASH VIEW -->
+    <div class="actView" id="rdFlashView">
+      <button class="actBack" onclick="readingShowHub()">← Back</button>
+      <div class="ovTitle" style="margin-bottom:8px">📇 Flash — Sight Words</div>
+      <div class="flashHint" id="rdFlashHint">Word <span id="rdFlashIdx">1</span> of <span id="rdFlashTotal">10</span></div>
+      <div class="flashWord" id="rdFlashWord">—</div>
+      <div class="actStatus" id="rdFlashStatus">&nbsp;</div>
+      <div class="actBtnRow">
+        <button class="actBtn" id="rdFlashListenBtn" onclick="rdFlashListen()">🎤 I read it</button>
+        <button class="actBtn green" onclick="rdFlashKnown()">✓ Got it</button>
+        <button class="actBtn danger" onclick="rdFlashSkip()">↷ Skip</button>
+      </div>
+    </div>
+    <!-- READ VIEW -->
+    <div class="actView" id="rdReadView">
+      <button class="actBack" onclick="readingShowHub()">← Back</button>
+      <div class="ovTitle" style="margin-bottom:8px">📖 Read — Passage</div>
+      <div class="passageBox" id="rdReadPassage">
+        <div class="passageTitle" id="rdReadTitle">Loading…</div>
+        <div id="rdReadBody"></div>
+      </div>
+      <div class="actStatus" id="rdReadStatus">&nbsp;</div>
+      <div class="actBtnRow">
+        <button class="actBtn" type="button" id="rdReadCachedListenBtn" onclick="rdReadCachedListen()" style="display:none">🔊 Listen (cached)</button>
+        <button class="actBtn" id="rdReadListenBtn" onclick="rdReadListen()">🎤 Read aloud</button>
+        <button class="actBtn green" onclick="rdReadFinish()">✓ Done reading</button>
+        <button class="actBtn" onclick="rdReadAnother()">⟳ Another passage</button>
+      </div>
+    </div>
+    <!-- COMP VIEW -->
+    <div class="actView" id="rdCompView">
+      <button class="actBack" onclick="readingShowHub()">← Back</button>
+      <div class="ovTitle" style="margin-bottom:8px">❓ Comprehension</div>
+      <div class="passageBox" id="rdCompPassage">
+        <div class="passageTitle" id="rdCompTitle">Loading…</div>
+        <div id="rdCompBody"></div>
+      </div>
+      <div id="rdCompQuestions"></div>
+      <div class="actStatus" id="rdCompStatus">&nbsp;</div>
+      <div class="actBtnRow">
+        <button class="actBtn green" id="rdCompFinishBtn" onclick="rdCompFinish()" disabled>✓ Submit answers</button>
+      </div>
+    </div>
+    <!-- SPELL VIEW -->
+    <div class="actView" id="rdSpellView">
+      <button class="actBack" onclick="readingShowHub()">← Back</button>
+      <div class="ovTitle" style="margin-bottom:8px">✏️ Spell</div>
+      <div class="flashHint" id="rdSpellHint">Word <span id="rdSpellIdx">1</span> of <span id="rdSpellTotal">10</span></div>
+      <div class="flashWord" id="rdSpellPrompt" style="font-size:30px;">Get ready…</div>
+      <div class="actBtnRow" style="margin-top:6px;margin-bottom:4px">
+        <button class="actBtn" type="button" id="rdSpellSayBtn" onclick="rdSpellSay()" disabled>🔊 Hear (5 left)</button>
+      </div>
+      <input class="spellInput" id="rdSpellInput" type="text" placeholder="type the word"
+        autocomplete="off" autocapitalize="off" spellcheck="false">
+      <div class="actStatus" id="rdSpellStatus">&nbsp;</div>
+      <div class="actBtnRow">
+        <button class="actBtn green" onclick="rdSpellSubmit()">✓ Check</button>
+        <button class="actBtn danger" onclick="rdSpellSkip()">↷ Skip</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script type="importmap">
+{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js"}}
+</script>
+<script type="module">
+import * as THREE from 'https://unpkg.com/three@0.160.0/build/three.module.js';
+import { GLTFLoader } from 'https://unpkg.com/three@0.160.0/examples/jsm/loaders/GLTFLoader.js';
+const URL_PARAMS=new URLSearchParams(window.location.search);
+const HERO_PASS_QUERY_KEYS=['dev','assetRev','shipImports','heroImports','decorImports','lightMode','layoutPreset','hozy','hozyShell','reviewReset','reviewAutoStart'];
+function copyHeroPassSearchParams(next){
+  HERO_PASS_QUERY_KEYS.forEach(key=>{
+    const value=URL_PARAMS.get(key);
+    if(value!=null&&value!=='')next.searchParams.set(key,value);
+  });
+  return next;
+}
+
+// ── SHARED SAVE (same slot-aware key as bedroom) ──────────────────────────
+// index.html writes saves to `pen_v3_s<slot>` and tracks the active slot in
+// `pen_active_slot`. Mirror that here so progression earned in the study
+// (reading milestones, distillations) shows up when the player returns to
+// the bedroom — and vice-versa.
+const SK_PFX='pen_v3_s';
+const SLOT_KEY='pen_active_slot';
+function activeSlot(){return parseInt(localStorage.getItem(SLOT_KEY)||'1');}
+function SK(){return SK_PFX+activeSlot();}
+const STUDY_INITIATION_REWARD={cp:320,ft:40};
+const READING_MILESTONE_REWARDS={
+  reading_initiation:{cp:50,ft:0,title:'First Reading Spark'},
+  reading_grade_K_complete:{cp:100,ft:6,title:'Kindergarten Reader'},
+  reading_grade_1_complete:{cp:200,ft:10,title:'1st Grade Reader'},
+  reading_grade_2_complete:{cp:300,ft:14,title:'2nd Grade Reader'},
+  reading_grade_3_complete:{cp:500,ft:20,title:'3rd Grade Reader'},
+  reading_grade_4_complete:{cp:750,ft:28,title:'4th Grade Reader'},
+  reading_grade_5_complete:{cp:1000,ft:40,title:'5th Grade Reader'},
+};
+const READING_MILESTONE_KEYS=Object.keys(READING_MILESTONE_REWARDS);
+const MILESTONE_DEFAULTS={
+  completed:{
+    first_cozy_setup:false,
+    personal_touches:false,
+    royal_bedroom:false,
+    study_key_gate:false,
+    study_initiation:false,
+    ...Object.fromEntries(READING_MILESTONE_KEYS.map(k=>[k,false])),
+  },
+  rewarded:{
+    first_cozy_setup:false,
+    personal_touches:false,
+    royal_bedroom:false,
+    study_key_gate:false,
+    study_initiation:false,
+    ...Object.fromEntries(READING_MILESTONE_KEYS.map(k=>[k,false])),
+  },
+};
+let G={cp:0,ft:0,owned:['bear'],shopItems:[],exps:[],study:{},reading:{},progression:{}};
+(function loadG(){
+  try{
+    const raw=localStorage.getItem(SK());if(!raw)return;
+    const d=JSON.parse(raw);
+    G.cp=d.cp||0;G.ft=d.ft||0;G.owned=d.owned||['bear'];
+    G.shopItems=d.shopItems||[];
+    G.exps=Array.isArray(d.exps)?d.exps:[];
+    G.study=d.study||{};
+    G.reading=d.reading||{};
+    G.progression=d.progression||{};
+  }catch(e){console.warn(e);}
+})();
+
+function normalizeStudyState(){
+  const s=G.study||{};
+  G.study={
+    moondew:Math.max(0,Math.min(3,Number(s.moondew)||0)),
+    distills:Math.max(0,Number(s.distills)||0),
+    notes:Math.max(0,Number(s.notes)||0),
+    lastMoon:Math.max(0,Number(s.lastMoon)||0),
+    lastGlobe:Math.max(0,Number(s.lastGlobe)||0),
+    lastFountain:Math.max(0,Number(s.lastFountain)||0),
+    bonusClaimed:Math.max(0,Number(s.bonusClaimed)||0),
+    firstGather:!!s.firstGather,
+    firstDistill:!!s.firstDistill,
+    firstReward:!!s.firstReward,
+  };
+}
+function normalizeProgression(){
+  const p=G.progression||{};
+  G.progression={
+    completed:{...MILESTONE_DEFAULTS.completed,...(p.completed||{})},
+    rewarded:{...MILESTONE_DEFAULTS.rewarded,...(p.rewarded||{})},
+  };
+}
+// Reading state — must match the schema in threejs/index.html. Activity counts
+// are per-grade so finishing each of flash/read/comp/spell unlocks the grade's
+// stuffie; the cosmetic unlocks on the first activity completed at that grade.
+const READING_GRADES=['K','1','2','3','4','5'];
+const READING_ACTIVITIES=['flash','read','comp','spell'];
+const READING_GRADE_REWARDS={
+  K:{stuffie:'owl',         cosmetic:'tiny_crown'},
+  1:{stuffie:'caterpillar', cosmetic:'glasses_round'},
+  2:{stuffie:'frog',        cosmetic:'flower_crown'},
+  3:{stuffie:'rabbit',      cosmetic:'backpack_exp'},
+  4:{stuffie:'deer',        cosmetic:'rainbow_ribbon'},
+  5:{stuffie:'fennec',      cosmetic:'glow_trail'},
+};
+const READING_DOLCH_LISTS={
+  K:['dolch_pre_primer','dolch_primer'],
+  1:['dolch_grade1'],
+  2:['dolch_grade2'],
+  3:['dolch_grade3'],
+  4:['dolch_grade3'],
+  5:['dolch_grade3'],
+};
+function normalizeReading(){
+  const r=G.reading||{};
+  const acts=r.activitiesByGrade||{};
+  const safeActs={};
+  for(const g of READING_GRADES){
+    const a=acts[g]||{};
+    safeActs[g]={
+      flash:Math.max(0,Number(a.flash)||0),
+      read:Math.max(0,Number(a.read)||0),
+      comp:Math.max(0,Number(a.comp)||0),
+      spell:Math.max(0,Number(a.spell)||0),
+    };
+  }
+  const backend=r.apiBackend;
+  G.reading={
+    gradeLevel:READING_GRADES.includes(String(r.gradeLevel))?String(r.gradeLevel):'K',
+    xp:Math.max(0,Number(r.xp)||0),
+    streak:Math.max(0,Number(r.streak)||0),
+    lastActivityDate:r.lastActivityDate||null,
+    dolchMastered:Array.isArray(r.dolchMastered)?r.dolchMastered.slice():[],
+    passagesCompleted:Array.isArray(r.passagesCompleted)?r.passagesCompleted.slice():[],
+    activitiesByGrade:safeActs,
+    cosmeticsUnlocked:Array.isArray(r.cosmeticsUnlocked)?r.cosmeticsUnlocked.slice():[],
+    stuffiesUnlocked:Array.isArray(r.stuffiesUnlocked)?r.stuffiesUnlocked.slice():[],
+    micEnabled:r.micEnabled!==false,
+    apiBackend:(['webspeech','whisper','typed'].includes(backend))?backend:'webspeech',
+    ttsBackend:(['cached','webspeech','off'].includes(r.ttsBackend))?r.ttsBackend:'cached',
+  };
+}
+normalizeStudyState();
+normalizeProgression();
+normalizeReading();
+function studyDoorUnlocked(){
+  if(URL_PARAMS.get('dev')==='1'){
+    const h=String(location.hostname||'');
+    if(h==='localhost'||h==='127.0.0.1'||h==='[::1]')return true;
+  }
+  return !!G.progression?.completed?.study_key_gate&&(G.shopItems||[]).includes('moonlit_study_key');
+}
+
+function saveG(){
+  try{
+    const k=SK();
+    const raw=localStorage.getItem(k);
+    const base=raw?JSON.parse(raw):{};
+    base.cp=G.cp;
+    base.ft=G.ft;
+    base.owned=G.owned;
+    base.shopItems=G.shopItems;
+    base.exps=G.exps;
+    base.study=G.study;
+    base.reading=G.reading;
+    base.progression=G.progression;
+    base.ls=Date.now();
+    localStorage.setItem(k,JSON.stringify(base));
+  }catch(e){console.warn('study save failed',e);}
+}
+
+function own(id){return G.owned.includes(id);}
+
+// ── SCENE ─────────────────────────────────────────────────────────────────
+const scene=new THREE.Scene();
+scene.background=new THREE.Color(0x1B2240);
+scene.fog=new THREE.Fog(0x1B2240,10,26);
+
+const camera=new THREE.PerspectiveCamera(54,innerWidth/innerHeight,.1,60);
+camera.position.set(0,2.8,9.0);
+camera.lookAt(0,1.6,-1.5);
+
+const R=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});
+R.setSize(innerWidth,innerHeight);
+R.setPixelRatio(Math.min(devicePixelRatio,2));
+R.shadowMap.enabled=true;
+R.shadowMap.type=THREE.PCFSoftShadowMap;
+R.toneMapping=THREE.ACESFilmicToneMapping;
+R.toneMappingExposure=1.15;
+document.body.appendChild(R.domElement);
+const canvas=R.domElement;
+
+addEventListener('resize',()=>{
+  camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();
+  R.setSize(innerWidth,innerHeight);
+});
+
+const TL=new THREE.TextureLoader();
+const STUDY_GLOW_REFS={moonbeamPool:null,workbenchGlow:null,globeGlow:null,fountainGlow:null,deskGlow:null};
+
+// ── HELPERS ───────────────────────────────────────────────────────────────
+function M(col,rough=.80,metal=0){return new THREE.MeshStandardMaterial({color:col,roughness:rough,metalness:metal});}
+function box(parent,mat,w,h,d,x,y,z){
+  const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);
+  m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;parent.add(m);return m;
+}
+function sph(parent,mat,r,x,y,z){
+  const m=new THREE.Mesh(new THREE.SphereGeometry(r,10,7),mat);
+  m.position.set(x,y,z);m.castShadow=true;parent.add(m);return m;
+}
+function cyl(parent,mat,rT,rB,h,x,y,z,seg=8){
+  const m=new THREE.Mesh(new THREE.CylinderGeometry(rT,rB,h,seg),mat);
+  m.position.set(x,y,z);m.castShadow=true;parent.add(m);return m;
+}
+
+// ── LIGHTING ──────────────────────────────────────────────────────────────
+// Readable moonlit palette — still darker than bedroom, but not murky.
+const studyAmbient=new THREE.AmbientLight(0x3A4870,0.55);
+scene.add(studyAmbient);
+const studyHemi=new THREE.HemisphereLight(0x5868A8,0x352010,0.55);
+scene.add(studyHemi);
+// Soft fill so surfaces away from point lights still read
+const studyFill=new THREE.DirectionalLight(0x8899CC,0.22);
+studyFill.position.set(0,5,3);
+studyFill.target.position.set(0,0,-1);
+scene.add(studyFill);scene.add(studyFill.target);
+
+// Moonbeam point light (brightest cool source) — the study's "chandelier"
+// equivalent. Toggleable via the 🕯 HUD button (toggleStudyLight). When off,
+// the room collapses to fireplace + desk lamp + sconces + potion-rack glow.
+const moonLight=new THREE.PointLight(0x90A4FF,2.45,7.5);
+moonLight.position.set(0,3.6,-2.2);
+moonLight.castShadow=true;scene.add(moonLight);
+const STUDY_LIGHT_ON={ ambient:0.55, hemi:0.55, fill:0.22, moon:2.45 };
+const STUDY_LIGHT_OFF={ ambient:0.04, hemi:0.06, fill:0.0,  moon:0.0  };
+let _studyLightOn=true;
+function applyStudyLightState(){
+  const cfg=_studyLightOn?STUDY_LIGHT_ON:STUDY_LIGHT_OFF;
+  studyAmbient.intensity=cfg.ambient;
+  studyHemi.intensity=cfg.hemi;
+  studyFill.intensity=cfg.fill;
+  moonLight.intensity=cfg.moon;
+  const btn=document.getElementById('studyLightBtn');
+  if(btn){
+    btn.textContent=_studyLightOn?'🕯':'💡';
+    btn.title=_studyLightOn?'Turn the skylight off — leave only fireplace, lamps, and sconces':'Turn the skylight on';
+  }
+}
+window.toggleStudyLight=function(){
+  _studyLightOn=!_studyLightOn;
+  applyStudyLightState();
+};
+
+// Fireplace — warm amber anchor
+const fireLight=new THREE.PointLight(0xFF7A28,2.4,9);
+fireLight.position.set(-4.0,1.2,-1.0);scene.add(fireLight);
+
+// Desk reading lamp
+const deskLight=new THREE.PointLight(0xFFD27A,1.55,4.5);
+deskLight.position.set(2.5,1.8,-3.5);scene.add(deskLight);
+
+// Crystal wall sconces
+[[-2,2.5,-4.8],[0,2.5,-4.8],[2,2.5,-4.8]].forEach(([x,y,z])=>{
+  const l=new THREE.PointLight(0x80B0FF,0.6,3);
+  l.position.set(x,y,z);scene.add(l);
+});
+
+// Potion rack lights (6 flasks)
+[0xFF2020,0x2060FF,0x20FF60,0xA020FF,0xFF8020,0x20FFD8].forEach((col,i)=>{
+  const fl=new THREE.PointLight(col,0.55,2.2);
+  fl.position.set(-3.8+i*0.38,1.6,-3.2);scene.add(fl);
+});
+
+// Per-stuffie rim lights (study palette)
+[
+  {p:[ 0.5,2.2,-0.4],c:0xFF7020,i:0.60,d:4.2},  // bear: campfire
+  {p:[-0.5,3.4,-5.0],c:0xFF60B8,i:0.55,d:3.5},  // bunny: cool pink
+  {p:[-5.2,2.8,-2.5],c:0x9030FF,i:0.58,d:3.5},  // cat: deep violet
+  {p:[ 5.2,3.2,-0.8],c:0xFF3808,i:0.65,d:3.5},  // fox: ember orange
+  {p:[-0.5,4.8,-5.0],c:0x10DDA0,i:0.65,d:4.5},  // dragon: teal
+  {p:[ 2.5,2.4,-4.2],c:0xBB50FF,i:0.55,d:4.0},  // unicorn: lavender
+].forEach(({p,c,i,d})=>{
+  const rl=new THREE.PointLight(c,i,d);
+  rl.position.set(p[0],p[1],p[2]);scene.add(rl);
+});
+
+// ── ROOM GEOMETRY ─────────────────────────────────────────────────────────
+// Floor — polished dark stone
+(function(){
+  const floorM=new THREE.MeshStandardMaterial({color:0x161B29,roughness:.28,metalness:.24,
+    envMapIntensity:1.2});
+  const floor=new THREE.Mesh(new THREE.PlaneGeometry(12,11),floorM);
+  floor.rotation.x=-Math.PI/2;floor.receiveShadow=true;scene.add(floor);
+  // Subtle stone tile lines
+  const groutM=new THREE.MeshStandardMaterial({color:0x181E28,roughness:.8});
+  for(let i=-5;i<=5;i++){
+    const h=new THREE.Mesh(new THREE.PlaneGeometry(.008,11),groutM);
+    h.rotation.x=-Math.PI/2;h.position.set(i,.001,0);scene.add(h);
+    const v=new THREE.Mesh(new THREE.PlaneGeometry(12,.008),groutM);
+    v.rotation.x=-Math.PI/2;v.position.set(0,.001,i*.9-2);scene.add(v);
+  }
+})();
+
+// Walls — deep charcoal stone
+const wM=M(0x1B2134,.88);
+const wM_side=M(0x171D2E,.88);
+// Back wall
+const bwall=new THREE.Mesh(new THREE.PlaneGeometry(12,4.8),wM);
+bwall.position.set(0,2.4,-5.0);bwall.receiveShadow=true;scene.add(bwall);
+// Left wall
+const lwall=new THREE.Mesh(new THREE.PlaneGeometry(11,4.8),wM_side);
+lwall.rotation.y=Math.PI/2;lwall.position.set(-6.0,2.4,-1.0);lwall.receiveShadow=true;scene.add(lwall);
+// Right wall
+const rwall=new THREE.Mesh(new THREE.PlaneGeometry(11,4.8),wM_side);
+rwall.rotation.y=-Math.PI/2;rwall.position.set(6.0,2.4,-1.0);rwall.receiveShadow=true;scene.add(rwall);
+// Ceiling
+const ceilM=M(0x121728,.94);
+const ceil=new THREE.Mesh(new THREE.PlaneGeometry(12,11),ceilM);
+ceil.rotation.x=Math.PI/2;ceil.position.set(0,4.8,-1.0);scene.add(ceil);
+
+// Stone wainscoting
+const stoneM=M(0x31384A,.82);
+[
+  [12,.55,.14, 0,.275,-5.0],   // back wall base
+  [11,.55,.14,-6.0,.275,-0.95, Math.PI/2],  // left
+  [11,.55,.14, 6.0,.275,-0.95,-Math.PI/2],  // right
+].forEach(([w,h,d,x,y,z,ry=0])=>{
+  const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),stoneM);
+  m.position.set(x,y,z);m.rotation.y=ry;m.receiveShadow=true;scene.add(m);
+});
+
+// ── MOONBEAM HERO EFFECT ──────────────────────────────────────────────────
+// 5 nested additive cylinders — inner two brighter for clear readability
+const beamMeshes=[];
+[{r:.60,op:.082},{r:.80,op:.066},{r:1.00,op:.048},{r:1.25,op:.032},{r:1.55,op:.018}]
+.forEach(({r,op})=>{
+  const beam=new THREE.Mesh(
+    new THREE.CylinderGeometry(r*.7,r,5.2,24,1,true),
+    new THREE.MeshBasicMaterial({color:0xC8D4FF,transparent:true,opacity:op,
+      side:THREE.DoubleSide,depthWrite:false,blending:THREE.AdditiveBlending})
+  );
+  beam.position.set(0,2.4,-2.2);scene.add(beam);
+  beamMeshes.push(beam);
+});
+// Floor pool — radial glow where moonbeam hits; brighter so it signals interaction
+const poolM=new THREE.MeshBasicMaterial({color:0x7080E0,transparent:true,opacity:.22,
+  depthWrite:false,blending:THREE.AdditiveBlending});
+const pool=new THREE.Mesh(new THREE.CircleGeometry(1.5,32),poolM);
+pool.rotation.x=-Math.PI/2;pool.position.set(0,.004,-2.2);scene.add(pool);
+STUDY_GLOW_REFS.moonbeamPool=pool;
+const moonbeamHit=new THREE.Mesh(
+  new THREE.CylinderGeometry(1.0,1.2,4.8,16,1,true),
+  new THREE.MeshBasicMaterial({visible:false})
+);
+moonbeamHit.position.set(0,2.4,-2.2);scene.add(moonbeamHit);
+// Skylight circle in ceiling (emissive glow — brighter for clear interaction cue)
+const skyM=new THREE.MeshBasicMaterial({color:0x5060C8,transparent:true,opacity:.85});
+const sky=new THREE.Mesh(new THREE.CircleGeometry(.88,32),skyM);
+sky.rotation.x=Math.PI/2;sky.position.set(0,4.78,-2.2);scene.add(sky);
+
+// Dust motes in beam
+const DC=80;
+const dPos=new Float32Array(DC*3);
+const dVel=new Float32Array(DC*3);
+for(let i=0;i<DC;i++){
+  const r=Math.random()*.9,a=Math.random()*Math.PI*2;
+  dPos[i*3]=Math.cos(a)*r;
+  dPos[i*3+1]=.5+Math.random()*4.0;
+  dPos[i*3+2]=-2.2+Math.sin(a)*r*.6;
+  dVel[i*3]=(Math.random()-.5)*.0002;
+  dVel[i*3+1]=.0001+Math.random()*.0002;
+  dVel[i*3+2]=(Math.random()-.5)*.0001;
+}
+const DG=new THREE.BufferGeometry();
+DG.setAttribute('position',new THREE.BufferAttribute(dPos,3));
+const DPts=new THREE.Points(DG,new THREE.PointsMaterial({
+  color:0xA0B0FF,size:.022,transparent:true,opacity:.55,
+  depthWrite:false,blending:THREE.AdditiveBlending}));
+scene.add(DPts);
+
+// ── FLOOR-TO-CEILING BOOKSHELVES ──────────────────────────────────────────
+const woodDkM=M(0x1E0E08,.75);
+const bookShelfM=M(0x16100A,.80);
+const bookColors=[0x2A1A40,0x1A3040,0x402A10,0x2A4020,0x401A1A,0x1A2840,0x3A1A30,0x102A20];
+
+function buildBooks(parent,x,y,z,w,h,d){
+  const count=Math.floor(w/.05);
+  for(let i=0;i<count;i++){
+    const bw=.025+Math.random()*.028,bh=h*(.7+Math.random()*.28);
+    const bm=M(bookColors[Math.floor(Math.random()*bookColors.length)],.9);
+    const bk=new THREE.Mesh(new THREE.BoxGeometry(bw,bh,.055),bm);
+    bk.position.set(x-w/2+i*w/count+bw/2,y-h/2+bh/2,z);
+    bk.rotation.y=(Math.random()-.5)*.04;
+    parent.add(bk);
+  }
+}
+
+function buildShelf(parent,x,y,z,w,height,rot=0){
+  const g=new THREE.Group();
+  // Back panel
+  box(g,bookShelfM,w,.005,height, 0,0,-.22);
+  // Sides
+  box(g,woodDkM,.04,height,.42, -w/2+.02,0,-.01);
+  box(g,woodDkM,.04,height,.42,  w/2-.02,0,-.01);
+  // Top
+  box(g,woodDkM,w+.04,.04,.42, 0,height/2+.02,-.01);
+  // Shelves (every 0.55 units of height)
+  const nShelves=Math.floor(height/.55);
+  for(let i=0;i<nShelves;i++){
+    const sy=-height/2+.55*(i+1);
+    box(g,woodDkM,w-.04,.028,.40, 0,sy,-.01);
+    // Books on this shelf
+    buildBooks(g,0,sy+.22,0.05,w-.06,.44,.05);
+  }
+  g.position.set(x,y+height/2,z);g.rotation.y=rot;
+  parent.add(g);
+  return g;
+}
+
+// Back wall bookshelves (flanking moonbeam) — tall, floor-to-ceiling
+buildShelf(scene,-3.8,0,-4.88,2.0,4.2);
+buildShelf(scene, 3.8,0,-4.88,2.0,4.2);
+// Left wall tall shelf
+buildShelf(scene,-5.78,0,-1.5,2.0,4.2,Math.PI/2);
+
+// ── FIREPLACE (left wall) ─────────────────────────────────────────────────
+(function(){
+  const stone=M(0x2A2E3A,.90);
+  const ember=new THREE.MeshStandardMaterial({color:0xFF4000,roughness:.7,
+    emissive:0xFF2000,emissiveIntensity:.8});
+  const g=new THREE.Group();
+  // Mantel surround
+  box(g,stone, 1.8,.10,.50,  0,2.0,0);  // top mantel
+  box(g,stone, .12,2.0,.50, -.9,1.0,0);  // left pillar
+  box(g,stone, .12,2.0,.50,  .9,1.0,0);  // right pillar
+  box(g,stone, 1.6,.08,.48,  0,.08,0);   // hearth
+  // Fire logs
+  box(g,M(0x301808,.9),.5,.06,.14, 0,.10,.08);
+  box(g,M(0x280C04,.9),.4,.06,.14, .05,.10,-.05);
+  // Fire (emissive spheres)
+  [[-0.1,.20,.02,0.18],[.10,.22,.01,.14],[ 0,.30,.01,.10],[-0.06,.26,.01,.08]].forEach(([x,y,z,r])=>{
+    sph(g,ember,r,x,y,z);
+  });
+  g.position.set(-4.5,0,-0.5);scene.add(g);
+})();
+
+// ── ALCHEMICAL WORKBENCH ──────────────────────────────────────────────────
+let workbenchHit=null;
+(function(){
+  const g=new THREE.Group();
+  const darkWood=M(0x1A0A04,.80);
+  const metalM=M(0x8B5E3C,.30,.80);
+  // Table body
+  box(g,darkWood,2.4,.06,.70, 0,0.96,0);  // tabletop
+  box(g,darkWood,.06,.92,.66, -1.15,.48,0); box(g,darkWood,.06,.92,.66, 1.15,.48,0);
+  box(g,darkWood,.06,.92,.66, -1.15,.48,-.62); box(g,darkWood,.06,.92,.66, 1.15,.48,-.62);
+  // Potion flasks (6)
+  const flaskColors=[0xFF2020,0x2060FF,0x20FF60,0xA020FF,0xFF8020,0x20FFD8];
+  flaskColors.forEach((col,i)=>{
+    const fM=new THREE.MeshStandardMaterial({color:col,roughness:.05,transparent:true,opacity:.72,
+      emissive:col,emissiveIntensity:.55});
+    const base=cyl(g,M(0x884422,.5,.4),.025,.030,.07, -1.0+i*.38,1.06,0);
+    sph(g,fM,.04, -1.0+i*.38,1.12,0);  // flask body
+    cyl(g,M(0x663311,.5,.4),.010,.018,.04, -1.0+i*.38,1.17,0);  // neck
+  });
+  // Rack rods
+  box(g,metalM,.008,.22,.008, -1.0,1.22,-.12);
+  box(g,metalM,.008,.22,.008,  1.0,1.22,-.12);
+  box(g,metalM,2.0,.008,.008,  0.0,1.32,-.12);
+  // Mortar + pestle
+  const stoneM2=M(0x505060,.85);
+  cyl(g,stoneM2,.055,.045,.06, .70,1.00,-.16,12);
+  cyl(g,stoneM2,.012,.016,.11,  .70,1.06,-.10,6);
+  // Open grimoire (two plane halves)
+  const pageM=new THREE.MeshStandardMaterial({color:0xE8DEC8,roughness:.9});
+  [-1,1].forEach(s=>{
+    const page=new THREE.Mesh(new THREE.PlaneGeometry(.24,.32),pageM);
+    page.position.set(-.26+s*.125,1.00,.24);page.rotation.set(-Math.PI/2,0,s*.12);
+    g.add(page);
+  });
+  g.position.set(-3.5,0,-3.2);scene.add(g);
+  const benchGlow=new THREE.Mesh(
+    new THREE.CircleGeometry(.82,26),
+    new THREE.MeshBasicMaterial({color:0xFFBE74,transparent:true,opacity:.10,depthWrite:false,blending:THREE.AdditiveBlending})
+  );
+  benchGlow.rotation.x=-Math.PI/2;benchGlow.position.set(-3.5,.01,-3.2);scene.add(benchGlow);
+  STUDY_GLOW_REFS.workbenchGlow=benchGlow;
+  workbenchHit=new THREE.Mesh(
+    new THREE.BoxGeometry(2.6,1.4,1.1),
+    new THREE.MeshBasicMaterial({visible:false})
+  );
+  workbenchHit.position.set(-3.5,1.0,-3.2);
+  scene.add(workbenchHit);
+})();
+
+// ── CHAISE LOUNGE ─────────────────────────────────────────────────────────
+(function(){
+  const g=new THREE.Group();
+  const velvetM=M(0x6A1828,.90);
+  const legM=M(0x8B5E3C,.30,.80);
+  // Main body
+  box(g,velvetM,1.6,.22,.60, 0,.22,0);  // seat
+  box(g,velvetM,1.6,.70,.14, 0,.59,-.23);  // back rest (one side)
+  // Armrest (high end)
+  box(g,velvetM,.14,.34,.60, -.73,.44,0);
+  // Legs
+  [[-0.7,.11,.25],[.7,.11,.25],[-.7,.11,-.25],[.7,.11,-.25]].forEach(([x,y,z])=>{
+    cyl(g,legM,.022,.022,.22,x,y,z,5);
+  });
+  // 3 cushion puffs on seat
+  [-0.45,0,.45].forEach(x=>sph(g,velvetM,.095,x,.36,0));
+  g.position.set(.8,0,-.8);scene.add(g);
+})();
+
+// ── WRITING DESK ─────────────────────────────────────────────────────────
+let deskHit=null;
+(function(){
+  const g=new THREE.Group();
+  const darkWoodM=M(0x1A0A04,.80);
+  const metalM=M(0x8B5E3C,.3,.8);
+  const goldM=M(0xC8A020,.2,.8);
+  // Desk body
+  box(g,darkWoodM,1.4,.06,.60, 0,.96,0);  // top
+  box(g,darkWoodM,.06,.92,.56, -.67,.48,0);
+  box(g,darkWoodM,.06,.92,.56,  .67,.48,0);
+  box(g,darkWoodM,1.3,.06,.56,  0,.06,0);  // base shelf
+  // Open tome
+  const pagM=M(0xF0E8D0,.9);
+  const pageDk=M(0xE0D8C0,.9);
+  [-1,1].forEach(s=>{
+    const p=new THREE.Mesh(new THREE.PlaneGeometry(.28,.36),s<0?pagM:pageDk);
+    p.position.set(-.16+s*.145,.99,.08);p.rotation.set(-Math.PI/2,0,s*.06);g.add(p);
+  });
+  // Quill (tapered cone)
+  const quillM=M(0xF0E8D0,.95);
+  const qv=new THREE.Mesh(new THREE.ConeGeometry(.008,.18,5),quillM);
+  qv.position.set(.35,.99,-.04);qv.rotation.z=.35;g.add(qv);
+  // Inkwell
+  cyl(g,M(0x0A0806,.8),.020,.025,.04, .38,.990,-.04,8);
+  // Candelabra
+  cyl(g,goldM,.010,.012,.14, -.35,1.04,-.10,8);
+  sph(g,goldM,.020,-.35,1.12,-.10);
+  [-1,0,1].forEach(i=>{
+    cyl(g,M(0xFFF0C0,.0,.0),.005,.006,.045, -.35+i*.04,1.16,-.10,6);
+    sph(g,new THREE.MeshStandardMaterial({color:0xFF8800,emissive:0xFF6600,emissiveIntensity:.9,roughness:.5}),.009,-.35+i*.04,1.19,-.10,6);
+  });
+  g.position.set(3.2,0,-3.5);scene.add(g);
+  // Click target for the reading overlay (Phase 3). Sized to cover the whole
+  // desk top + chair area so the player doesn't have to land precisely on the
+  // tome to start a reading session.
+  deskHit=new THREE.Mesh(
+    new THREE.BoxGeometry(1.8,1.5,1.4),
+    new THREE.MeshBasicMaterial({visible:false})
+  );
+  deskHit.position.set(3.2,1.0,-3.3);
+  scene.add(deskHit);
+  // Soft glow under the desk to telegraph that it's interactive.
+  const deskGlow=new THREE.Mesh(
+    new THREE.CircleGeometry(.78,24),
+    new THREE.MeshBasicMaterial({color:0xFFD27A,transparent:true,opacity:.10,
+      depthWrite:false,blending:THREE.AdditiveBlending})
+  );
+  deskGlow.rotation.x=-Math.PI/2;deskGlow.position.set(3.2,.012,-3.3);scene.add(deskGlow);
+  STUDY_GLOW_REFS.deskGlow=deskGlow;
+})();
+
+// ── CELESTIAL GLOBE ───────────────────────────────────────────────────────
+let globeMesh=null;
+let globeHit=null;
+(function(){
+  const g=new THREE.Group();
+  const globeM=new THREE.MeshStandardMaterial({color:0x1A3A50,roughness:.20,metalness:.15,
+    emissive:0x081828,emissiveIntensity:.3});
+  const armM=M(0x8B5E3C,.3,.8);
+  // Sphere
+  const gsph=new THREE.Mesh(new THREE.SphereGeometry(.28,32,24),globeM);
+  g.add(gsph);globeMesh=gsph;
+  globeHit=new THREE.Mesh(new THREE.SphereGeometry(.42,16,12),new THREE.MeshBasicMaterial({visible:false}));
+  g.add(globeHit);
+  // Latitude/longitude lines
+  const lineM=new THREE.MeshBasicMaterial({color:0x3060A0,transparent:true,opacity:.4,wireframe:false});
+  for(let i=0;i<8;i++){
+    const ring=new THREE.Mesh(new THREE.TorusGeometry(.282,.003,4,32),lineM);
+    ring.rotation.y=i/8*Math.PI;g.add(ring);
+  }
+  // Stand
+  cyl(g,armM,.015,.018,.22, 0,-.36,0,5);
+  box(g,armM,.30,.025,.20, 0,-.49,0);
+  // Arm ring
+  const armRing=new THREE.Mesh(new THREE.TorusGeometry(.30,.008,4,24),armM);
+  armRing.rotation.z=Math.PI/2;g.add(armRing);
+  g.position.set(-1.2,1.36,-2.0);scene.add(g);
+  const globeGlow=new THREE.Mesh(
+    new THREE.CircleGeometry(.46,22),
+    new THREE.MeshBasicMaterial({color:0x7CA4FF,transparent:true,opacity:.09,depthWrite:false,blending:THREE.AdditiveBlending})
+  );
+  globeGlow.rotation.x=-Math.PI/2;globeGlow.position.set(-1.2,.01,-2.0);scene.add(globeGlow);
+  STUDY_GLOW_REFS.globeGlow=globeGlow;
+})();
+
+// ── TELESCOPE ─────────────────────────────────────────────────────────────
+(function(){
+  const g=new THREE.Group();
+  const metalM=M(0x6A4E28,.35,.75);
+  const lensM=M(0x88AABB,.08,.0,{transparent:true,opacity:.6,emissive:0x2040A0,emissiveIntensity:.2});
+  // Main tube
+  cyl(g,metalM,.06,.055,.65, 0,0,0,10);
+  // Eyepiece end (wider)
+  cyl(g,M(0x5A3E18,.4,.7),.074,.070,.08, 0,.38,0,10);
+  // Lens cap end
+  const lensCapM=M(0x3A2808,.5,.6);
+  cyl(g,lensCapM,.058,.060,.05, 0,-.38,0,10);
+  const lens=new THREE.Mesh(new THREE.CircleGeometry(.052,16),
+    new THREE.MeshStandardMaterial({color:0x8899BB,transparent:true,opacity:.65,
+      emissive:0x2040A0,emissiveIntensity:.4}));
+  lens.position.set(0,-.365,0);g.add(lens);
+  // Tripod (3 legs)
+  for(let i=0;i<3;i++){
+    const a=i/3*Math.PI*2;
+    const leg=new THREE.Mesh(new THREE.CylinderGeometry(.008,.010,.55,5),metalM);
+    leg.position.set(Math.sin(a)*.22,-.28,Math.cos(a)*.22);
+    leg.rotation.z=Math.sin(a)*.28;leg.rotation.x=Math.cos(a)*.28;
+    g.add(leg);
+  }
+  g.rotation.z=-.22;g.rotation.x=.18; // aimed toward skylight
+  g.position.set(1.5,1.22,-1.5);scene.add(g);
+})();
+
+// ── STONE FOUNTAIN BASIN ─────────────────────────────────────────────────
+let fountainHit=null;
+(function(){
+  const g=new THREE.Group();
+  const stoneM=M(0x2A2E3A,.90);
+  const waterM=new THREE.MeshStandardMaterial({color:0x101820,roughness:.02,metalness:.8,
+    transparent:true,opacity:.88,envMapIntensity:2.0});
+  // Basin rim
+  const rim=new THREE.Mesh(new THREE.TorusGeometry(.55,.08,8,32),stoneM);
+  rim.rotation.x=Math.PI/2;g.add(rim);
+  // Basin walls
+  cyl(g,stoneM,.55,.60,.30,  0,-.06,0,24);
+  // Water surface (slightly below rim)
+  const water=new THREE.Mesh(new THREE.CircleGeometry(.50,32),waterM);
+  water.rotation.x=-Math.PI/2;water.position.y=.02;g.add(water);
+  // Center column
+  cyl(g,stoneM,.045,.060,.26, 0,.14,0,8);
+  sph(g,stoneM,.065, 0,.28,0);
+  g.position.set(1.5,0,.5);scene.add(g);
+  const fountainGlow=new THREE.Mesh(
+    new THREE.CircleGeometry(.72,28),
+    new THREE.MeshBasicMaterial({color:0x70B8FF,transparent:true,opacity:.07,depthWrite:false,blending:THREE.AdditiveBlending})
+  );
+  fountainGlow.rotation.x=-Math.PI/2;fountainGlow.position.set(1.5,.01,.5);scene.add(fountainGlow);
+  STUDY_GLOW_REFS.fountainGlow=fountainGlow;
+  fountainHit=new THREE.Mesh(
+    new THREE.CylinderGeometry(.72,.72,.4,16),
+    new THREE.MeshBasicMaterial({visible:false})
+  );
+  fountainHit.position.set(1.5,0.16,.5);
+  scene.add(fountainHit);
+})();
+
+// ── RETURN ARCH (portal back to bedroom) ─────────────────────────────────
+const archGroup=new THREE.Group();
+(function(){
+  const archM=M(0x2A2E3A,.85);
+  const glowM=new THREE.MeshBasicMaterial({color:0x7080FF,transparent:true,opacity:.22,
+    depthWrite:false,blending:THREE.AdditiveBlending});
+  // Arch pillars
+  box(archGroup,archM, .14,2.6,.18, -.60,1.3,0);
+  box(archGroup,archM, .14,2.6,.18,  .60,1.3,0);
+  // Arch top
+  const top=new THREE.Mesh(new THREE.TorusGeometry(.60,.07,8,20,Math.PI),archM);
+  top.position.set(0,2.6,0);archGroup.add(top);
+  // Glowing portal fill
+  const portal=new THREE.Mesh(new THREE.PlaneGeometry(1.14,2.5),glowM);
+  portal.position.set(0,1.25,.04);archGroup.add(portal);
+  // Click hit mesh
+  window._archHit=new THREE.Mesh(new THREE.BoxGeometry(1.1,2.5,.2),
+    new THREE.MeshBasicMaterial({visible:false}));
+  window._archHit.position.set(0,1.25,.04);archGroup.add(window._archHit);
+  archGroup.position.set(2.8,0,3.5);archGroup.rotation.y=-.3;scene.add(archGroup);
+})();
+
+// ── STUFFIE PLACEMENTS ───────────────────────────────────────────────────
+const SPLACE_STUDY={
+  bear:   [-4.0, 1.10,-1.0,  0.8],  // armchair by fireplace
+  bunny:  [-0.5, 0.356, 1.2, 0.0],  // front-left floor (bookshelf not accessible)
+  cat:    [ 0.8, 0.36, -0.8,-0.4],  // near chaise lounge
+  fox:    [-3.5, 1.03, -3.0,-1.0],  // on workbench
+  dragon: [ 2.0, 1.07, -3.3, 0.3],  // writing desk
+  unicorn:[ 0.0, 0.356,-2.2, 0.0],  // moonbeam center
+};
+const STUFFIE_IDS=['bear','bunny','cat','fox','dragon','unicorn'];
+const S3D={};
+const SBASE_Y={};
+const SSHADOW={};
+const SHALO={};
+
+const loader=new GLTFLoader();
+const shadowM=new THREE.MeshBasicMaterial({color:0x000000,transparent:true,opacity:.30,depthWrite:false});
+const haloM=new THREE.MeshBasicMaterial({color:0xFFFFFF,transparent:true,opacity:.09,depthWrite:false,blending:THREE.AdditiveBlending});
+
+STUFFIE_IDS.forEach(id=>{
+  if(!own(id))return;
+  const p=SPLACE_STUDY[id]||[0,.356,0,0];
+  const m=new THREE.Group();
+  m.position.set(p[0],p[1],p[2]);m.rotation.y=p[3];
+  scene.add(m);S3D[id]=m;SBASE_Y[id]=p[1];
+
+  // Contact shadow
+  const sz=id==='dragon'||id==='unicorn'?0.40:0.31;
+  const shadow=new THREE.Mesh(new THREE.CircleGeometry(sz,16),shadowM);
+  shadow.rotation.x=-Math.PI/2;shadow.position.set(p[0],.004,p[2]);
+  scene.add(shadow);SSHADOW[id]=shadow;
+
+  // Halo glow
+  const hs=id==='dragon'||id==='unicorn'?0.44:0.34;
+  const halo=new THREE.Mesh(new THREE.CircleGeometry(hs,20),haloM.clone());
+  halo.rotation.x=-Math.PI/2;halo.position.set(p[0],.003,p[2]);
+  scene.add(halo);SHALO[id]=halo;
+
+  loader.load(`models/${id}.glb`,gltf=>{
+    const root=gltf.scene;
+    const preSc=id==='dragon'?0.25:id==='unicorn'?0.26:0.30;
+    root.scale.setScalar(preSc);
+    root.traverse(child=>{if(child.isMesh){child.castShadow=true;child.receiveShadow=true;}});
+    m.add(root);
+  },undefined,e=>console.warn(`Failed to load ${id}.glb`,e));
+});
+
+function buildStuffiePanel(){
+  const el=document.getElementById('stuffList');if(!el)return;
+  const STUFFS={
+    bear:{em:'🐻',name:'Bear'},bunny:{em:'🐰',name:'Bunny'},cat:{em:'🐱',name:'Cat'},
+    fox:{em:'🦊',name:'Fox'},dragon:{em:'🐉',name:'Dragon'},unicorn:{em:'🦄',name:'Unicorn'}
+  };
+  el.innerHTML=G.owned.filter(id=>STUFFIE_IDS.includes(id)).map(id=>`
+    <div class="scard"><span class="sem">${STUFFS[id]?.em||'🧸'}</span>${STUFFS[id]?.name||id}</div>
+  `).join('');
+}
+
+// ── CLICK DETECTION ───────────────────────────────────────────────────────
+const ray=new THREE.Raycaster();
+const mpt=new THREE.Vector2();
+
+function updateStudyHud(){
+  document.getElementById('cpv').textContent=Math.floor(G.cp);
+  document.getElementById('ftv').textContent=Math.floor(G.ft);
+  // Moondew count + recharge indicator
+  const cdMs=7000-(Date.now()-G.study.lastMoon);
+  const cdLabel=cdMs>0&&G.study.moondew<3?` (${Math.ceil(cdMs/1000)}s)`:'';
+  const fullLabel=G.study.moondew>=3?' · Full':'';
+  document.getElementById('moondewV').textContent=`${G.study.moondew} / 3${fullLabel||cdLabel}`;
+  document.getElementById('distillV').textContent=String(G.study.distills);
+  document.getElementById('notesV').textContent=String(G.study.notes);
+  document.getElementById('studyGateV').textContent=studyDoorUnlocked()?'✓ Open':'Locked';
+  const nextTier=(Math.floor(G.study.distills/3)+1)*3;
+  const distToReward=Math.max(0,nextTier-G.study.distills);
+  document.getElementById('nextRewardV').textContent=distToReward===0?'Reward ready!':distToReward+' distills';
+  const distillBtn=document.getElementById('distillBtn');
+  distillBtn.disabled=G.study.moondew<=0;
+  distillBtn.textContent=G.study.moondew>0?`Distill Moondew (${G.study.moondew})`:'Distill Moondew';
+  distillBtn.title=G.study.moondew>0?'Refine the gathered Moondew into FT and CP.':'Gather Moondew from the skylight first.';
+}
+
+function maybeGrantStudyMilestone(){
+  const tier=Math.floor(G.study.distills/3);
+  if(tier<=G.study.bonusClaimed)return;
+  G.study.bonusClaimed=tier;
+  G.study.firstReward=true;
+  const ftBonus=60*tier;
+  const cpBonus=40*tier;
+  G.ft+=ftBonus;
+  G.cp+=cpBonus;
+  toast(`✦ Study milestone reached: +${ftBonus} FT, +${cpBonus} CP`);
+}
+function syncStudyProgression(){
+  normalizeProgression();
+  if(G.study.firstGather&&G.study.firstDistill&&G.study.firstReward){
+    G.progression.completed.study_initiation=true;
+    if(!G.progression.rewarded.study_initiation){
+      G.progression.rewarded.study_initiation=true;
+      G.ft+=STUDY_INITIATION_REWARD.ft;
+      G.cp+=STUDY_INITIATION_REWARD.cp;
+      toast(`✦ Study Initiation complete: +${STUDY_INITIATION_REWARD.ft} FT, +${STUDY_INITIATION_REWARD.cp} CP`);
+    }
+  }
+}
+
+function collectMoondew(){
+  const now=Date.now();
+  if(now-G.study.lastMoon<7000){toast('The moonbeam needs a moment to gather again.');return;}
+  if(G.study.moondew>=3){toast('Moondew satchel is full.');return;}
+  G.study.lastMoon=now;
+  G.study.moondew+=1;
+  G.study.notes+=1;
+  G.study.firstGather=true;
+  toast('Collected Moondew from the skylight.');
+  syncStudyProgression();
+  saveG();updateStudyHud();
+}
+
+window.studyDistill=function(){
+  if(G.study.moondew<=0){toast('Gather Moondew from the moonbeam first.');return;}
+  G.study.moondew-=1;
+  G.study.distills+=1;
+  G.study.firstDistill=true;
+  G.ft+=35;
+  G.cp+=22;
+  maybeGrantStudyMilestone();
+  syncStudyProgression();
+  toast('Distillation complete. +35 FT, +22 CP');
+  saveG();updateStudyHud();
+};
+
+function inspectGlobe(){
+  const now=Date.now();
+  if(now-G.study.lastGlobe<15000){toast('The globe is still aligning its constellations.');return;}
+  G.study.lastGlobe=now;
+  G.study.notes+=1;
+  G.ft+=12;
+  toast('Constellations mapped. +12 FT');
+  saveG();updateStudyHud();
+}
+
+function sipFountain(){
+  const now=Date.now();
+  if(now-G.study.lastFountain<12000){toast('The basin is still shimmering from the last sip.');return;}
+  G.study.lastFountain=now;
+  G.cp+=18;
+  toast('Moonwater focus restored. +18 CP');
+  saveG();updateStudyHud();
+}
+
+const _interactables=()=>[window._archHit,moonbeamHit,workbenchHit,globeHit,fountainHit,deskHit].filter(Boolean);
+canvas.addEventListener('mousemove',e=>{
+  mpt.x=(e.clientX/innerWidth)*2-1;
+  mpt.y=-(e.clientY/innerHeight)*2+1;
+  ray.setFromCamera(mpt,camera);
+  const over=ray.intersectObjects(_interactables(),true).length>0;
+  canvas.style.cursor=over?'pointer':'default';
+});
+
+canvas.addEventListener('click',e=>{
+  mpt.x=(e.clientX/innerWidth)*2-1;
+  mpt.y=-(e.clientY/innerHeight)*2+1;
+  ray.setFromCamera(mpt,camera);
+  const hits=ray.intersectObjects(
+    [window._archHit,moonbeamHit,workbenchHit,globeHit,fountainHit,deskHit,...Object.values(S3D)].filter(Boolean),
+    true
+  );
+  if(!hits.length)return;
+  let o=hits[0].object;
+  while(o.parent&&o.parent!==scene&&o.parent!==archGroup)o=o.parent;
+  if(window._archHit&&(o===window._archHit||hits[0].object===window._archHit||
+     hits[0].object.parent===window._archHit||archGroup.children.includes(hits[0].object))){
+    returnToBedroom();
+    return;
+  }
+  if(hits[0].object===moonbeamHit||hits[0].object.parent===moonbeamHit){
+    collectMoondew();
+    return;
+  }
+  if(hits[0].object===workbenchHit||hits[0].object.parent===workbenchHit){
+    window.studyDistill();
+    return;
+  }
+  if(hits[0].object===globeHit||hits[0].object.parent===globeHit||hits[0].object===globeMesh){
+    inspectGlobe();
+    return;
+  }
+  if(hits[0].object===fountainHit||hits[0].object.parent===fountainHit){
+    sipFountain();
+    return;
+  }
+  if(deskHit&&(hits[0].object===deskHit||hits[0].object.parent===deskHit)){
+    openReadingOverlay();
+    return;
+  }
+});
+
+// ── RENDER LOOP ───────────────────────────────────────────────────────────
+const SCHAR={
+  bear:  {floatF:.00058,floatA:.015,swayA:.016,breathF:.00090,breathA:.010,armSwing:.035},
+  bunny: {floatF:.00062,floatA:.018,swayA:.014,breathF:.00098,breathA:.012,armSwing:.032},
+  cat:   {floatF:.00050,floatA:.012,swayA:.012,breathF:.00080,breathA:.009,armSwing:.025},
+  fox:   {floatF:.00060,floatA:.016,swayA:.015,breathF:.00095,breathA:.011,armSwing:.030},
+  dragon:{floatF:.00040,floatA:.020,swayA:.010,breathF:.00072,breathA:.014,armSwing:.020},
+  unicorn:{floatF:.00052,floatA:.016,swayA:.012,breathF:.00085,breathA:.011,armSwing:.028},
+};
+
+// Init beam base opacities before render loop
+const _beamBaseOps=[.082,.066,.048,.032,.018];
+beamMeshes.forEach((b,i)=>b.userData._baseOp=_beamBaseOps[i]);
+
+R.setAnimationLoop(t=>{
+  // Moonbeam breath — dim when on cooldown (< 7 s since last collect)
+  const moonCdFrac=Math.max(0,Math.min(1,(Date.now()-G.study.lastMoon)/7000));
+  const beamScale=G.study.moondew>=3 ? 0.45 : (0.45+0.55*moonCdFrac);
+  beamMeshes.forEach((b,i)=>{
+    b.material.opacity=b.userData._baseOp*beamScale*(0.92+Math.sin(t*.0006+i*.5)*.08);
+  });
+  // Pool pulse — brighter so moonbeam click zone is clearly visible
+  const poolBase=beamScale*.24+.05;
+  pool.material.opacity=poolBase+Math.sin(t*.0005)*.05;
+  if(STUDY_GLOW_REFS.moonbeamPool)STUDY_GLOW_REFS.moonbeamPool.material.opacity=poolBase+Math.sin(t*.0005)*.05;
+  if(STUDY_GLOW_REFS.workbenchGlow)STUDY_GLOW_REFS.workbenchGlow.material.opacity=.10+Math.sin(t*.0012)*.028;
+  if(STUDY_GLOW_REFS.globeGlow)STUDY_GLOW_REFS.globeGlow.material.opacity=.07+Math.sin(t*.0015+1.4)*.025;
+  if(STUDY_GLOW_REFS.fountainGlow)STUDY_GLOW_REFS.fountainGlow.material.opacity=.06+Math.sin(t*.0011+2.2)*.02;
+  if(STUDY_GLOW_REFS.deskGlow)STUDY_GLOW_REFS.deskGlow.material.opacity=.10+Math.sin(t*.0013+0.8)*.03;
+  // Globe spin
+  if(globeMesh)globeMesh.parent.rotation.y=t*.00025;
+  // Dust motes
+  const pa=DG.attributes.position.array;
+  for(let i=0;i<DC;i++){
+    pa[i*3]  +=dVel[i*3]+Math.sin(t*.0002+i)*.00025;
+    pa[i*3+1]+=dVel[i*3+1];
+    pa[i*3+2]+=dVel[i*3+2];
+    if(pa[i*3+1]>4.8){pa[i*3+1]=.5;pa[i*3]=(Math.random()-.5)*.9;pa[i*3+2]=-2.2+(Math.random()-.5)*.8;}
+  }
+  DG.attributes.position.needsUpdate=true;
+  // Fireplace flicker
+  fireLight.intensity=2.4+Math.sin(t*.0034)*0.5+Math.sin(t*.0071)*.3;
+  // Stuffie animation
+  let si=0;
+  for(const[id,m]of Object.entries(S3D)){
+    if(m.visible){
+      const baseS=id==='dragon'?1.85:id==='unicorn'?1.90:2.2;
+      const sc2=SCHAR[id]||SCHAR.bear;
+      m.position.y=SBASE_Y[id]+Math.sin(t*sc2.floatF+si*.9)*sc2.floatA;
+      m.rotation.y=SPLACE_STUDY[id][3]+Math.sin(t*.0007+si*1.1)*sc2.swayA;
+      m.rotation.x=0;
+      m.scale.setScalar(baseS+Math.sin(t*sc2.breathF+si*.7)*sc2.breathA);
+      if(SHALO[id]){
+        SHALO[id].material.opacity=.09+Math.sin(t*.004)*.03;
+      }
+    }
+    si++;
+  }
+  R.render(scene,camera);
+});
+
+// ── HUD ───────────────────────────────────────────────────────────────────
+// Refresh HUD every second so cooldown countdown stays live between interactions.
+setInterval(updateStudyHud, 1000);
+if(!studyDoorUnlocked()){
+  const next=copyHeroPassSearchParams(new URL('index.html',window.location.href));
+  window.location.replace(next.toString());
+}
+updateStudyHud();
+// Fade in on load
+const ov=document.getElementById('fadeOv');
+ov.style.opacity='1';ov.style.pointerEvents='none';
+setTimeout(()=>{ov.style.opacity='0';},50);
+// Label
+setTimeout(()=>{
+  const lbl=document.getElementById('moonLabel');
+  if(lbl){lbl.style.opacity='1';setTimeout(()=>lbl.style.opacity='0',2500);}
+},400);
+
+// ── NAVIGATION ───────────────────────────────────────────────────────────
+window.returnToBedroom=function(){
+  const ov=document.getElementById('fadeOv');
+  ov.style.opacity='1';ov.style.pointerEvents='auto';
+  setTimeout(()=>{
+    const next=copyHeroPassSearchParams(new URL('index.html',window.location.href));
+    window.location.href=next.toString();
+  },700);
+};
+
+function toast(msg){
+  const el=document.createElement('div');el.className='toast';el.textContent=msg;
+  document.getElementById('toasts').appendChild(el);setTimeout(()=>el.remove(),2700);
+}
+
+// ═══════════════════════════════════════════════════
+//  READING SYSTEM (Phase 3)
+// ═══════════════════════════════════════════════════
+const READING_DATA={dolch:{}, passages:{}, loaded:false, loading:null};
+const READING_BASE='assets/reading';
+const TTS_RATES=[1.0,0.94,0.88,0.82,0.75];
+let _ttsIndex=null;
+let _ttsIndexPromise=null;
+const READING_ACT_META={
+  flash:{em:'📇',name:'Flash Words',desc:'Recognize sight words',xp:8},
+  read: {em:'📖',name:'Read Aloud',  desc:'Read a short passage',  xp:14},
+  comp: {em:'❓',name:'Comprehend',  desc:'Answer 3 questions',    xp:12},
+  spell:{em:'✏️',name:'Spell',       desc:'Type from memory',      xp:10},
+};
+const COSMETIC_EMOJI={
+  tiny_crown:'👑',glasses_round:'👓',flower_crown:'💐',
+  backpack_exp:'🎒',rainbow_ribbon:'🌈',glow_trail:'✨',
+};
+const STUFFIE_EMOJI={
+  owl:'🦉',caterpillar:'🐛',frog:'🐸',rabbit:'🐇',deer:'🦌',fennec:'🦊',
+};
+
+function loadReadingData(){
+  if(READING_DATA.loaded)return Promise.resolve();
+  if(READING_DATA.loading)return READING_DATA.loading;
+  const dolchKeys=Array.from(new Set(Object.values(READING_DOLCH_LISTS).flat()));
+  const fetchJson=p=>fetch(p,{cache:'no-store'}).then(r=>{
+    if(!r.ok)throw new Error(`${p}: HTTP ${r.status}`);
+    return r.json();
+  });
+  READING_DATA.loading=Promise.all([
+    ...dolchKeys.map(k=>fetchJson(`${READING_BASE}/${k}.json`).then(j=>{READING_DATA.dolch[k]=j;})),
+    ...READING_GRADES.map(g=>fetchJson(`${READING_BASE}/passages_${g}.json`).then(j=>{READING_DATA.passages[g]=j;})),
+  ]).then(()=>{READING_DATA.loaded=true;}).catch(e=>{
+    console.warn('reading data load failed',e);
+    toast('Could not load reading content.');
+    throw e;
+  }).finally(()=>{READING_DATA.loading=null;});
+  return READING_DATA.loading;
+}
+
+function gradeWords(grade){
+  const out=[];
+  for(const k of (READING_DOLCH_LISTS[grade]||[])){
+    const list=READING_DATA.dolch[k];
+    if(list?.words)for(const w of list.words)out.push(w.word);
+  }
+  return out;
+}
+function gradePassages(grade){return READING_DATA.passages[grade]?.passages||[];}
+function pickN(arr,n){
+  const c=arr.slice();
+  for(let i=c.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[c[i],c[j]]=[c[j],c[i]];}
+  return c.slice(0,Math.min(n,c.length));
+}
+function normalizeWord(s){return String(s||'').toLowerCase().replace(/[^a-z']/g,'');}
+function ttsLookupKey(w){return normalizeWord(w).replace(/'/g,'');}
+function loadTtsIndex(){
+  if(_ttsIndex)return Promise.resolve(_ttsIndex);
+  if(_ttsIndexPromise)return _ttsIndexPromise;
+  _ttsIndexPromise=fetch(`${READING_BASE}/audio/dolch/TTS_INDEX.json`,{cache:'no-store'})
+    .then(r=>{if(!r.ok)throw new Error(`TTS index HTTP ${r.status}`);return r.json();})
+    .then(j=>{_ttsIndex=j;return j;})
+    .catch(()=>{_ttsIndex={words:{}};return _ttsIndex;})
+    .finally(()=>{_ttsIndexPromise=null;});
+  return _ttsIndexPromise;
+}
+
+let _passageTtsIndex=null;
+let _passageTtsPromise=null;
+let _passageAudio=null;
+function loadPassageTtsIndex(){
+  if(_passageTtsIndex)return Promise.resolve(_passageTtsIndex);
+  if(_passageTtsPromise)return _passageTtsPromise;
+  _passageTtsPromise=fetch(`${READING_BASE}/audio/passages/PASSAGES_TTS_INDEX.json`,{cache:'no-store'})
+    .then(r=>{if(!r.ok)throw new Error(`passage TTS index HTTP ${r.status}`);return r.json();})
+    .then(j=>{_passageTtsIndex=j;return j;})
+    .catch(()=>{_passageTtsIndex={files:{}};return _passageTtsIndex;})
+    .finally(()=>{_passageTtsPromise=null;});
+  return _passageTtsPromise;
+}
+function stopPassageTts(){
+  if(_passageAudio){
+    try{_passageAudio.pause();_passageAudio.currentTime=0;}catch(_){}
+    _passageAudio=null;
+  }
+  const btn=document.getElementById('rdReadCachedListenBtn');
+  if(btn)btn.disabled=false;
+}
+function sayWordWebSpeech(text,rate){
+  try{window.speechSynthesis.cancel();}catch(_){}
+  const u=new SpeechSynthesisUtterance(text);
+  u.rate=rate;
+  u.lang='en-US';
+  window.speechSynthesis.speak(u);
+}
+function sayWord(word,rateIdx){
+  const w=String(word||'');
+  const rate=TTS_RATES[Math.min(Math.max(0,Number(rateIdx)||0),TTS_RATES.length-1)];
+  const mode=(G.reading&&G.reading.ttsBackend)||'cached';
+  if(mode==='off')return;
+  const fallback=()=>sayWordWebSpeech(w,rate);
+  if(mode==='webspeech'){fallback();return;}
+  loadTtsIndex().then(idx=>{
+    const key=ttsLookupKey(w);
+    const file=(idx.words||{})[key];
+    if(!file){fallback();return;}
+    const url=`${READING_BASE}/audio/dolch/${file}`;
+    try{window.speechSynthesis.cancel();}catch(_){}
+    const a=new Audio(url);
+    a.playbackRate=rate;
+    a.onerror=fallback;
+    a.play().catch(()=>fallback());
+  });
+}
+
+// ── recognise() — backend-agnostic short utterance capture ─────────────────
+// callback(text, error). text is the lowercased recognized utterance, or '' on
+// timeout, or null if the backend bailed entirely. caller is responsible for
+// giving up gracefully when error is set.
+function recognise(opts={},callback=()=>{}){
+  let backend=G.reading.apiBackend;
+  if(!G.reading.micEnabled)backend='typed';
+  const timeoutMs=opts.timeoutMs||5000;
+  const finish=(text,err)=>{
+    if(callback._done)return;
+    callback._done=true;
+    callback(text,err);
+  };
+  if(backend==='typed'){
+    const v=window.prompt(opts.prompt||'Type your answer:','');
+    finish((v||'').toLowerCase(),null);
+    return {stop:()=>{}};
+  }
+  if(backend==='whisper'){
+    return startWhisperRecord({timeoutMs},(text,err)=>{
+      if(err){
+        console.warn('whisper failed, falling back to webspeech',err);
+        const fb=startWebSpeech({timeoutMs},finish);
+        if(!fb.ok)finish('',err);
+      }else{
+        finish(text,null);
+      }
+    });
+  }
+  // default: webspeech
+  const r=startWebSpeech({timeoutMs},finish);
+  if(!r.ok)finish('',new Error('webspeech unavailable'));
+  return r;
+}
+function startWebSpeech({timeoutMs},done){
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR)return {ok:false,stop:()=>{}};
+  const r=new SR();
+  r.lang='en-US';r.interimResults=false;r.maxAlternatives=3;r.continuous=false;
+  let stopped=false;
+  const stop=()=>{if(!stopped){stopped=true;try{r.stop();}catch(_){}} };
+  r.onresult=ev=>{
+    const alts=ev.results[0];
+    let best='';
+    for(let i=0;i<alts.length;i++){const t=alts[i].transcript;if(t&&t.length>best.length)best=t;}
+    done(best.toLowerCase(),null);
+  };
+  r.onerror=ev=>done('',ev.error||new Error('speech error'));
+  r.onend=()=>{if(!stopped){done('',null);}};
+  try{r.start();}catch(e){return {ok:false,stop:()=>{}};}
+  setTimeout(stop,timeoutMs);
+  return {ok:true,stop};
+}
+function startWhisperRecord({timeoutMs},done){
+  if(!navigator.mediaDevices?.getUserMedia){
+    done('',new Error('no mediaDevices'));return{stop:()=>{}};
+  }
+  let rec=null,chunks=[],stopped=false;
+  const stop=()=>{if(!stopped){stopped=true;try{rec&&rec.stop();}catch(_){}} };
+  navigator.mediaDevices.getUserMedia({audio:true}).then(stream=>{
+    if(stopped){stream.getTracks().forEach(t=>t.stop());return;}
+    try{
+      rec=new MediaRecorder(stream,{mimeType:'audio/webm'});
+    }catch(e){done('',e);stream.getTracks().forEach(t=>t.stop());return;}
+    rec.ondataavailable=ev=>{if(ev.data?.size)chunks.push(ev.data);};
+    rec.onstop=async()=>{
+      stream.getTracks().forEach(t=>t.stop());
+      if(!chunks.length){done('',null);return;}
+      const blob=new Blob(chunks,{type:'audio/webm'});
+      const fd=new FormData();fd.append('audio',blob,'utt.webm');
+      try{
+        const r=await fetch('http://127.0.0.1:8011/transcribe',{method:'POST',body:fd});
+        if(!r.ok)throw new Error('HTTP '+r.status);
+        const j=await r.json();
+        done(String(j.text||'').toLowerCase(),null);
+      }catch(e){done('',e);}
+    };
+    rec.start();
+    setTimeout(stop,timeoutMs);
+  }).catch(e=>done('',e));
+  return {stop};
+}
+
+// ── State helpers ─────────────────────────────────────────────────────────
+function rdGrade(){return G.reading.gradeLevel||'K';}
+function rdActCounts(grade){
+  return G.reading.activitiesByGrade[grade]||{flash:0,read:0,comp:0,spell:0};
+}
+function rdProgress(grade){
+  const a=rdActCounts(grade);
+  const done=READING_ACTIVITIES.filter(k=>(a[k]||0)>0).length;
+  return done/READING_ACTIVITIES.length;
+}
+
+// recordReadingActivity: bump the per-grade counter, award XP, unlock the
+// grade's cosmetic on the first completion at that grade, and unlock the
+// grade's stuffie when all four activities have been completed at least once.
+// Phase 4 will hook in milestones + shop gating; here we just mutate state and
+// nudge the UI.
+function awardReadingMilestone(milestoneId){
+  if(!READING_MILESTONE_REWARDS[milestoneId])return null;
+  G.progression=G.progression||{completed:{},rewarded:{}};
+  G.progression.completed=G.progression.completed||{};
+  G.progression.rewarded=G.progression.rewarded||{};
+  if(G.progression.completed[milestoneId])return null;
+  G.progression.completed[milestoneId]=true;
+  if(G.progression.rewarded[milestoneId])return null;
+  G.progression.rewarded[milestoneId]=true;
+  const r=READING_MILESTONE_REWARDS[milestoneId];
+  G.cp=(G.cp||0)+(r.cp||0);
+  G.ft=(G.ft||0)+(r.ft||0);
+  return `🌟 ${r.title} · +${r.cp} CP${r.ft?` · +${r.ft} FT`:''}`;
+}
+function recordReadingActivity(grade,activity,score){
+  if(!READING_GRADES.includes(grade)||!READING_ACTIVITIES.includes(activity))return;
+  const counts=rdActCounts(grade);
+  const wasFirstEver=READING_GRADES.every(g=>{
+    const c=(G.reading.activitiesByGrade||{})[g]||{};
+    return READING_ACTIVITIES.every(k=>(c[k]||0)===0);
+  });
+  counts[activity]=(counts[activity]||0)+1;
+  G.reading.activitiesByGrade[grade]=counts;
+  const xp=Math.max(2,Math.round((READING_ACT_META[activity]?.xp||10)*(0.5+0.5*Math.max(0,Math.min(1,score)))));
+  G.reading.xp+=xp;
+  G.reading.lastActivityDate=new Date().toISOString().slice(0,10);
+  const reward=READING_GRADE_REWARDS[grade];
+  const toastBits=[`+${xp} XP`];
+  if(wasFirstEver){
+    const m=awardReadingMilestone('reading_initiation');
+    if(m)toastBits.push(m);
+  }
+  const allDone=READING_ACTIVITIES.every(k=>(counts[k]||0)>0);
+  if(allDone&&reward){
+    if(!G.reading.cosmeticsUnlocked.includes(reward.cosmetic)){
+      G.reading.cosmeticsUnlocked.push(reward.cosmetic);
+      toastBits.push(`Cosmetic unlocked: ${COSMETIC_EMOJI[reward.cosmetic]||'🎀'} ${reward.cosmetic.replace(/_/g,' ')}`);
+    }
+    if(!G.reading.stuffiesUnlocked.includes(reward.stuffie)){
+      G.reading.stuffiesUnlocked.push(reward.stuffie);
+    }
+    if(!G.owned.includes(reward.stuffie)){
+      G.owned.push(reward.stuffie);
+      toastBits.push(`New stuffie: ${STUFFIE_EMOJI[reward.stuffie]||'🧸'} ${reward.stuffie}!`);
+    }
+    const m=awardReadingMilestone(`reading_grade_${grade}_complete`);
+    if(m)toastBits.push(m);
+  }
+  saveG();
+  toast(toastBits.join(' · '));
+  refreshReadingHub();
+  buildStuffiePanel();
+}
+
+// ── Hub UI ────────────────────────────────────────────────────────────────
+function showActView(id){
+  document.querySelectorAll('#readingOverlay .actView').forEach(el=>el.classList.remove('show'));
+  const el=document.getElementById(id);if(el)el.classList.add('show');
+}
+function readingShowHub(){showActView('readingHub');refreshReadingHub();}
+window.readingShowHub=readingShowHub;
+
+function buildReadingHub(){
+  const grade=rdGrade();
+  const counts=rdActCounts(grade);
+  const grid=document.getElementById('rdActGrid');
+  grid.innerHTML=READING_ACTIVITIES.map(k=>{
+    const m=READING_ACT_META[k];
+    const c=counts[k]||0;
+    const handler=`onclick="readingStartActivity('${k}')"`;
+    return `<div class="actCard ${c>0?'done':''}" ${handler}>
+      <div class="actEm">${m.em}</div>
+      <div class="actName">${m.name}</div>
+      <div class="actDesc">${m.desc}</div>
+      <div class="actCount">${c>0?`done × ${c}`:'tap to begin'}</div>
+    </div>`;
+  }).join('');
+}
+function refreshReadingHub(){
+  const grade=rdGrade();
+  document.getElementById('rdGradeBadge').textContent=`Grade ${grade}`;
+  const xp=G.reading.xp;
+  const xpToNext=200;
+  const xpFrac=Math.min(1,(xp%xpToNext)/xpToNext);
+  document.getElementById('rdXpFill').style.width=(xpFrac*100).toFixed(1)+'%';
+  document.getElementById('rdXpLabel').textContent=`${xp} XP`;
+  buildReadingHub();
+  const prog=rdProgress(grade);
+  document.getElementById('rdProgFill').style.width=(prog*100).toFixed(1)+'%';
+  document.getElementById('rdProgLabel').textContent=`${Math.round(prog*100)}%`;
+  const reward=READING_GRADE_REWARDS[grade]||{};
+  const cEl=document.getElementById('rdRewardCosmetic');
+  const sEl=document.getElementById('rdRewardStuffie');
+  document.getElementById('rdRewardCosmeticEm').textContent=COSMETIC_EMOJI[reward.cosmetic]||'🎀';
+  document.getElementById('rdRewardCosmeticName').textContent=reward.cosmetic||'cosmetic';
+  document.getElementById('rdRewardStuffieEm').textContent=STUFFIE_EMOJI[reward.stuffie]||'🧸';
+  document.getElementById('rdRewardStuffieName').textContent=reward.stuffie||'stuffie';
+  cEl.classList.toggle('locked',!G.reading.cosmeticsUnlocked.includes(reward.cosmetic));
+  sEl.classList.toggle('locked',!G.reading.stuffiesUnlocked.includes(reward.stuffie));
+}
+
+window.openReadingOverlay=function(){
+  document.getElementById('readingOverlay').classList.add('show');
+  loadReadingData().then(()=>{readingShowHub();},()=>{readingShowHub();});
+  refreshReadingHub();
+};
+// Debug helpers — expose reading-state functions for QA / live tinkering.
+window.recordReadingActivity=recordReadingActivity;
+window.__readingState=()=>({cp:G.cp,ft:G.ft,xp:G.reading.xp,acts:G.reading.activitiesByGrade,cosm:G.reading.cosmeticsUnlocked,own:G.owned,prog:G.progression.completed,rew:G.progression.rewarded});
+window.closeReadingOverlay=function(){
+  document.getElementById('readingOverlay').classList.remove('show');
+  if(_rdActiveStop){try{_rdActiveStop();}catch(_){}_rdActiveStop=null;}
+  stopPassageTts();
+};
+let _rdActiveStop=null;
+
+window.readingStartActivity=function(kind){
+  if(!READING_DATA.loaded){toast('Loading reading content…');loadReadingData().then(()=>readingStartActivity(kind));return;}
+  const grade=rdGrade();
+  if(kind==='flash')startFlash(grade);
+  else if(kind==='read')startRead(grade);
+  else if(kind==='comp')startComp(grade);
+  else if(kind==='spell')startSpell(grade);
+};
+
+// ── FLASH ─────────────────────────────────────────────────────────────────
+const FLASH_STATE={words:[],idx:0,correct:0,grade:'K'};
+function startFlash(grade){
+  const pool=gradeWords(grade);
+  if(!pool.length){toast('No word lists for this grade.');return;}
+  FLASH_STATE.grade=grade;
+  FLASH_STATE.words=pickN(pool,10);
+  FLASH_STATE.idx=0;FLASH_STATE.correct=0;
+  showActView('rdFlashView');
+  flashRender();
+}
+function flashRender(){
+  const w=FLASH_STATE.words[FLASH_STATE.idx];
+  document.getElementById('rdFlashWord').textContent=w||'—';
+  document.getElementById('rdFlashIdx').textContent=String(FLASH_STATE.idx+1);
+  document.getElementById('rdFlashTotal').textContent=String(FLASH_STATE.words.length);
+  document.getElementById('rdFlashStatus').textContent=`Correct: ${FLASH_STATE.correct}`;
+}
+function flashAdvance(wasCorrect){
+  if(wasCorrect)FLASH_STATE.correct++;
+  FLASH_STATE.idx++;
+  if(FLASH_STATE.idx>=FLASH_STATE.words.length){
+    const score=FLASH_STATE.correct/FLASH_STATE.words.length;
+    document.getElementById('rdFlashStatus').textContent=
+      `Done — ${FLASH_STATE.correct}/${FLASH_STATE.words.length} correct.`;
+    document.getElementById('rdFlashStatus').className='actStatus good';
+    recordReadingActivity(FLASH_STATE.grade,'flash',score);
+    setTimeout(readingShowHub,1200);
+    return;
+  }
+  flashRender();
+}
+window.rdFlashKnown=function(){flashAdvance(true);};
+window.rdFlashSkip=function(){flashAdvance(false);};
+window.rdFlashListen=function(){
+  const w=FLASH_STATE.words[FLASH_STATE.idx];
+  const btn=document.getElementById('rdFlashListenBtn');
+  const status=document.getElementById('rdFlashStatus');
+  btn.disabled=true;status.innerHTML=`<span class="micPulse"></span>listening…`;status.className='actStatus';
+  _rdActiveStop=recognise({timeoutMs:4500,prompt:`Read the word "${w}":`},(text,err)=>{
+    btn.disabled=false;_rdActiveStop=null;
+    if(err){status.textContent='Mic unavailable — use Got it / Skip.';status.className='actStatus bad';return;}
+    if(!text){status.textContent='Didn\'t catch that. Try again or tap Got it.';status.className='actStatus bad';return;}
+    const heard=normalizeWord(text);
+    const target=normalizeWord(w);
+    const ok=heard===target||heard.split(/\s+/).includes(target);
+    status.textContent=ok?`Heard "${heard}" ✓`:`Heard "${heard}" — that wasn't "${w}".`;
+    status.className=ok?'actStatus good':'actStatus bad';
+    setTimeout(()=>flashAdvance(ok),650);
+  }).stop;
+};
+
+// ── READ ──────────────────────────────────────────────────────────────────
+const READ_STATE={passage:null,grade:'K',startedAt:0};
+function startRead(grade){
+  const pool=gradePassages(grade);
+  if(!pool.length){toast('No passages for this grade.');return;}
+  READ_STATE.grade=grade;
+  READ_STATE.passage=pool[Math.floor(Math.random()*pool.length)];
+  READ_STATE.startedAt=Date.now();
+  showActView('rdReadView');readRender();
+}
+function readRender(){
+  const p=READ_STATE.passage;if(!p)return;
+  const featured=p.featured?'<span class="featuredBadge">★ featured</span>':'';
+  document.getElementById('rdReadTitle').innerHTML=`${p.title||'Passage'}${featured}`;
+  document.getElementById('rdReadBody').textContent=p.text||'';
+  document.getElementById('rdReadStatus').textContent='Read it aloud, then tap Done reading.';
+  document.getElementById('rdReadStatus').className='actStatus';
+  const mode=(G.reading&&G.reading.ttsBackend)||'cached';
+  const cachedBtn=document.getElementById('rdReadCachedListenBtn');
+  if(cachedBtn){
+    cachedBtn.style.display='none';
+    cachedBtn.disabled=false;
+  }
+  if(mode==='cached'&&cachedBtn){
+    loadPassageTtsIndex().then(idx=>{
+      const fid=p.id||'';
+      const has=!!(idx.files||{})[fid];
+      cachedBtn.style.display=has?'inline-block':'none';
+    });
+  }
+}
+window.rdReadAnother=function(){startRead(READ_STATE.grade);};
+window.rdReadFinish=function(){
+  const p=READ_STATE.passage;if(!p)return;
+  const sec=Math.max(1,(Date.now()-READ_STATE.startedAt)/1000);
+  const wpm=Math.round((p.word_count||50)/sec*60);
+  if(p.id&&!G.reading.passagesCompleted.includes(p.id))G.reading.passagesCompleted.push(p.id);
+  const status=document.getElementById('rdReadStatus');
+  status.textContent=`Nice reading! ~${wpm} WPM.`;status.className='actStatus good';
+  recordReadingActivity(READ_STATE.grade,'read',1.0);
+  setTimeout(readingShowHub,1300);
+};
+window.rdReadCachedListen=function(){
+  stopPassageTts();
+  if(_rdActiveStop){try{_rdActiveStop();}catch(_){}_rdActiveStop=null;}
+  const p=READ_STATE.passage;if(!p)return;
+  const mode=(G.reading&&G.reading.ttsBackend)||'cached';
+  if(mode!=='cached')return;
+  loadPassageTtsIndex().then(idx=>{
+    const file=(idx.files||{})[p.id||''];
+    if(!file){toast('No cached narration for this passage.');return;}
+    const btn=document.getElementById('rdReadCachedListenBtn');
+    const url=`${READING_BASE}/audio/passages/${file}`;
+    const a=new Audio(url);
+    _passageAudio=a;
+    if(btn)btn.disabled=true;
+    a.addEventListener('ended',()=>{stopPassageTts();},{once:true});
+    a.addEventListener('error',()=>{stopPassageTts();toast('Passage audio failed to load.');},{once:true});
+    a.play().catch(()=>{stopPassageTts();toast('Playback blocked.');});
+  });
+};
+window.rdReadListen=function(){
+  stopPassageTts();
+  const btn=document.getElementById('rdReadListenBtn');
+  const status=document.getElementById('rdReadStatus');
+  btn.disabled=true;status.innerHTML=`<span class="micPulse"></span>listening for ~30s…`;status.className='actStatus';
+  _rdActiveStop=recognise({timeoutMs:30000,prompt:'Read the passage aloud:'},(text,err)=>{
+    btn.disabled=false;_rdActiveStop=null;
+    if(err){status.textContent='Mic unavailable — tap Done reading when finished.';status.className='actStatus bad';return;}
+    const p=READ_STATE.passage||{text:''};
+    const heard=text.split(/\s+/).map(normalizeWord).filter(Boolean);
+    const targetWords=p.text.split(/\s+/).map(normalizeWord).filter(Boolean);
+    const targetSet=new Set(targetWords);
+    const matched=heard.filter(w=>targetSet.has(w)).length;
+    const acc=targetWords.length?matched/targetWords.length:0;
+    const sec=Math.max(1,(Date.now()-READ_STATE.startedAt)/1000);
+    const wpm=Math.round(heard.length/sec*60);
+    status.textContent=`Heard ${heard.length} words (~${wpm} WPM, ${(acc*100).toFixed(0)}% match).`;
+    status.className=acc>0.4?'actStatus good':'actStatus bad';
+    if(p.id&&!G.reading.passagesCompleted.includes(p.id))G.reading.passagesCompleted.push(p.id);
+    recordReadingActivity(READ_STATE.grade,'read',Math.min(1,Math.max(0.4,acc)));
+    setTimeout(readingShowHub,1500);
+  }).stop;
+};
+
+// ── COMP ──────────────────────────────────────────────────────────────────
+const COMP_STATE={passage:null,answers:{},grade:'K'};
+function startComp(grade){
+  const pool=gradePassages(grade);
+  if(!pool.length){toast('No passages for this grade.');return;}
+  COMP_STATE.grade=grade;
+  COMP_STATE.passage=pool[Math.floor(Math.random()*pool.length)];
+  COMP_STATE.answers={};
+  showActView('rdCompView');compRender();
+}
+function compRender(){
+  const p=COMP_STATE.passage;if(!p)return;
+  document.getElementById('rdCompTitle').textContent=p.title||'Passage';
+  document.getElementById('rdCompBody').textContent=p.text||'';
+  const root=document.getElementById('rdCompQuestions');
+  root.innerHTML=(p.questions||[]).map((q,qi)=>`
+    <div class="compQ">
+      <div class="compPrompt">${qi+1}. ${q.prompt}</div>
+      <div class="compChoices">
+        ${q.choices.map((c,ci)=>`<button class="compChoice" data-q="${qi}" data-c="${ci}" onclick="rdCompPick(${qi},${ci})">${String.fromCharCode(65+ci)}. ${c}</button>`).join('')}
+      </div>
+    </div>
+  `).join('');
+  document.getElementById('rdCompStatus').textContent='Pick an answer for each question.';
+  document.getElementById('rdCompStatus').className='actStatus';
+  document.getElementById('rdCompFinishBtn').disabled=true;
+}
+window.rdCompPick=function(qi,ci){
+  COMP_STATE.answers[qi]=ci;
+  document.querySelectorAll(`#rdCompQuestions .compChoice[data-q="${qi}"]`).forEach(b=>{
+    b.style.outline=Number(b.dataset.c)===ci?'2px solid rgba(140,160,255,.85)':'';
+  });
+  const total=(COMP_STATE.passage?.questions||[]).length;
+  const picked=Object.keys(COMP_STATE.answers).length;
+  document.getElementById('rdCompFinishBtn').disabled=picked<total;
+  document.getElementById('rdCompStatus').textContent=`${picked} / ${total} answered`;
+};
+window.rdCompFinish=function(){
+  const p=COMP_STATE.passage;if(!p)return;
+  let correct=0;
+  (p.questions||[]).forEach((q,qi)=>{
+    const buttons=document.querySelectorAll(`#rdCompQuestions .compChoice[data-q="${qi}"]`);
+    buttons.forEach((b,ci)=>{
+      if(ci===q.answer_index)b.classList.add('right');
+      else if(ci===COMP_STATE.answers[qi])b.classList.add('wrong');
+      b.disabled=true;
+    });
+    if(COMP_STATE.answers[qi]===q.answer_index)correct++;
+  });
+  const total=(p.questions||[]).length||1;
+  const score=correct/total;
+  document.getElementById('rdCompStatus').textContent=`${correct} / ${total} correct.`;
+  document.getElementById('rdCompStatus').className=score>=0.66?'actStatus good':'actStatus bad';
+  document.getElementById('rdCompFinishBtn').disabled=true;
+  recordReadingActivity(COMP_STATE.grade,'comp',score);
+  setTimeout(readingShowHub,1800);
+};
+
+// ── SPELL ─────────────────────────────────────────────────────────────────
+const SPELL_STATE={words:[],idx:0,correct:0,grade:'K',phase:'show',sayClicks:0};
+function startSpell(grade){
+  const pool=gradeWords(grade);
+  if(!pool.length){toast('No word lists for this grade.');return;}
+  SPELL_STATE.grade=grade;
+  SPELL_STATE.words=pickN(pool,10);
+  SPELL_STATE.idx=0;SPELL_STATE.correct=0;
+  showActView('rdSpellView');
+  spellShowWord();
+}
+function spellRefreshSayButton(){
+  const btn=document.getElementById('rdSpellSayBtn');
+  if(!btn)return;
+  if(SPELL_STATE.phase!=='input'){
+    btn.disabled=true;
+    btn.textContent='🔊 Hear (5 left)';
+    return;
+  }
+  const left=Math.max(0,5-SPELL_STATE.sayClicks);
+  btn.disabled=left<=0;
+  btn.textContent=left<=0?'🔊 Hear (0 left)':`🔊 Hear (${left} left)`;
+}
+function spellShowWord(){
+  const w=SPELL_STATE.words[SPELL_STATE.idx];
+  if(!w){spellFinish();return;}
+  SPELL_STATE.phase='show';
+  SPELL_STATE.sayClicks=0;
+  spellRefreshSayButton();
+  document.getElementById('rdSpellIdx').textContent=String(SPELL_STATE.idx+1);
+  document.getElementById('rdSpellTotal').textContent=String(SPELL_STATE.words.length);
+  document.getElementById('rdSpellPrompt').textContent=w;
+  document.getElementById('rdSpellPrompt').style.fontSize='54px';
+  const inp=document.getElementById('rdSpellInput');
+  inp.value='';inp.disabled=true;
+  document.getElementById('rdSpellStatus').textContent=`Look at the word…`;
+  document.getElementById('rdSpellStatus').className='actStatus';
+  setTimeout(()=>{
+    if(SPELL_STATE.phase!=='show')return;
+    SPELL_STATE.phase='input';
+    document.getElementById('rdSpellPrompt').textContent='✏️';
+    document.getElementById('rdSpellPrompt').style.fontSize='38px';
+    document.getElementById('rdSpellStatus').textContent='Now type the word.';
+    inp.disabled=false;inp.focus();
+    spellRefreshSayButton();
+  },2000);
+}
+window.rdSpellSay=function(){
+  if(SPELL_STATE.phase!=='input')return;
+  if(SPELL_STATE.sayClicks>=5)return;
+  const w=SPELL_STATE.words[SPELL_STATE.idx];
+  if(!w)return;
+  sayWord(w,SPELL_STATE.sayClicks);
+  SPELL_STATE.sayClicks++;
+  spellRefreshSayButton();
+};
+function spellFinish(){
+  const score=SPELL_STATE.correct/Math.max(1,SPELL_STATE.words.length);
+  document.getElementById('rdSpellStatus').textContent=
+    `Done — ${SPELL_STATE.correct}/${SPELL_STATE.words.length} correct.`;
+  document.getElementById('rdSpellStatus').className='actStatus good';
+  recordReadingActivity(SPELL_STATE.grade,'spell',score);
+  setTimeout(readingShowHub,1300);
+}
+window.rdSpellSubmit=function(){
+  if(SPELL_STATE.phase!=='input')return;
+  const inp=document.getElementById('rdSpellInput');
+  const target=normalizeWord(SPELL_STATE.words[SPELL_STATE.idx]);
+  const got=normalizeWord(inp.value);
+  const status=document.getElementById('rdSpellStatus');
+  if(got===target){
+    SPELL_STATE.correct++;
+    status.textContent=`Right! ✓`;status.className='actStatus good';
+  }else{
+    status.textContent=`Was "${SPELL_STATE.words[SPELL_STATE.idx]}".`;status.className='actStatus bad';
+  }
+  SPELL_STATE.idx++;
+  setTimeout(spellShowWord,750);
+};
+window.rdSpellSkip=function(){
+  if(SPELL_STATE.phase!=='input'&&SPELL_STATE.phase!=='show')return;
+  SPELL_STATE.idx++;spellShowWord();
+};
+document.getElementById('rdSpellInput').addEventListener('keydown',ev=>{
+  if(ev.key==='Enter'){ev.preventDefault();window.rdSpellSubmit();}
+});
+
+// Build stuffie panel for already-loaded stuffies
+buildStuffiePanel();
+</script>
+</body>
+</html>
